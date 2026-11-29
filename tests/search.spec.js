@@ -91,6 +91,42 @@ test('clicking a category filter after a search resets the view (not stuck/blank
   expect(offCategory).toBe(0);
 });
 
+test('typing a licence ("MIT") filters to MIT entries, not ~0', async ({ page }) => {
+  // Ground truth: how many MIT-licensed entries exist (from the DOM)?
+  const mitTotal = await page.$$eval(CARD, (cards) =>
+    cards.filter((c) => c.getAttribute('data-license') === 'MIT').length
+  );
+  expect(mitTotal).toBeGreaterThan(40); // the catalogue really has many MIT entries
+
+  await page.fill(SEARCH, 'MIT');
+  await page.click(RUN);
+
+  // The licence route must MATCH all MIT entries via the LOCAL filter — the bug
+  // routed "MIT" to the semantic API, which returned ~0. We check the matched
+  // set (across pages), not just the visible page.
+  await expect.poll(() => matchedCount(page)).toBeGreaterThan(mitTotal - 5);
+  await expect.poll(() => visibleCount(page)).toBeGreaterThan(0);
+
+  // Every matched card is actually MIT-licensed (the filter applied correctly).
+  const offLicence = await page.evaluate(() =>
+    window.MACHFilters.getVisible().filter(
+      (c) => c.getAttribute('data-license') !== 'MIT'
+    ).length
+  );
+  expect(offLicence).toBe(0);
+});
+
+test('a two-word licence query ("MIT license") also routes to the local filter', async ({ page }) => {
+  const mitTotal = await page.$$eval(CARD, (cards) =>
+    cards.filter((c) => c.getAttribute('data-license') === 'MIT').length
+  );
+  await page.fill(SEARCH, 'MIT license');
+  await page.click(RUN);
+  // "MIT license" (two words) must still route locally, not fall through to the
+  // semantic API — the exact reported bug ("MIT license" -> 0 results).
+  await expect.poll(() => matchedCount(page)).toBeGreaterThan(mitTotal - 5);
+});
+
 test('clearing the search returns to the full catalogue', async ({ page }) => {
   const allMatched = await matchedCount(page);   // every entry, unfiltered
   await page.fill(SEARCH, 'python');
