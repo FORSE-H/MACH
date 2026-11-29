@@ -12,7 +12,19 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from pathlib import Path
+from urllib.parse import urlparse
+
+
+def _is_github(url: str) -> bool:
+    """True if url's HOST is github.com (or a subdomain), parsed properly —
+    not a substring match, which 'https://evil.com/github.com' would fool."""
+    try:
+        host = (urlparse(url).hostname or "").lower()
+    except ValueError:
+        return False
+    return host == "github.com" or host.endswith(".github.com")
 
 ENTRIES_DIR = Path("entries")
 OUT_DIR = Path("entry")
@@ -37,6 +49,15 @@ _FIELD_LABELS = {
     "has_releases": "has releases",
     "pypi_downloads": "PyPI downloads (monthly)",
     "hf_downloads": "HuggingFace downloads (monthly)",
+    "conda_downloads": "conda downloads (monthly)",
+    "npm_downloads": "npm downloads (monthly)",
+    "cran_downloads": "CRAN downloads (monthly)",
+    "discovered_pypi": "PyPI package",
+    "discovered_conda": "conda package",
+    "discovered_npm": "npm package",
+    "discovered_cran": "CRAN package",
+    "discovered_hf": "HuggingFace model / dataset",
+    "discovered_doi": "DOI",
     "judgement": "judgement",
     "judgement_reason": "judgement reason",
     "repo_health": "repo health",
@@ -46,6 +67,56 @@ _FIELD_LABELS = {
 
 def esc(s) -> str:
     return html.escape(str(s)) if s is not None else ""
+
+
+def _linkify_value(val: str) -> str:
+    """Render a lineage value: a single clean http(s) URL becomes a link,
+    anything else is escaped as plain text. Comma-lists and values with spaces
+    stay as text so we don't produce a broken href."""
+    s = str(val).strip()
+    if (s.startswith(("http://", "https://"))
+            and " " not in s and "," not in s and '"' not in s):
+        return f'<a href="{esc(s)}" target="_blank" rel="noopener">{esc(s)}</a>'
+    return esc(val)
+
+
+# A discovered package name -> its public registry page, so the match can be
+# checked (and a wrong one flagged) by anyone. The harvester does not yet verify
+# the package's own repo matches the entry's repo, so making the link visible is
+# the community-review path until it does.
+_REGISTRY_URL = {
+    "discovered_pypi": "https://pypi.org/project/{}/",
+    "discovered_npm": "https://www.npmjs.com/package/{}",
+    "discovered_conda": "https://anaconda.org/conda-forge/{}",
+    "discovered_cran": "https://cran.r-project.org/package={}",
+    "discovered_hf": "https://huggingface.co/{}",
+    "discovered_doi": "https://doi.org/{}",
+}
+
+
+def _registry_link(field_name: str, val: str) -> str:
+    """Link a discovered package / DOI value to its registry page. Only a single
+    clean token is linked (no commas/spaces), so a comma-list stays plain text."""
+    s = str(val).strip()
+    tmpl = _REGISTRY_URL.get(field_name)
+    if tmpl and s and " " not in s and "," not in s and '"' not in s:
+        url = tmpl.format(s)
+        return f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(s)}</a>'
+    return esc(val)
+
+
+def _fmt_languages(val: str) -> str:
+    """'Python:100,C++:80' -> 'Python, C++'. The percentages read like version
+    numbers in the raw table (a user mistook 'Python:100' for Python 100); the
+    language mix bar already shows the split. Only the ':<number>' suffix is
+    stripped, so a language name is never altered. The % breakdown stays in the
+    Repository panel's language bar."""
+    names = []
+    for tok in str(val).split(","):
+        name = re.sub(r":\d+$", "", tok.strip())
+        if name:
+            names.append(name)
+    return ", ".join(names) if names else str(val)
 
 
 # Harvest date (top-level generated_at from signals.json), captured at load so
@@ -124,9 +195,14 @@ def _repo_section(signals: dict, entry: dict) -> str:
 
     if health:
         cls = _HEALTH_CLASS.get(health, "warn")
+        # Harvest "as of" stamp: this is a point-in-time snapshot, so a repo may
+        # have newer commits than the label reflects. Dating it (like the citation
+        # stamp) makes it read as a snapshot, not stale data.
+        asof = (f' <span class="asof" title="Harvested snapshot — the repository may have newer activity than shown.">'
+                f'· as of {esc(HARVEST_DATE)}</span>') if HARVEST_DATE else ""
         parts.append(
             f'<p class="health {cls}"><span class="dot"></span><strong>{esc(health)}</strong>'
-            f'<span class="muted"> — {esc(health_reason)}</span></p>'
+            f'<span class="muted"> — {esc(health_reason)}{asof}</span></p>'
         )
 
     # Headline counts
@@ -146,7 +222,7 @@ def _repo_section(signals: dict, entry: dict) -> str:
                 try:
                     pairs.append((lang, int(pct)))
                 except ValueError:
-                    pass
+                    continue  # skip a malformed "lang:pct" pair, keep the rest
         if pairs:
             bar = "".join(
                 f'<span class="seg" style="width:{pct}%" title="{esc(lang)} {pct}%"></span>'
@@ -407,7 +483,14 @@ def render_page(entry: dict, sig: dict) -> str:
                 phrase = _notfound_phrase(f["field_name"])
             else:
                 phrase = _STATUS_PHRASE.get(status, status or "—")
-            val_disp = esc(val) if val not in (None, "") else f'<span class="muted">{esc(phrase)}</span>'
+            if val in (None, ""):
+                val_disp = f'<span class="muted">{esc(phrase)}</span>'
+            elif f["field_name"] == "repo_languages":
+                val_disp = esc(_fmt_languages(val))
+            elif f["field_name"] in _REGISTRY_URL:
+                val_disp = _registry_link(f["field_name"], val)
+            else:
+                val_disp = _linkify_value(val)
             source_disp = f'<code>{esc(f.get("source_id","—"))}</code>'
             # Override the harvested licence row when the curated licence differs:
             # keep the harvested value visible (lineage honesty) but mark it
@@ -432,6 +515,11 @@ def render_page(entry: dict, sig: dict) -> str:
         <thead><tr><th>Field</th><th>Value</th><th>Source</th></tr></thead>
         <tbody>{''.join(rows)}</tbody>
       </table>
+      <p class="muted" style="font-size:0.8rem;margin:6px 0 0;">The package / DOI rows
+      (PyPI package, conda package, DOI, and so on) are the identifiers MACH matched for this
+      project, and what it uses to look up download counts and citations. Each links to its
+      registry page &mdash; if a match looks wrong,
+      <a href="https://github.com/FORSE-H/MACH/issues/new?template=bug-report.yml" target="_blank" rel="noopener">flag it</a>.</p>
     </section>"""
     else:
         lineage = ""
@@ -443,8 +531,8 @@ def render_page(entry: dict, sig: dict) -> str:
             hrows.append(
                 f'<tr><td>{esc(h.get("changed_at",""))}</td>'
                 f'<td class="field">{esc(h.get("field_name",""))}</td>'
-                f'<td class="muted">{esc(h.get("previous_value") or "—")}</td>'
-                f'<td>{esc(h.get("value") or "—")}</td>'
+                f'<td class="muted">{_linkify_value(h["previous_value"]) if h.get("previous_value") else "—"}</td>'
+                f'<td>{_linkify_value(h["value"]) if h.get("value") else "—"}</td>'
                 f'<td><code>{esc(h.get("source_id","—"))}</code></td></tr>'
             )
         history_block = f"""<section>
@@ -463,7 +551,7 @@ def render_page(entry: dict, sig: dict) -> str:
 
     links = []
     if url:
-        links.append(f'<a href="{esc(url)}" target="_blank" rel="noopener">&#8599; {"Repository" if "github.com" in url else "Website"}</a>')
+        links.append(f'<a href="{esc(url)}" target="_blank" rel="noopener">&#8599; {"Repository" if _is_github(url) else "Website"}</a>')
     if repo and repo != url:
         links.append(f'<a href="{esc(repo)}" target="_blank" rel="noopener">&#8599; Repository</a>')
     if jsonld_url:

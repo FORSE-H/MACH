@@ -1,0 +1,85 @@
+{
+  "@context": "../../data/context/mach.jsonld",
+  "@id": "https://github.com/FORSE-H/MACH/tree/main/entries/models/echoalign",
+  "@type": [
+    "mach:MLModel",
+    "schema:SoftwareApplication"
+  ],
+  "identifier": "echoalign",
+  "name": "EchoAlign",
+  "description": "Echocardiography vision-language foundation model that aligns each cardiac structure, video, and study with its report text, restricting supervision to the views that depict each structure. From the BioMedIA lab at MBZUAI (with iCardio.ai and DKFZ), it targets detection, grading, measurement, and segmentation tasks across cardiac ultrasound, and is distributed with open weights under a non-commercial licence. Code and weights are CC BY-NC 4.0.",
+  "url": "https://huggingface.co/EchoAlign/EchoAlign",
+  "codeRepository": "https://github.com/BioMedIA-MBZUAI/EchoAlign",
+  "relatedLink": [
+    "https://arxiv.org/abs/2611.27517",
+    "https://biomedia-mbzuai.github.io/EchoAlign/",
+    "https://huggingface.co/EchoAlign/EchoAlign"
+  ],
+  "license": "CC-BY-NC-4.0",
+  "programmingLanguage": [
+    "Python"
+  ],
+  "keywords": [
+    "echocardiography",
+    "cardiac-ultrasound",
+    "vision-language-model",
+    "foundation-model",
+    "report-alignment",
+    "cardiology",
+    "medical-imaging"
+  ],
+  "author": [
+    {
+      "@type": "Organization",
+      "name": "BioMedIA Lab, MBZUAI",
+      "url": "https://biomedia-mbzuai.github.io/EchoAlign/"
+    }
+  ],
+  "mach:weightsLicense": "CC-BY-NC-4.0",
+  "mach:trainingDataSummary": "The project page reports evaluation spanning 68 tasks, 159 centers, and 10 external test datasets, and names external datasets used in the work (MIMIC-IV-Echo, CAMUS, EchoNet-Dynamic, CardioBench) plus a private dataset. No release or access statement is given for EchoAlign's own training/evaluation data, and the manuscript was not yet linked at review time.",
+  "mach:intendedUse": "Academic echocardiography research — cardiac-ultrasound feature extraction and zero-shot/fine-tuned use for detection, grading, measurement, and segmentation of cardiac structures. Restricted to non-commercial use (CC BY-NC 4.0). Not a cleared medical device and not validated for clinical decision-making.",
+  "mach:aiActRiskClass": "high-risk-candidate",
+  "mach:governance": "academic",
+  "mach:category": "ai-ml-models",
+  "mach:clinicalDomain": [
+    "cardiology",
+    "radiology",
+    "research"
+  ],
+  "mach:deploymentContext": [
+    "self-hosted",
+    "embedded-library"
+  ],
+  "mach:accessModel": "open-weights",
+  "mach:editorialReviewedAt": "2026-11-29",
+  "schema:comment": "Weights are open (not gated) on HuggingFace at EchoAlign/EchoAlign. Licence is non-commercial (CC BY-NC 4.0). Paper: arXiv:2611.27517 (DOI 10.48550/arXiv.2611.27517), indexed in OpenAlex as W7238862129, so the citation signal will populate via discovery/OpenAlex. Training/evaluation data access not stated; re-check on next review.",
+  "mach:evidence": [
+    {
+      "@type": "schema:WebPage",
+      "url": "https://github.com/BioMedIA-MBZUAI/EchoAlign",
+      "mach:evidenceType": "primary-repo"
+    },
+    {
+      "@type": "schema:ScholarlyArticle",
+      "url": "https://arxiv.org/abs/2611.27517",
+      "mach:evidenceType": "academic-reference",
+      "schema:name": "EchoAlign: Echocardiography foundation model with multilevel report alignment. arXiv:2611.27517 (2026)."
+    },
+    {
+      "@type": "schema:WebPage",
+      "url": "https://huggingface.co/EchoAlign/EchoAlign",
+      "mach:evidenceType": "documentation"
+    },
+    {
+      "@type": "schema:WebPage",
+      "url": "https://biomedia-mbzuai.github.io/EchoAlign/",
+      "mach:evidenceType": "documentation"
+    }
+  ],
+  "mach:huggingFaceUrl": "https://huggingface.co/EchoAlign/EchoAlign",
+  "mach:licenseUrl": "https://github.com/BioMedIA-MBZUAI/EchoAlign/blob/main/LICENSE",
+  "mach:licenseVerified": true,
+  "mach:licenseNote": "Verified from the repo's LICENSE file ('Attribution-NonCommercial 4.0 International' = CC-BY-NC-4.0) and corroborated by the HuggingFace model card tag (cc-by-nc-4.0) and the project page ('CC BY-NC 4.0 code & weights') — all three consistent. Non-commercial: source-available / open-weights, but not an OSI open-source licence.",
+  "mach:subcategory": "imaging-model",
+  "mach:subcategoryBy": "rule:keyword"
+}
