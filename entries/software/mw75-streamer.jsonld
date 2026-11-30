@@ -1,0 +1,51 @@
+{
+  "@context": "../../data/context/mach.jsonld",
+  "@id": "https://github.com/FORSE-H/MACH/tree/main/entries/software/mw75-streamer",
+  "@type": [
+    "schema:SoftwareApplication",
+    "schema:SoftwareSourceCode"
+  ],
+  "identifier": "mw75-streamer",
+  "name": "MW75 Streamer",
+  "description": "Clean, modular Python package for streaming EEG data from Master & Dynamic MW75 Neuro headphones. A small open-source tool for acquiring raw biosignal (EEG) data from the consumer headset, intended for developers and researchers building on the device.",
+  "url": "https://github.com/arctop/mw75-streamer",
+  "codeRepository": "https://github.com/arctop/mw75-streamer",
+  "license": "MIT",
+  "programmingLanguage": [
+    "Python"
+  ],
+  "keywords": [
+    "eeg",
+    "biosignal",
+    "wearable",
+    "wearable-sensor",
+    "eeg-headphones",
+    "mw75",
+    "neuro",
+    "mhealth",
+    "data-streaming"
+  ],
+  "copyrightHolder": {
+    "@type": "Organization",
+    "name": "Arctop",
+    "url": "https://arctop.com"
+  },
+  "mach:governance": "vendor-led",
+  "mach:category": "software",
+  "mach:deploymentContext": [
+    "embedded-library"
+  ],
+  "mach:editorialReviewedAt": "2026-11-30",
+  "schema:comment": "Small (hardware-specific) MIT-licensed EEG streaming tool for the MW75 Neuro headphones, open-sourced by Arctop (a commercial neurotech company). Verified LICENSE file present. Arctop's own SDKs (Android/iOS/Unity) are NOT open-licensed and are not catalogued; this standalone streamer is.",
+  "mach:evidence": [
+    {
+      "@type": "schema:WebPage",
+      "url": "https://github.com/arctop/mw75-streamer",
+      "mach:evidenceType": "primary-repo"
+    }
+  ],
+  "mach:licenseUrl": "https://github.com/arctop/mw75-streamer/blob/main/LICENSE",
+  "mach:licenseVerified": true,
+  "mach:subcategory": "mhealth",
+  "mach:subcategoryBy": "rule:keyword"
+}

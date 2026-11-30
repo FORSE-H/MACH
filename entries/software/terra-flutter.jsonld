@@ -1,0 +1,49 @@
+{
+  "@context": "../../data/context/mach.jsonld",
+  "@id": "https://github.com/FORSE-H/MACH/tree/main/entries/software/terra-flutter",
+  "@type": [
+    "schema:SoftwareApplication",
+    "schema:SoftwareSourceCode"
+  ],
+  "identifier": "terra-flutter",
+  "name": "Terra Flutter",
+  "description": "Open-source Flutter (Dart) SDK for integrating wearable and health data through the Terra platform, letting cross-platform mobile apps connect to health data sources via Terra.",
+  "url": "https://github.com/tryterra/terra-flutter",
+  "codeRepository": "https://github.com/tryterra/terra-flutter",
+  "license": "BSD-3-Clause",
+  "programmingLanguage": [
+    "Dart"
+  ],
+  "keywords": [
+    "wearable",
+    "health-data",
+    "flutter",
+    "dart",
+    "sdk",
+    "mhealth",
+    "terra"
+  ],
+  "copyrightHolder": {
+    "@type": "Organization",
+    "name": "Terra Enabling Developers (tryterra)",
+    "url": "https://tryterra.co"
+  },
+  "mach:governance": "vendor-led",
+  "mach:category": "software",
+  "mach:deploymentContext": [
+    "embedded-library"
+  ],
+  "mach:editorialReviewedAt": "2026-11-30",
+  "schema:comment": "BSD-3-Clause open-source Flutter SDK, but a client for Terra's commercial health-data API (tryterra.co) — open code that calls a proprietary paid service, not a standalone tool. Catalogued for its open SDK code.",
+  "mach:evidence": [
+    {
+      "@type": "schema:WebPage",
+      "url": "https://github.com/tryterra/terra-flutter",
+      "mach:evidenceType": "primary-repo"
+    }
+  ],
+  "mach:licenseUrl": "https://github.com/tryterra/terra-flutter/blob/main/LICENSE",
+  "mach:licenseVerified": true,
+  "mach:subcategory": "mhealth",
+  "mach:subcategoryBy": "rule:keyword"
+}
