@@ -13,7 +13,10 @@
   ],
   "description": "WHO REST API providing programmatic access to the ICD-11 Mortality and Morbidity Statistics (MMS) linearization — including entity lookups, search, code validation, autocompletion, and release history. Supports ICD-11 for Mortality and Morbidity, International Classification of Functioning (ICF), and the ICD-O-3 oncology extension. Free registration required for API key. Also deployable locally via Docker or Windows/Linux installer for offline use. API v2.6, 2026 classification release. JSON responses, multilingual (40+ languages). Maintained by WHO.",
   "url": "https://icd.who.int/icdapi",
-  "license": "custom",
+  "license": "CC-BY-ND-3.0-IGO",
+  "mach:licenseUrl": "https://icd.who.int/docs/icd-api/license",
+  "mach:licenseVerified": true,
+  "mach:licenseNote": "ICD-11 is licensed by WHO under Creative Commons Attribution-NoDerivs 3.0 IGO (CC BY-ND 3.0 IGO), per WHO's own licence page (icd.who.int/docs/icd-api/license). The NoDerivs clause restricts modified redistributions; full terms in the WHO ICD-11 Terms of Use and License Agreement. API use requires free registration for a key.",
   "keywords": [
     "icd-11",
     "disease-classification",
@@ -39,7 +42,7 @@
     "cloud-only",
     "self-hosted"
   ],
-  "mach:editorialReviewedAt": "2026-05-14",
+  "mach:editorialReviewedAt": "2026-11-30",
   "mach:evidence": [
     {
       "@type": "schema:WebPage",
