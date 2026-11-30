@@ -1,0 +1,58 @@
+{
+  "@context": "../../data/context/mach.jsonld",
+  "@id": "https://github.com/FORSE-H/MACH/tree/main/entries/specs/gematik-api-erp",
+  "@type": [
+    "schema:TechArticle",
+    "mach:Spec"
+  ],
+  "identifier": "gematik-api-erp",
+  "name": "gematik E-Rezept API",
+  "alternateName": [
+    "E-Rezept Interfaces",
+    "E-Rezept FHIR API"
+  ],
+  "description": "gematik's open API specification for Germany's national e-prescription (E-Rezept) service. It documents the e-prescription interfaces and FHIR-based profiles that underpin the E-Rezept workflow across Germany's Telematics Infrastructure, published openly as a supplement to gematik's regulatory documents. Defines how primary systems, pharmacies, and the e-prescription service exchange prescription data using FHIR.",
+  "url": "https://github.com/gematik/api-erp",
+  "relatedLink": [
+    "https://www.gematik.de/anwendungen/e-rezept/",
+    "https://github.com/gematik/fhir-profiles-erp"
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "e-prescription",
+    "e-rezept",
+    "fhir",
+    "api",
+    "specification",
+    "interoperability",
+    "telematics-infrastructure",
+    "germany"
+  ],
+  "copyrightHolder": {
+    "@type": "Organization",
+    "name": "gematik GmbH",
+    "url": "https://www.gematik.de"
+  },
+  "mach:governance": "government",
+  "mach:category": "specs",
+  "mach:clinicalDomain": [
+    "pharmacy",
+    "interoperability"
+  ],
+  "mach:applicability": "specialist",
+  "mach:editorialReviewedAt": "2026-11-30",
+  "mach:evidence": [
+    {
+      "@type": "schema:WebPage",
+      "url": "https://github.com/gematik/api-erp",
+      "mach:evidenceType": "specification"
+    },
+    {
+      "@type": "schema:WebPage",
+      "url": "https://www.gematik.de/anwendungen/e-rezept/",
+      "mach:evidenceType": "documentation"
+    }
+  ],
+  "mach:subcategory": "interoperability-standard",
+  "mach:subcategoryBy": "rule:keyword"
+}

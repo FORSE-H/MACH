@@ -1,0 +1,51 @@
+{
+  "@context": "../../data/context/mach.jsonld",
+  "@id": "https://github.com/FORSE-H/MACH/tree/main/entries/specs/isik-basismodul",
+  "@type": [
+    "schema:TechArticle",
+    "mach:Spec"
+  ],
+  "identifier": "isik-basismodul",
+  "name": "ISiK Basismodul",
+  "alternateName": [
+    "ISiK Basic Module",
+    "Informationstechnische Systeme in Krankenhäusern"
+  ],
+  "description": "ISiK (Informationstechnische Systeme in Krankenhäusern) is Germany's FHIR-based interoperability standard for information systems in hospitals. The Basismodul (Basic Module) defines use-case-independent functionalities for communicating and validating data within hospital environments, providing FHIR resources, examples, and an implementation guide. It is maintained by gematik as part of mandated hospital-IT interoperability in Germany.",
+  "url": "https://github.com/gematik/spec-ISiK-Basismodul",
+  "relatedLink": [
+    "https://www.gematik.de/anwendungen/isik"
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "isik",
+    "fhir",
+    "hospital-interoperability",
+    "specification",
+    "implementation-guide",
+    "germany",
+    "clinical-system"
+  ],
+  "copyrightHolder": {
+    "@type": "Organization",
+    "name": "gematik GmbH",
+    "url": "https://www.gematik.de"
+  },
+  "mach:governance": "government",
+  "mach:category": "specs",
+  "mach:clinicalDomain": [
+    "interoperability",
+    "hospital"
+  ],
+  "mach:applicability": "specialist",
+  "mach:editorialReviewedAt": "2026-11-30",
+  "mach:evidence": [
+    {
+      "@type": "schema:WebPage",
+      "url": "https://github.com/gematik/spec-ISiK-Basismodul",
+      "mach:evidenceType": "specification"
+    }
+  ],
+  "mach:subcategory": "interoperability-standard",
+  "mach:subcategoryBy": "rule:keyword"
+}

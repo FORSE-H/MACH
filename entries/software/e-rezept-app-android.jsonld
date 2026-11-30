@@ -1,0 +1,64 @@
+{
+  "@context": "../../data/context/mach.jsonld",
+  "@id": "https://github.com/FORSE-H/MACH/tree/main/entries/software/e-rezept-app-android",
+  "@type": [
+    "schema:SoftwareApplication",
+    "schema:SoftwareSourceCode"
+  ],
+  "identifier": "e-rezept-app-android",
+  "name": "E-Rezept App (Android)",
+  "description": "The official Android app for Germany's national e-prescription (E-Rezept) service, published as open source by gematik, Germany's digital-health agency. Patients use it to receive, manage, and redeem electronic prescriptions. Built with Kotlin/Jetpack Compose, it uses NFC smartcard login (electronic health card), Health-ID, and connects to Germany's Telematics Infrastructure.",
+  "url": "https://gematik.github.io/E-Rezept-App-Android/",
+  "codeRepository": "https://github.com/gematik/E-Rezept-App-Android",
+  "relatedLink": [
+    "https://www.gematik.de/anwendungen/e-rezept/"
+  ],
+  "license": "EUPL-1.2",
+  "programmingLanguage": [
+    "Kotlin"
+  ],
+  "keywords": [
+    "e-prescription",
+    "e-rezept",
+    "android",
+    "patient-facing",
+    "telematics-infrastructure",
+    "nfc",
+    "smartcard",
+    "mhealth",
+    "germany",
+    "digital-health"
+  ],
+  "copyrightHolder": {
+    "@type": "Organization",
+    "name": "gematik GmbH",
+    "url": "https://www.gematik.de"
+  },
+  "mach:governance": "government",
+  "mach:category": "software",
+  "mach:clinicalDomain": [
+    "pharmacy",
+    "patient-facing"
+  ],
+  "mach:deploymentContext": [
+    "self-hosted"
+  ],
+  "mach:editorialReviewedAt": "2026-11-30",
+  "schema:comment": "A rare and notable example: a government agency's OFFICIAL national patient-facing clinical app, open-sourced under the EU Public Licence (EUPL-1.2). Part of Germany's Telematics Infrastructure; the running service is national infrastructure, but the app code is genuinely open. MACH does not assess the deployed service's regulatory clearance.",
+  "mach:evidence": [
+    {
+      "@type": "schema:WebPage",
+      "url": "https://github.com/gematik/E-Rezept-App-Android",
+      "mach:evidenceType": "primary-repo"
+    },
+    {
+      "@type": "schema:WebPage",
+      "url": "https://www.gematik.de/anwendungen/e-rezept/",
+      "mach:evidenceType": "documentation"
+    }
+  ],
+  "mach:licenseUrl": "https://github.com/gematik/E-Rezept-App-Android/blob/master/LICENSE",
+  "mach:licenseVerified": true,
+  "mach:subcategory": "mhealth",
+  "mach:subcategoryBy": "rule:keyword"
+}

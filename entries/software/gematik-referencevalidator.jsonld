@@ -1,0 +1,56 @@
+{
+  "@context": "../../data/context/mach.jsonld",
+  "@id": "https://github.com/FORSE-H/MACH/tree/main/entries/software/gematik-referencevalidator",
+  "@type": [
+    "schema:SoftwareApplication",
+    "schema:SoftwareSourceCode"
+  ],
+  "identifier": "gematik-referencevalidator",
+  "name": "gematik Reference Validator",
+  "description": "Open-source tool from gematik for advanced validation of FHIR resources against the interoperability standards of Germany's Telematics Infrastructure. It is the reference validator used to check conformance of FHIR data for TI applications, and is reusable as a general FHIR validation tool.",
+  "url": "https://github.com/gematik/app-referencevalidator",
+  "codeRepository": "https://github.com/gematik/app-referencevalidator",
+  "relatedLink": [
+    "https://fachportal.gematik.de/hersteller-anbieter/primaersysteme/referenzvalidator"
+  ],
+  "license": "Apache-2.0",
+  "programmingLanguage": [
+    "Java"
+  ],
+  "keywords": [
+    "fhir",
+    "validation",
+    "reference-validator",
+    "interoperability",
+    "conformance",
+    "telematics-infrastructure",
+    "germany"
+  ],
+  "copyrightHolder": {
+    "@type": "Organization",
+    "name": "gematik GmbH",
+    "url": "https://www.gematik.de"
+  },
+  "mach:governance": "government",
+  "mach:category": "software",
+  "mach:deploymentContext": [
+    "self-hosted",
+    "embedded-library"
+  ],
+  "mach:editorialReviewedAt": "2026-11-30",
+  "mach:supportsSpec": [
+    "https://hl7.org/fhir/"
+  ],
+  "schema:comment": "FHIR reference validator maintained by gematik (Germany's digital-health agency) under Apache-2.0. Primarily for German TI conformance, but reusable as a FHIR validation engine.",
+  "mach:evidence": [
+    {
+      "@type": "schema:WebPage",
+      "url": "https://github.com/gematik/app-referencevalidator",
+      "mach:evidenceType": "primary-repo"
+    }
+  ],
+  "mach:licenseUrl": "https://github.com/gematik/app-referencevalidator/blob/main/LICENSE",
+  "mach:licenseVerified": true,
+  "mach:subcategory": "interoperability",
+  "mach:subcategoryBy": "rule:keyword"
+}
