@@ -1,0 +1,53 @@
+{
+  "@context": "../../data/context/mach.jsonld",
+  "@id": "https://github.com/FORSE-H/MACH/tree/main/entries/software/notetaker",
+  "@type": [
+    "schema:SoftwareApplication",
+    "schema:SoftwareSourceCode"
+  ],
+  "identifier": "notetaker",
+  "name": "Notetaker",
+  "description": "Open-source AI transcription and summarisation tool that turns spoken consultations into structured notes, including clinical SOAP-format documentation. It runs locally with WhisperX for transcription and Ollama for summarisation, deploys via a single Docker command, and exposes a REST API with OpenAPI docs.",
+  "url": "https://github.com/the-momentum/notetaker",
+  "codeRepository": "https://github.com/the-momentum/notetaker",
+  "license": "MIT",
+  "programmingLanguage": [
+    "Python"
+  ],
+  "keywords": [
+    "ambient-scribe",
+    "clinical-documentation",
+    "transcription",
+    "whisperx",
+    "ollama",
+    "soap-notes",
+    "speech-to-text",
+    "self-hosted",
+    "clinical-nlp",
+    "nlp"
+  ],
+  "copyrightHolder": {
+    "@type": "Organization",
+    "name": "Momentum (the-momentum)",
+    "url": "https://themomentum.ai"
+  },
+  "mach:governance": "vendor-led",
+  "mach:category": "software",
+  "mach:deploymentContext": [
+    "self-hosted"
+  ],
+  "mach:editorialReviewedAt": "2026-11-30",
+  "schema:comment": "Open AI medical-scribe tool (audio to SOAP notes), self-hosted via Docker with local WhisperX + Ollama. The marketing page mentions FHIR output, but the repo README does not, so FHIR is NOT claimed here — re-verify on next review. Maintained by Momentum under MIT per the README.",
+  "mach:evidence": [
+    {
+      "@type": "schema:WebPage",
+      "url": "https://github.com/the-momentum/notetaker",
+      "mach:evidenceType": "primary-repo"
+    }
+  ],
+  "mach:licenseUrl": "https://github.com/the-momentum/notetaker/blob/main/README.md",
+  "mach:licenseVerified": false,
+  "mach:licenseNote": "The README states 'Distributed under the MIT License' and shows an MIT badge, but there is NO LICENSE file in the repository (the badge links to LICENSE, which 404s, and GitHub's licence API returns Not Found). Recorded as MIT per the stated intent, with licenseVerified=false pending an actual LICENSE file. Until then the scorer treats it as an unclear licence.",
+  "mach:subcategory": "clinical-nlp",
+  "mach:subcategoryBy": "rule:keyword"
+}

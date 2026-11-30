@@ -1,0 +1,63 @@
+{
+  "@context": "../../data/context/mach.jsonld",
+  "@id": "https://github.com/FORSE-H/MACH/tree/main/entries/software/open-wearables",
+  "@type": [
+    "schema:SoftwareApplication",
+    "schema:SoftwareSourceCode"
+  ],
+  "identifier": "open-wearables",
+  "name": "Open Wearables",
+  "description": "Self-hosted platform that unifies wearable and consumer health data (Apple Health, Apple Watch, Garmin, Suunto, and more) behind one AI-ready API. Built on FastAPI, it normalises fitness and health signals from multiple devices so applications and AI agents can consume them through a single interface, with companion mobile SDKs for iOS, Android, React Native, and Flutter.",
+  "url": "https://docs.openwearables.io",
+  "codeRepository": "https://github.com/the-momentum/open-wearables",
+  "relatedLink": [
+    "https://docs.openwearables.io",
+    "https://github.com/the-momentum/open-wearables"
+  ],
+  "license": "MIT",
+  "programmingLanguage": [
+    "Python"
+  ],
+  "keywords": [
+    "wearable",
+    "wearables",
+    "health-data",
+    "apple-health",
+    "garmin",
+    "quantified-self",
+    "self-hosted",
+    "fastapi",
+    "health-api",
+    "fitness",
+    "mhealth"
+  ],
+  "copyrightHolder": {
+    "@type": "Organization",
+    "name": "Momentum (the-momentum)",
+    "url": "https://themomentum.ai"
+  },
+  "mach:governance": "vendor-led",
+  "mach:category": "software",
+  "mach:deploymentContext": [
+    "self-hosted",
+    "cloud-deployable"
+  ],
+  "mach:editorialReviewedAt": "2026-11-30",
+  "schema:comment": "Maintained by Momentum, a HealthTech software company that open-sources several tools under MIT. The companion platform SDKs (iOS/Android/React Native/Flutter) are separate repos under the same org; this entry is the core platform/API, not the per-platform SDKs (to avoid cataloguing component repos of a consolidated resource).",
+  "mach:evidence": [
+    {
+      "@type": "schema:WebPage",
+      "url": "https://github.com/the-momentum/open-wearables",
+      "mach:evidenceType": "primary-repo"
+    },
+    {
+      "@type": "schema:WebPage",
+      "url": "https://docs.openwearables.io",
+      "mach:evidenceType": "documentation"
+    }
+  ],
+  "mach:licenseUrl": "https://github.com/the-momentum/open-wearables/blob/main/LICENSE",
+  "mach:licenseVerified": true,
+  "mach:subcategory": "mhealth",
+  "mach:subcategoryBy": "rule:keyword"
+}
