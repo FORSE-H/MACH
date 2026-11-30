@@ -15,5 +15,13 @@ updates:
       - "github-actions"
     commit-message:
       prefix: "ci"
+    # Bump every github/codeql-action/* step (init + analyze) in ONE PR. They
+    # must share a version in a run, so separate per-step PRs mismatch and the
+    # analyze step fails ("Loaded a configuration file for version X, but
+    # running version Y"). Grouping keeps them in lockstep.
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
 
 # (re-triggered CI — previous validate run desynced on GitHub)
