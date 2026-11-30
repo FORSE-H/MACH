@@ -13,6 +13,9 @@
   "description": "MICCAI 2018 grand challenge dataset for nucleus instance segmentation in H&E-stained histology images across multiple organs (breast, liver, kidney, prostate, bladder, colon, stomach). 30 training images (21,623 annotated nuclei) and 14 test images from diverse patients and hospitals. Expert-annotated nucleus boundaries. Published in IEEE Transactions on Medical Imaging 2020 (Kumar et al.). The primary multi-organ nucleus segmentation benchmark; used to train and evaluate StarDist, CellViT, and most nucleus segmentation models. Access via Grand Challenge registration.",
   "url": "https://monuseg.grand-challenge.org/",
   "license": "custom",
+  "mach:licenseUrl": "https://monuseg.grand-challenge.org/",
+  "mach:licenseVerified": false,
+  "mach:licenseNote": "The MoNuSeg grand-challenge page could not be fetched at this review (HTTP 403), so the exact terms are unconfirmed here. The dataset is commonly distributed under CC BY-NC-SA 4.0 (non-commercial, share-alike) with a requirement to cite Kumar et al., IEEE TMI 2020, and access is via Grand Challenge registration — verify directly before relying on this. Kept as 'custom' pending a confirmed read.",
   "keywords": [
     "digital-pathology",
     "nucleus-segmentation",
