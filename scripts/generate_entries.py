@@ -110,6 +110,29 @@ def harvest_sources():
     return rows, external
 
 
+def catalog_version():
+    """Return (version, built) for the catalogue badge, derived from the harvest
+    timestamp in signals.json. version is a date like '2026.12.02'; built is a
+    human date like '2 Dec 2026'. Returns (None, None) if signals.json is absent
+    or has no generated_at, so the badge shows an honest 'not yet built'."""
+    if not SIGNALS_PATH.exists():
+        return None, None
+    try:
+        data = json.loads(SIGNALS_PATH.read_text(encoding="utf-8"))
+        ts = data.get("generated_at")
+        if not ts:
+            return None, None
+        from datetime import datetime
+        # generated_at is ISO 8601 (e.g. 2026-12-02T20:50:25+00:00).
+        dt = datetime.fromisoformat(ts.replace("Z", "+00:00"))
+        version = dt.strftime("%Y.%m.%d")
+        built = f"{dt.day} {dt.strftime('%b %Y')}"  # e.g. '2 Dec 2026'
+        return version, built
+    except Exception as exc:  # never fail generation over a badge
+        print(f"NOTE: could not derive catalog version: {exc}")
+        return None, None
+
+
 def _fmt_count(n):
     """9018 -> '9,018'; large numbers -> '9.0k'."""
     if n is None:
@@ -436,6 +459,20 @@ def patch_html(html, entries):
             f'<!-- STAT:SOURCES -->{len(source_rows)}<!-- /STAT:SOURCES -->',
             html
         )
+
+
+    # ── Catalogue version badge (derived from the harvest timestamp) ─────────
+    version, built = catalog_version()
+    html = re.sub(
+        r'<!-- STAT:CATALOG_VERSION -->[^<]*<!-- /STAT:CATALOG_VERSION -->',
+        f'<!-- STAT:CATALOG_VERSION -->{version or "—"}<!-- /STAT:CATALOG_VERSION -->',
+        html
+    )
+    html = re.sub(
+        r'<!-- STAT:BUILT -->[^<]*<!-- /STAT:BUILT -->',
+        f'<!-- STAT:BUILT -->{built or "not yet built"}<!-- /STAT:BUILT -->',
+        html
+    )
 
     return html
 
