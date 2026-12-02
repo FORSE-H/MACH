@@ -86,6 +86,19 @@ jobs:
         run: python scripts/audit_licenses.py
         continue-on-error: true
 
+      - name: Reconcile entries vs signals
+        # Cross-check entries/**/*.jsonld against data/signals.json by identifier.
+        # FAILS only on MALFORMED data (invalid JSON, missing/duplicate identifier,
+        # a signals record with no identifier). MISSING-SIGNAL (an entry not
+        # harvested yet) and ORPHAN-SIGNAL (a signal with no entry) are WARN only —
+        # a normal add-then-harvest lag must never block a PR (the ordering trap).
+        # Soft for now (continue-on-error) while we watch its output over real PRs;
+        # the MALFORMED bucket may harden to a required check later, but
+        # MISSING-SIGNAL stays WARN by design. Re-run locally:
+        #   python scripts/reconcile.py   (--json for machine-readable)
+        run: python scripts/reconcile.py
+        continue-on-error: true
+
       - name: Check required fields
         run: |
           python3 - <<'EOF'
