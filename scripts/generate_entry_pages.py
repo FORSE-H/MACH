@@ -149,6 +149,17 @@ def load_signals() -> dict:
     return {e["identifier"]: e for e in data.get("entries", [])}
 
 
+def _signals_asof() -> str:
+    """A leading 'Signals last updated <date>.' sentence for the Change history
+    section, so every entry states plainly when its harvested data was refreshed.
+    Empty when there is no harvest date (the line is simply omitted)."""
+    if not HARVEST_DATE:
+        return ""
+    return (
+        f'<strong>Signals last updated {esc(HARVEST_DATE)}.</strong> '
+    )
+
+
 def load_entries() -> dict:
     out = {}
     for p in sorted(ENTRIES_DIR.rglob("*.jsonld")):
@@ -556,16 +567,16 @@ def render_page(entry: dict, sig: dict) -> str:
             )
         history_block = f"""<section>
       <h3>Change history</h3>
-      <p class="muted">Recorded deviations — when a harvested value changed between runs.</p>
+      <p class="muted">{_signals_asof()}Recorded deviations — when a harvested value changed between runs.</p>
       <table class="lineage">
         <thead><tr><th>When</th><th>Field</th><th>Was</th><th>Now</th><th>Source</th></tr></thead>
         <tbody>{''.join(hrows)}</tbody>
       </table>
     </section>"""
     else:
-        history_block = """<section>
+        history_block = f"""<section>
       <h3>Change history</h3>
-      <p class="muted">No recorded deviations yet — values have not changed since first harvest.</p>
+      <p class="muted">{_signals_asof()}No recorded deviations yet — values have not changed since first harvest.</p>
     </section>"""
 
     links = []
