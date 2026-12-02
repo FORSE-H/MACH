@@ -20,7 +20,10 @@ on:
       - 'data/signals.json'
       - 'index.html'
   schedule:
-    - cron: '0 6 * * 1'   # Mondays 06:00 UTC — pick up fresh harvested signals
+    # Safety net only. The normal path is event-driven: a merged signals PR pushes
+    # data/signals.json (see the push paths above) and rebuilds the site at once.
+    # This weekly run just guarantees a rebuild even if that chain is ever missed.
+    - cron: '0 8 * * 1'   # Mondays 08:00 UTC — after harvest (05:00) + sync (07:00)
   workflow_dispatch:
 
 # Least privilege by default: jobs get read-only unless they opt into more.

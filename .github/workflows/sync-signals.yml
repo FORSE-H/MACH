@@ -1,21 +1,28 @@
 name: Sync harvested signals
 
 # Keeps MACH's data/signals.json in step with the harvester in mach-render-deploy.
-# The harvester runs weekly there (Mondays 05:00 UTC) and commits a fresh
-# signals.json; this job fetches that file an hour later and, if it differs from
-# the copy committed here, opens a pull request with the diff. Nothing lands on
-# main without review — the PR is the gate — and once merged, Update-site rebuilds
-# the site with the new citations / security / download signals baked in.
+# When the harvester commits a fresh signals.json it NOTIFIES this repo
+# (repository_dispatch: signals-updated) — push, not poll — so the sync runs
+# right after a harvest instead of racing a fixed 06:30 cron. This job fetches
+# the file and, if it differs from the copy committed here, opens a pull request.
+# Nothing lands on main without review — the PR is the gate — and once merged,
+# Update-site rebuilds the site with the new signals baked in.
 #
 # render-deploy is public, so the raw file is readable with no token. The PR is
-# opened with the built-in GITHUB_TOKEN; create-pull-request is pinned to a SHA.
+# opened with a fine-grained PAT (SYNC_PR_TOKEN) because the repo keeps the
+# read-only default with "Allow Actions to create PRs" OFF; create-pull-request
+# is pinned to a SHA.
 
 on:
+  repository_dispatch:
+    types: [signals-updated]  # sent by the harvester right after it commits signals.json
   schedule:
-    - cron: '30 6 * * 1'   # Mondays 06:30 UTC — after the harvester's 05:00 run
-  workflow_dispatch:        # allow a manual sync any time
+    - cron: '0 7 * * 1'       # Mondays 07:00 UTC — safety net if the dispatch is missed
+  workflow_dispatch:          # allow a manual sync any time
 
 permissions:
+  # The PR is created by SYNC_PR_TOKEN (a PAT), not the built-in GITHUB_TOKEN, so
+  # the job's own token stays read-only.
   contents: read
 
 concurrency:
@@ -66,6 +73,12 @@ jobs:
       - name: Open a PR if signals changed
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
+          # The repo default is read-only and 'Allow Actions to create PRs' is OFF
+          # (deliberately — we keep the repo locked down). The built-in GITHUB_TOKEN
+          # therefore cannot open a PR. SYNC_PR_TOKEN is a fine-grained PAT scoped to
+          # THIS repo only (Contents + Pull requests: write); it bypasses the repo
+          # toggle without granting every workflow write access.
+          token: ${{ secrets.SYNC_PR_TOKEN }}
           add-paths: data/signals.json
           branch: signals-sync
           delete-branch: true
