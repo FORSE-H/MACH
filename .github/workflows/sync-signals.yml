@@ -19,7 +19,11 @@ on:
   workflow_dispatch:          # allow a manual sync any time
 
 permissions:
-  contents: read
+  # create-pull-request pushes a branch (contents) and opens a PR (pull-requests).
+  # With only contents:read the PR-creation step fails — which is why past syncs
+  # pushed the signals-sync branch but never opened a mergeable PR.
+  contents: write
+  pull-requests: write
 
 concurrency:
   group: sync-signals
