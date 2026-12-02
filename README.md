@@ -134,6 +134,16 @@ GitHub Issue (suggest an entry)  ──►  Maintainer adds a 5-field seed
 
 The static site is generated from `entries/` + `data/signals.json` and published to GitHub Pages. The harvester runs in the public [`mach-render-deploy`](https://github.com/FORSE-H/mach-render-deploy) repo, which also serves the live REST + MCP API.
 
+### How the three repos connect
+
+| Repo | Visibility | Role |
+|---|---|---|
+| **MACH** (this) | public | **The site.** Static catalogue on GitHub Pages; the editorial record (`entries/**/*.jsonld`). Consumes `signals.json` from render-deploy. |
+| **mach-render-deploy** | public | **Runs.** Executes the harvest and **serves the live REST + MCP API** from the built DuckDB. Its harvester + seeds are vendored from the backend. |
+| **mach-backend** | private | **Canonical source of truth.** Owns the seed list and the harvester; vendors them to render-deploy. |
+
+Data flow: **seeds.csv** (backend) → harvest → DuckDB + **`signals.json`** (render-deploy) → **this site** renders each entry enriched with its signals.
+
 ---
 
 ## Contributing
