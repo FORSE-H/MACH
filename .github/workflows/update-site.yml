@@ -9,16 +9,13 @@ on:
     branches: [main]
     paths:
       - 'entries/**'
-      - 'scripts/generate_entries.py'
-      - 'scripts/generate_entry_pages.py'
-      - 'scripts/generate_dashboard.py'
-      - 'scripts/generate_taxonomy.py'
-      - 'scripts/build_graph.py'
-      - 'scripts/classify.py'
-      - 'scripts/taxonomy.py'
+      - 'scripts/**.py'          # any generator/validator change
       - 'data/taxonomy/categories.yaml'
       - 'data/signals.json'
-      - 'index.html'
+      - '**.html'                # ANY page (index.html, why.html, and any future
+                                 # page) — so a static-page edit always redeploys,
+                                 # no manual run needed. entry/*.html is gitignored,
+                                 # so it never triggers this anyway.
   schedule:
     # Safety net only. The normal path is event-driven: a merged signals PR pushes
     # data/signals.json (see the push paths above) and rebuilds the site at once.
