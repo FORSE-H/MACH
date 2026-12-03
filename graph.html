@@ -42,9 +42,22 @@
   .legend .dot { width:13px; height:13px; border-radius:50%; flex:none; }
   .legend .row.off { opacity:.35; }
 
-  .controls { display:flex; flex-direction:column; gap:10px; margin-bottom:20px; }
+  .controls { display:flex; flex-direction:column; gap:10px; margin-bottom:16px; }
   .controls input { font:inherit; font-size:.9rem; padding:8px 11px; border:1px solid var(--border); border-radius:8px; background:var(--white); color:var(--gray-900); width:100%; }
   .controls input:focus { outline:2px solid var(--teal-500); outline-offset:1px; }
+
+  .lenses { margin-bottom:16px; }
+  .lenses .lbl { font-size:.72rem; font-family:'DM Mono',monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--gray-500); margin:0 0 8px; }
+  .lens-row { display:flex; flex-wrap:wrap; gap:6px; }
+  .lens { font:inherit; font-size:.8rem; padding:5px 10px; border:1px solid var(--border); border-radius:999px; background:var(--white); color:var(--gray-700); cursor:pointer; }
+  .lens:hover { border-color:var(--teal-500); color:var(--teal-700); }
+  .lens.active { background:var(--teal-700); border-color:var(--teal-700); color:#fff; }
+  .toggle-row { display:flex; align-items:center; gap:8px; font-size:.86rem; color:var(--gray-700); margin-top:10px; cursor:pointer; user-select:none; }
+  .toggle-row input { width:auto; }
+  #lic-legend { display:none; flex-direction:column; gap:5px; margin-top:10px; }
+  #lic-legend.show { display:flex; }
+  #lic-legend .row { display:flex; align-items:center; gap:8px; font-size:.8rem; color:var(--gray-700); }
+  #lic-legend .dot { width:11px; height:11px; border-radius:3px; flex:none; }
 
   .details { border-top:1px solid var(--border); padding-top:16px; }
   .details .placeholder { color:var(--gray-300); font-size:.88rem; }
@@ -84,6 +97,18 @@
     <div class="controls">
       <input type="search" id="search" placeholder="Search a tool, standard, language…" autocomplete="off">
     </div>
+    <div class="lenses">
+      <p class="lbl">Lenses</p>
+      <div class="lens-row">
+        <button class="lens active" data-lens="all">All</button>
+        <button class="lens" data-lens="standards">Standards</button>
+        <button class="lens" data-lens="multi-standard">Multi-standard</button>
+        <button class="lens" data-lens="org">Org &rarr; Tool</button>
+        <button class="lens" data-lens="license">By licence</button>
+      </div>
+      <label class="toggle-row"><input type="checkbox" id="hide-unlinked"> Hide unlinked entries</label>
+      <div id="lic-legend"></div>
+    </div>
     <div class="legend" id="legend"></div>
     <div class="details" id="details">
       <p class="placeholder">Click a node to see what it connects to.</p>
@@ -91,7 +116,7 @@
   </aside>
 </div>
 
-<footer>MACH — reuse graph (Layer A: standards · languages · organisations). Dependency edges (library reuse) coming as enrichment lands. · <a href="graph.json">graph.json</a></footer>
+<footer>MACH reuse graph — standards, languages, organisations and licence lenses over the catalogue. Dependency edges (library reuse) are coming as enrichment lands. · <a href="graph.json">graph.json</a></footer>
 
 <script>
 (function () {
@@ -118,6 +143,7 @@
       g.meta.edge_count + " connections";
     render(g);
     buildLegend();
+    buildLicLegend();
   }).catch(function () {
     document.getElementById("intro-stat").textContent = "graph data unavailable";
   });
@@ -125,7 +151,7 @@
   function render(g) {
     var els = [];
     g.nodes.forEach(function (n) {
-      els.push({ data: { id: n.id, label: n.label, kind: nodeKind(n.type), degree: n.degree } });
+      els.push({ data: { id: n.id, label: n.label, kind: nodeKind(n.type), degree: n.degree, license: n.license || "" } });
     });
     g.edges.forEach(function (e, i) {
       els.push({ data: { id: "e" + i, source: e.source, target: e.target, etype: e.type } });
@@ -203,22 +229,96 @@
   function clearHighlight() { cy.elements().removeClass("faded hl"); }
   function showPlaceholder() { detailsEl.innerHTML = '<p class="placeholder">Click a node to see what it connects to.</p>'; }
 
+  // Legend type-visibility, shared with the lenses so the two compose.
+  var typeActive = { standard: true, language: true, org: true, tool: true };
+
   function buildLegend() {
     var el = document.getElementById("legend");
-    var active = { standard: true, language: true, org: true, tool: true };
     Object.keys(TYPES).forEach(function (k) {
       var row = document.createElement("div");
       row.className = "row";
       row.innerHTML = '<span class="dot" style="background:' + TYPES[k].color + '"></span>' + TYPES[k].label;
       row.addEventListener("click", function () {
-        active[k] = !active[k];
-        row.classList.toggle("off", !active[k]);
-        cy.nodes().forEach(function (n) {
-          n.style("display", active[n.data("kind")] ? "element" : "none");
-        });
+        typeActive[k] = !typeActive[k];
+        row.classList.toggle("off", !typeActive[k]);
+        applyLens(currentLens);   // re-apply so lens + legend compose
       });
       el.appendChild(row);
     });
+  }
+
+  // ---- Lenses + hide-unlinked --------------------------------------------
+  // A lens sets which nodes are visible (display) over the SAME graph.json,
+  // so exploring is one click instead of hand-filtering the legend.
+
+  // Family colours for the licence lens (permissive / copyleft / data / other).
+  function licFamily(l) {
+    if (!l) return "none";
+    var s = l.toLowerCase();
+    if (/mit|apache|bsd|isc|0bsd|mpl|unlicen/.test(s)) return "permissive";
+    if (/gpl|agpl|lgpl|eupl|osl/.test(s)) return "copyleft";
+    if (/cc-?by|cc0|cdla|odbl|odc/.test(s)) return "data";
+    return "other";
+  }
+  var LIC_COLORS = {
+    permissive: "#1D9E75", copyleft: "#D97706", data: "#4F46E5",
+    other: "#94928a", none: "#cfccc2"
+  };
+  var LIC_LABELS = {
+    permissive: "Permissive (MIT, Apache, BSD…)", copyleft: "Copyleft (GPL, AGPL…)",
+    data: "Open-data (CC-BY, CC0…)", other: "Other / custom", none: "No licence recorded"
+  };
+
+  function show(node, on) { node.style("display", on ? "element" : "none"); }
+  function isTool(n) { return n.data("kind") === "tool"; }
+  function hideUnlinkedOn() { return document.getElementById("hide-unlinked").checked; }
+
+  function applyLens(lens) {
+    if (!cy) return;
+    clearHighlight();
+    // reset licence colouring unless the licence lens is active
+    cy.nodes().forEach(function (n) { n.removeStyle("background-color"); });
+    document.getElementById("lic-legend").classList.toggle("show", lens === "license");
+
+    cy.nodes().forEach(function (n) {
+      var kind = n.data("kind");
+      var vis = true;
+      if (lens === "standards") {
+        // tools that implement a standard, plus the standard hubs
+        vis = (kind === "standard") || (isTool(n) && n.connectedEdges('[etype="implements"]').length > 0);
+      } else if (lens === "multi-standard") {
+        vis = (kind === "standard") || (isTool(n) && n.connectedEdges('[etype="implements"]').length >= 2);
+      } else if (lens === "org") {
+        vis = (kind === "org") || (isTool(n) && n.connectedEdges('[etype="by-org"]').length > 0);
+      } else if (lens === "license") {
+        vis = isTool(n); // colour tools by licence family, hide hubs
+        if (vis) n.style("background-color", LIC_COLORS[licFamily(n.data("license"))]);
+      }
+      // legend type-toggles compose with the lens
+      if (vis && !typeActive[kind]) vis = false;
+      // hide-unlinked applies on top of any lens
+      if (vis && hideUnlinkedOn() && isTool(n) && n.data("degree") === 0) vis = false;
+      show(n, vis);
+    });
+    // edges follow their endpoints (cytoscape hides edges whose node is hidden)
+  }
+
+  var currentLens = "all";
+  Array.prototype.forEach.call(document.querySelectorAll(".lens"), function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".lens").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      currentLens = btn.getAttribute("data-lens");
+      applyLens(currentLens);
+    });
+  });
+  document.getElementById("hide-unlinked").addEventListener("change", function () { applyLens(currentLens); });
+
+  function buildLicLegend() {
+    var el = document.getElementById("lic-legend");
+    el.innerHTML = Object.keys(LIC_LABELS).map(function (k) {
+      return '<div class="row"><span class="dot" style="background:' + LIC_COLORS[k] + '"></span>' + LIC_LABELS[k] + '</div>';
+    }).join("");
   }
 
   // Search: highlight matching nodes.
