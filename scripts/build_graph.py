@@ -62,21 +62,28 @@ def build() -> dict:
     nodes: dict[str, dict] = {}
     edges: list[dict] = []
 
-    def add_node(node_id: str, label: str, ntype: str) -> None:
+    def add_node(node_id: str, label: str, ntype: str, **extra) -> None:
         if node_id not in nodes:
             nodes[node_id] = {"id": node_id, "label": label, "type": ntype, "degree": 0}
+        # Attach any extra attributes (e.g. license) to the node.
+        for k, v in extra.items():
+            if v is not None:
+                nodes[node_id][k] = v
 
     def add_edge(src: str, dst: str, etype: str) -> None:
         edges.append({"source": src, "target": dst, "type": etype})
         nodes[src]["degree"] = nodes.get(src, {}).get("degree", 0) + 1
         nodes[dst]["degree"] = nodes.get(dst, {}).get("degree", 0) + 1
 
-    # Entry nodes first, so edges can reference them.
+    # Entry nodes first, so edges can reference them. license is carried as a node
+    # attribute (not a hub node — it's a property to colour/filter by, not
+    # connective tissue), so the graph can offer a licence lens.
     for e in entries:
         ident = e.get("identifier")
         if not ident:
             continue
-        add_node(f"entry:{ident}", e.get("name", ident), f"entry:{_category(e)}")
+        lic = e.get("license") or None
+        add_node(f"entry:{ident}", e.get("name", ident), f"entry:{_category(e)}", license=lic)
 
     # Hub nodes + edges.
     for e in entries:
