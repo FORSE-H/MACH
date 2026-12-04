@@ -53,6 +53,9 @@ jobs:
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 
+      - name: Build graph.json (gitignored; the graph tests fetch it, like deploy does)
+        run: python scripts/build_graph.py
+
       - name: Run E2E tests
         run: npx playwright test
 

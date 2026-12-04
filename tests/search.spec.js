@@ -127,6 +127,48 @@ test('a two-word licence query ("MIT license") also routes to the local filter',
   await expect.poll(() => matchedCount(page)).toBeGreaterThan(mitTotal - 5);
 });
 
+test('search matches a word in the description/keywords, not just the name', async ({ page }) => {
+  // Find a distinctive word that appears in some card's data-search (name + full
+  // description + keywords) but NOT in its visible name — proving local search now
+  // reaches description/keywords, not just the name (the old behaviour).
+  const probe = await page.$$eval(CARD, (cards) => {
+    for (const c of cards) {
+      const hay = (c.getAttribute('data-search') || '');
+      const name = (c.querySelector('.entry-name')?.textContent || '').toLowerCase();
+      for (const w of ['wearable', 'segmentation', 'federated', 'radiology', 'ontology', 'duckdb']) {
+        if (hay.includes(w) && !name.includes(w)) return w;
+      }
+    }
+    return null;
+  });
+  expect(probe).not.toBeNull(); // such a word exists in the catalogue
+
+  await page.fill(SEARCH, probe); // local filter on typing — no AI button needed
+  await expect.poll(() => matchedCount(page)).toBeGreaterThan(0);
+
+  // Every matched card actually contains the word in its data-search.
+  const off = await page.evaluate(
+    (w) =>
+      window.MACHFilters.getVisible().filter(
+        (c) => !((c.getAttribute('data-search') || '').includes(w))
+      ).length,
+    probe
+  );
+  expect(off).toBe(0);
+});
+
+test('multi-word search requires all words (AND)', async ({ page }) => {
+  await page.fill(SEARCH, 'open source');
+  // Every match must contain BOTH words somewhere in its data-search (AND, not OR).
+  const off = await page.evaluate(() =>
+    window.MACHFilters.getVisible().filter((c) => {
+      const h = c.getAttribute('data-search') || '';
+      return !(h.includes('open') && h.includes('source'));
+    }).length
+  );
+  expect(off).toBe(0);
+});
+
 test('clearing the search returns to the full catalogue', async ({ page }) => {
   const allMatched = await matchedCount(page);   // every entry, unfiltered
   await page.fill(SEARCH, 'python');
