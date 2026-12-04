@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -83,7 +84,11 @@ def build() -> dict:
         if not ident:
             continue
         lic = e.get("license") or None
-        add_node(f"entry:{ident}", e.get("name", ident), f"entry:{_category(e)}", license=lic)
+        link = e.get("codeRepository") or e.get("url") or None
+        add_node(
+            f"entry:{ident}", e.get("name", ident), f"entry:{_category(e)}",
+            license=lic, url=link,
+        )
 
     # Hub nodes + edges.
     for e in entries:
@@ -151,6 +156,20 @@ def main() -> int:
     args = ap.parse_args()
 
     graph = build()
+
+    # Self-check: every tool (entry) node must carry a url, or the graph's
+    # clickable-node feature silently breaks. Fail loudly if the builder ever
+    # stops emitting it (this repo's scripts self-verify; there is no pytest).
+    tools = [n for n in graph["nodes"] if n["type"].startswith("entry:")]
+    missing = [n["id"] for n in tools if not n.get("url")]
+    if missing:
+        print(
+            f"ERROR: {len(missing)} tool nodes have no url (e.g. {missing[:3]})",
+            file=sys.stderr,
+        )
+        return 1
+    print(f"  self-check: all {len(tools)} tool nodes carry a url")
+
     args.out.write_text(json.dumps(graph, ensure_ascii=False) + "\n", encoding="utf-8")
     m = graph["meta"]
     print(

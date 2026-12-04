@@ -219,6 +219,10 @@ def build_entries_html(entries):
         cat         = e.get("_cat", "")
 
         short_desc  = (description[:140] + "…") if len(description) > 143 else description
+        # Full searchable text (name + full description + keywords), lowercased —
+        # emitted as data-search so local search covers more than the visible name.
+        _keywords   = " ".join(e.get("keywords") or [])
+        search_hay  = f"{name} {description} {_keywords}".lower()
         cat_label   = _category_label(cat)
         entry_type  = get_entry_type(e)
         license_str = get_license_short(e)
@@ -291,7 +295,7 @@ def build_entries_html(entries):
         on_hf      = "1" if signals.get("hf_downloads") not in (None, "", 0) \
                              or e.get("mach:huggingFaceUrl") else ""
 
-        cards.append(f"""    <div class="entry-card" data-cat="{cat}" data-license="{license_str}" data-license-bucket="{lic_bucket}" data-lang="{esc_attr(lang_val)}" data-health="{health_val}" data-governance="{gov_val}" data-pypi="{on_pypi}" data-hf="{on_hf}" data-judgement="{judgement}">
+        cards.append(f"""    <div class="entry-card" data-cat="{cat}" data-license="{license_str}" data-license-bucket="{lic_bucket}" data-lang="{esc_attr(lang_val)}" data-health="{health_val}" data-governance="{gov_val}" data-pypi="{on_pypi}" data-hf="{on_hf}" data-judgement="{judgement}" data-search="{esc_attr(search_hay)}">
       <div class="entry-card-meta">
         <span class="entry-cat">{cat_label}</span>{stars_badge}{judgement_badge}
       </div>

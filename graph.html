@@ -151,7 +151,7 @@
   function render(g) {
     var els = [];
     g.nodes.forEach(function (n) {
-      els.push({ data: { id: n.id, label: n.label, kind: nodeKind(n.type), degree: n.degree, license: n.license || "" } });
+      els.push({ data: { id: n.id, label: n.label, kind: nodeKind(n.type), degree: n.degree, license: n.license || "", url: n.url || "" } });
     });
     g.edges.forEach(function (e, i) {
       els.push({ data: { id: "e" + i, source: e.source, target: e.target, etype: e.type } });
@@ -185,6 +185,12 @@
 
     cy.on("tap", "node", function (ev) { showDetails(ev.target); });
     cy.on("tap", function (ev) { if (ev.target === cy) { clearHighlight(); showPlaceholder(); } });
+    // Double-click a tool node to open its repo/website directly. Single-click
+    // still opens the inspector, so nothing is lost.
+    cy.on("dbltap", "node", function (ev) {
+      var u = ev.target.data("url");
+      if (u) window.open(u, "_blank", "noopener");
+    });
   }
 
   function showDetails(node) {
@@ -200,6 +206,11 @@
     if (kind === "tool") {
       var ident = id.replace(/^entry:/, "");
       html += '<a class="open-link" href="entry/' + encodeURIComponent(ident) + '.html">Open entry →</a>';
+      var nodeUrl = node.data("url");
+      if (nodeUrl) {
+        var isRepo = /github\.com|gitlab\.|codeberg\.|bitbucket\./.test(nodeUrl);
+        html += ' &nbsp; <a class="open-link" href="' + esc(nodeUrl) + '" target="_blank" rel="noopener">&#8599; ' + (isRepo ? "Repository" : "Website") + '</a>';
+      }
       var hubs = neighbors.filter(function (n) { return n.data("kind") !== "tool"; });
       if (hubs.length) {
         html += '<p class="n-stat" style="margin-top:12px">Connected to:</p><ul>';
