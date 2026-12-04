@@ -845,6 +845,10 @@
     font-family: 'DM Mono', monospace;
   }
   .semantic-status a { cursor: pointer; }
+  .link-btn {
+    background: none; border: none; padding: 0; cursor: pointer;
+    font: inherit; color: var(--teal-700); text-decoration: underline;
+  }
 
   /* Sample question chips — give the empty search box a starting point. */
   .sample-qs { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-top: .6rem; }
@@ -4369,7 +4373,7 @@
 
       const n = F.getVisible().length;
       status.hidden = false;
-      status.innerHTML = `Showing all <strong>${esc(langVal)}</strong> entries (${n}) — filtered by language. <a id="sem-clear">Clear</a>`;
+      status.innerHTML = `Showing all <strong>${esc(langVal)}</strong> entries (${n}) — filtered by language. <button type="button" id="sem-clear" class="link-btn">Clear</button>`;
       document.getElementById('sem-clear').addEventListener('click', () => {
         F.active.lang = ''; if (langSel) langSel.value = ''; input.value = ''; F.active.search = '';
         F.applyFilters(); status.hidden = true;
@@ -4389,7 +4393,7 @@
 
       const n = F.getVisible().length;
       status.hidden = false;
-      status.innerHTML = `Showing all <strong>${esc(licVal.toUpperCase())}</strong> entries (${n}) — filtered by licence. <a id="sem-clear">Clear</a>`;
+      status.innerHTML = `Showing all <strong>${esc(licVal.toUpperCase())}</strong> entries (${n}) — filtered by licence. <button type="button" id="sem-clear" class="link-btn">Clear</button>`;
       document.getElementById('sem-clear').addEventListener('click', () => {
         F.active.licenseRaw = ''; input.value = ''; F.active.search = '';
         F.applyFilters(); status.hidden = true;
@@ -4468,10 +4472,10 @@
       });
       const safeQ = q.replace(/[<>&]/g, '');
       if (shown === 0) {
-        status.innerHTML = `No strong matches for "${safeQ}". Try a fuller phrase (e.g. "diabetes management app"), or <a id="sem-clear">browse all</a>.`;
+        status.innerHTML = `No strong matches for "${safeQ}". Try a fuller phrase (e.g. "diabetes management app"), or <button type="button" id="sem-clear" class="link-btn">browse all</button>.`;
       } else {
         const tip = shown <= 2 ? ' Tip: a fuller phrase finds more.' : '';
-        status.innerHTML = `${shown} relevant ${shown === 1 ? 'result' : 'results'} for "${safeQ}", ranked by meaning.${tip} <a id="sem-clear">Clear</a>`;
+        status.innerHTML = `${shown} relevant ${shown === 1 ? 'result' : 'results'} for "${safeQ}", ranked by meaning.${tip} <button type="button" id="sem-clear" class="link-btn">Clear</button>`;
       }
       document.getElementById('sem-clear').addEventListener('click', clearSemantic);
     } catch (err) {
