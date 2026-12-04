@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MACH Sustainability</title>
+<meta name="description" content="How MACH thinks about sustainability: reusing open tools avoids rebuilding and its carbon, and MACH measures its own software carbon intensity against the ISO/IEC 21031 (GSF SCI) standard instead of assigning green scores it cannot verify.">
+<link rel="icon" href="logos/mach-icon.svg">
+<style>
+  :root {
+    --teal-900:#04342C; --teal-700:#0F6E56; --teal-500:#1D9E75;
+    --teal-300:#5DCAA5; --teal-100:#9FE1CB; --teal-50:#E1F5EE;
+    --ink:#122019; --gray-500:#5a6b63; --border:rgba(0,0,0,0.08);
+    --bg:#fbfdfc; --white:#ffffff;
+    --font-head:'Space Grotesk',-apple-system,'Segoe UI',system-ui,sans-serif;
+    --font-body:'Inter',-apple-system,'Segoe UI',system-ui,sans-serif;
+    --font-mono:'DM Mono',ui-monospace,monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink:#eaf5f0; --gray-500:#8aa89c; --border:rgba(255,255,255,0.12);
+      --bg:#0b1a17; --white:#0f241f; --teal-50:#0f241f; --teal-700:#5DCAA5;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink:#eaf5f0; --gray-500:#8aa89c; --border:rgba(255,255,255,0.12);
+    --bg:#0b1a17; --white:#0f241f; --teal-50:#0f241f; --teal-700:#5DCAA5;
+    color-scheme:dark;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:var(--font-body); background:var(--bg); color:var(--ink);
+         line-height:1.55; }
+  a { color:var(--teal-700); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+
+  nav { display:flex; align-items:center; justify-content:space-between;
+        padding:1rem max(16px,env(safe-area-inset-left,0px));
+        padding-right:max(16px,env(safe-area-inset-right,0px));
+        border-bottom:1px solid var(--border); position:sticky;
+        top:env(safe-area-inset-top,0px); background:var(--bg); z-index:10; }
+  .nav-brand { font-family:var(--font-head); font-weight:700; font-size:1.1rem;
+               display:flex; align-items:center; gap:.5rem; color:var(--ink); }
+  .nav-brand img { height:1.5rem; width:1.5rem; }
+  .nav-brand b { color:var(--teal-500); }
+  .nav-links { display:flex; gap:1.25rem; font-size:.9rem; list-style:none; }
+  @media (max-width:640px){ .nav-links li:not(.keep){ display:none; } }
+
+  .wrap { max-width:1080px; margin:0 auto;
+          padding:0 max(16px,env(safe-area-inset-left,0px));
+          padding-right:max(16px,env(safe-area-inset-right,0px)); }
+
+  /* ---- Hero board ---- */
+  .board { background:var(--teal-900); color:#eaf5f0; border-radius:16px;
+           margin:2.5rem 0 1rem; padding:2.25rem clamp(16px,4vw,2.25rem);
+           border:1px solid var(--teal-700); }
+  .eyebrow { font-family:var(--font-head); text-transform:uppercase;
+             letter-spacing:0.16em; font-size:0.7rem; color:var(--teal-300);
+             font-weight:600; }
+  .thesis { font-family:var(--font-head); font-weight:600; text-wrap:balance;
+            font-size:clamp(1.5rem,4.2vw,2.6rem); line-height:1.14;
+            margin:.5rem 0 0; letter-spacing:-0.01em; color:#f3faf7; }
+  .thesis .g { color:#F2B84B; }
+  .thesis-sub { color:#9fc7b8; font-size:.98rem; margin:.9rem 0 0; max-width:64ch; }
+
+  /* ---- Headline SCI number ---- */
+  .figure-row { display:flex; flex-wrap:wrap; gap:14px; margin-top:1.6rem; }
+  .fig { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12);
+         border-radius:14px; padding:14px 18px; min-width:0; }
+  .fig .n { font-family:var(--font-head); font-weight:700; color:#f3faf7;
+            font-size:clamp(1.3rem,3vw,1.8rem); line-height:1; font-variant-numeric:tabular-nums; }
+  .fig .l { color:#9fc7b8; font-size:.8rem; margin-top:.4rem; }
+  .board-note { font-size:.76rem; color:#7fa495; margin-top:1.1rem; font-family:var(--font-mono); }
+
+  /* ---- Narrative ---- */
+  .section { padding:2.75rem 0; }
+  .section-label { font-family:var(--font-head); text-transform:uppercase;
+                   letter-spacing:.12em; font-size:.72rem; font-weight:600;
+                   color:var(--teal-700); margin-bottom:.5rem; }
+  h2 { font-family:var(--font-head); font-weight:600; font-size:clamp(1.4rem,3vw,2rem);
+       line-height:1.15; letter-spacing:-0.01em; text-wrap:balance; }
+  .lead { color:var(--gray-500); font-size:1.02rem; margin-top:.9rem; max-width:64ch; }
+  .measured-on { font-family:var(--font-mono); font-size:.8rem; color:var(--gray-500);
+                 margin-top:.6rem; }
+  .points { list-style:none; margin:1.5rem 0 0; padding:0; max-width:68ch;
+            display:flex; flex-direction:column; gap:.85rem; }
+  .points li { position:relative; padding-left:1.4rem; color:var(--gray-500);
+               font-size:.98rem; line-height:1.5; }
+  .points li::before { content:""; position:absolute; left:0; top:.55em;
+                       width:8px; height:8px; border-radius:50%; background:var(--teal-500); }
+  .points li b { color:var(--ink); font-weight:600; }
+
+  /* ---- Calculation table ---- */
+  .calc-wrap { overflow-x:auto; margin-top:1.4rem; border:1px solid var(--border);
+               border-radius:12px; }
+  table.calc { border-collapse:collapse; width:100%; font-size:.9rem; min-width:560px; }
+  table.calc th, table.calc td { text-align:left; padding:.7rem .9rem;
+       border-bottom:1px solid var(--border); vertical-align:top; }
+  table.calc thead th { font-family:var(--font-head); font-size:.72rem;
+       text-transform:uppercase; letter-spacing:.08em; color:var(--teal-700); }
+  table.calc td.num { font-variant-numeric:tabular-nums; white-space:nowrap; }
+  table.calc tr:last-child td { border-bottom:none; }
+  table.calc .src { font-size:.78rem; color:var(--gray-500); }
+  .formula { font-family:var(--font-mono); background:var(--teal-50);
+             border:1px solid var(--border); border-radius:10px; padding:.8rem 1rem;
+             margin-top:1.2rem; font-size:.95rem; color:var(--ink); overflow-x:auto; }
+
+  .callout { background:var(--teal-50); border:1px solid var(--border);
+             border-left:3px solid var(--teal-500); border-radius:10px;
+             padding:1rem 1.2rem; margin-top:1.4rem; font-size:.92rem;
+             color:var(--ink); max-width:70ch; }
+  .callout b { color:var(--teal-700); }
+
+  .further { font-size:.85rem; color:var(--gray-500); max-width:74ch;
+             padding-top:1.1rem; border-top:1px solid var(--border); margin-top:1.6rem; }
+  .further-label { display:block; font-family:var(--font-head); text-transform:uppercase;
+                   letter-spacing:.12em; font-size:.68rem; font-weight:600;
+                   color:var(--teal-700); margin-bottom:.4rem; }
+  .further ul { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:.35rem; }
+
+  footer { border-top:1px solid var(--border); padding:1.75rem 0; margin-top:1rem;
+           font-size:.85rem; color:var(--gray-500); }
+  .btn { display:inline-flex; align-items:center; gap:.4rem; font-family:var(--font-head);
+         font-weight:500; font-size:.9rem; border-radius:999px; padding:.55rem 1.1rem;
+         background:var(--teal-700); color:#fff; border:1px solid var(--teal-700); }
+  .btn:hover { text-decoration:none; background:var(--teal-500); border-color:var(--teal-500); }
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-brand" href="index.html"><img src="logos/mach-icon.svg" alt="">M<b>A</b>CH</a>
+  <ul class="nav-links">
+    <li><a href="index.html#catalog">Catalog</a></li>
+    <li><a href="index.html#categories">Categories</a></li>
+    <li class="keep"><a href="why.html">Why</a></li>
+    <li><a href="index.html#suggest">Contribute</a></li>
+    <li class="keep"><a href="https://github.com/FORSE-H/MACH">GitHub &#x2192;</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+
+  <div class="board">
+    <p class="eyebrow">Sustainability</p>
+    <h1 class="thesis">We support the <span class="g">Software Carbon Intensity</span> principles &mdash; and we measure MACH by them.</h1>
+    <p class="thesis-sub">
+      MACH exists to promote the discovery, assessment and reuse of open-source software in healthcare.
+      Reuse is good for the planet too: an open tool that already works is one a team doesn't rebuild.
+      We follow the Green Software Foundation's SCI standard (ISO/IEC&nbsp;21031), and below we apply it
+      to ourselves.
+    </p>
+    <div class="figure-row">
+      <div class="fig"><div class="n">~0.6&ndash;0.9&nbsp;kg</div><div class="l">CO&#8322;e per year to run MACH's whole public deployment (estimated)</div></div>
+      <div class="fig"><div class="n">~82&ndash;135&nbsp;g</div><div class="l">CO&#8322;e per 1,000 requests served (its SCI score, estimated)</div></div>
+      <div class="fig"><div class="n">ISO/IEC 21031</div><div class="l">the Green Software Foundation standard we follow</div></div>
+    </div>
+    <p class="board-note">Figures measured 4 December 2026; re-checked when the deployment changes.</p>
+  </div>
+
+  <!-- 1. The honest principle -->
+  <div class="section">
+    <p class="section-label">Why this is here</p>
+    <h2>Reuse of open software is good for healthcare and for the planet</h2>
+    <p class="lead">
+      MACH helps people find, assess and reuse open-source software in healthcare. When a team reuses an
+      open tool that already works, it skips building, hosting and training another one &mdash; which saves
+      their time and the compute and carbon that work would have cost.
+    </p>
+    <p class="lead">
+      We don't put a carbon figure on the tools in the catalogue, because a tool's footprint depends on how
+      and where someone runs it, which we can't see from outside. If a project publishes its own
+      <a href="https://greensoftware.foundation/standards/certification/" target="_blank" rel="noopener">GSF&nbsp;SCI certification</a>,
+      we'll link to it. What we can do is measure MACH itself, which is what the rest of this page does.
+    </p>
+  </div>
+
+  <!-- 2. The MACH SCI self-assessment -->
+  <div class="section">
+    <p class="section-label">MACH's own SCI &mdash; self-assessment</p>
+    <h2>What it costs to run MACH</h2>
+    <p class="measured-on">Measured 4 December 2026. We re-check it when the deployment changes.</p>
+    <p class="lead">
+      This is a self-attested estimate following ISO/IEC&nbsp;21031. MACH is built to be light: the site is
+      static (GitHub Pages, nothing rendered on a server), the API and MCP service sleep when no one is
+      using them, the catalogue is baked into the image so there is no always-on database, and only two
+      short jobs run each week to refresh it. That keeps the footprint small.
+    </p>
+
+    <div class="formula">SCI = (E &times; I + M) / R &nbsp; &mdash; &nbsp; emissions per functional unit (ISO/IEC&nbsp;21031:2024)</div>
+
+    <div class="calc-wrap">
+      <table class="calc">
+        <thead>
+          <tr><th>Term</th><th>What it covers in MACH</th><th class="num">Value (range)</th><th>Source / basis</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>E</b> &mdash; energy</td>
+            <td>Render API/MCP container (sleeps when idle; ~0.1&nbsp;vCPU) + 2 weekly GitHub&nbsp;Actions jobs (harvest&nbsp;+&nbsp;site build) + static CDN serving</td>
+            <td class="num">~1.4&ndash;2.4 kWh / yr</td>
+            <td class="src">Cloud Carbon Footprint power model; Sustainable Web Design v4 for CDN (~0.11&nbsp;kWh/GB). Modeled, not metered.</td>
+          </tr>
+          <tr>
+            <td><b>I</b> &mdash; carbon intensity</td>
+            <td>Grid where the service runs (Render, Frankfurt / Germany)</td>
+            <td class="num">353 gCO&#8322;e/kWh</td>
+            <td class="src">Umweltbundesamt 2024 (preliminary); cross-check 334&ndash;363 (Electricity Maps). Official statistic.</td>
+          </tr>
+          <tr>
+            <td><b>M</b> &mdash; embodied</td>
+            <td>Amortised hardware share (time-share &times; resource-share) for the container + CI runners</td>
+            <td class="num">~90 gCO&#8322;e / yr</td>
+            <td class="src">GSF SCI method (M = TE&times;TS&times;RS); illustrative TE ~1000&nbsp;kg/server. Standard method, uncertain TE.</td>
+          </tr>
+          <tr>
+            <td><b>R</b> &mdash; functional unit</td>
+            <td>Requests + page-views served over the year</td>
+            <td class="num">per 1,000 served</td>
+            <td class="src">Site analytics (GoatCounter) + API usage counter (/stats). Real counts.</td>
+          </tr>
+          <tr>
+            <td><b>Result</b></td>
+            <td>Annual operational + embodied, and the SCI rate</td>
+            <td class="num">~0.6&ndash;0.9 kg/yr<br>SCI ~82&ndash;135 g / 1k</td>
+            <td class="src">Computed from the above. See assumptions.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <b>For scale:</b> running MACH's entire public catalogue, API and MCP server for a whole year is
+      on the order of <b>a few kilometres of driving</b> in a petrol car. The largest single piece is the
+      static-site CDN transfer, not the API &mdash; because the API sleeps when no one is using it.
+    </div>
+
+    <p class="lead" style="margin-top:1.6rem;">
+      <b>Honest caveats.</b> Only the grid figure (I) and the usage counts (R) are measured. Energy (E)
+      and embodied carbon (M) are <em>modeled estimates</em> &mdash; cloud platforms don't expose
+      per-container kWh &mdash; so they are carried as ranges with stated assumptions (container awake
+      ~2&nbsp;h/day; two ~15&nbsp;min CI jobs/week; modest traffic). ISO/IEC&nbsp;21031 explicitly allows
+      such proxy estimation as long as the boundary and methodology are disclosed, which they are here.
+      The number will move as real traffic and the grid's carbon intensity change; we'd rather publish an
+      honest estimate than none.
+    </p>
+
+    <div class="further">
+      <span class="further-label">Reference methods &amp; sources</span>
+      <ul>
+        <li>Green Software Foundation &mdash; Software Carbon Intensity (SCI), ISO/IEC&nbsp;21031:2024. <a href="https://greensoftware.foundation/standards/sci/" target="_blank" rel="noopener">greensoftware.foundation/standards/sci</a></li>
+        <li>GSF SCI certification (self-attested, free). <a href="https://greensoftware.foundation/standards/certification/" target="_blank" rel="noopener">greensoftware.foundation/standards/certification</a></li>
+        <li>Azure Well-Architected &mdash; sustainability design methodology (7 principles). <a href="https://learn.microsoft.com/en-us/azure/well-architected/sustainability/sustainability-design-methodology" target="_blank" rel="noopener">learn.microsoft.com</a></li>
+        <li>Cloud Carbon Footprint &mdash; energy &amp; embodied methodology. <a href="https://www.cloudcarbonfootprint.org/docs/methodology/" target="_blank" rel="noopener">cloudcarbonfootprint.org</a></li>
+        <li>Sustainable Web Design &mdash; digital-emissions model (v4). <a href="https://sustainablewebdesign.org/estimating-digital-emissions-version-3/" target="_blank" rel="noopener">sustainablewebdesign.org</a></li>
+        <li>Umweltbundesamt &mdash; German grid CO&#8322; factor. <a href="https://www.umweltbundesamt.de/en/node/307525" target="_blank" rel="noopener">umweltbundesamt.de</a></li>
+      </ul>
+    </div>
+
+    <p style="margin-top:2rem;">
+      <a class="btn" href="why.html">&#x2190; Why MACH</a>
+      &nbsp;
+      <a class="btn" href="index.html#catalog" style="background:transparent;color:var(--teal-700);">Browse the catalog &#x2192;</a>
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <a href="index.html">machcatalog.org</a>
+  </div>
+</footer>
+</body>
+</html>
