@@ -47,7 +47,13 @@ jobs:
           python-version: '3.11'
 
       - name: Install Python dependencies
-        run: pip install requests pyyaml
+        run: pip install requests pyyaml pytest
+
+      - name: Run Python unit tests
+        # Unit tests for the catalogue scripts (e.g. the entry auto-scaffolder).
+        # Kept under tests/python/ so they don't collide with the Playwright
+        # *.spec.js e2e tests (those run in e2e.yml).
+        run: python -m pytest tests/python/ -q
 
       - name: Validate JSON syntax on all entries
         run: |
