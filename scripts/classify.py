@@ -1,24 +1,28 @@
 #!/usr/bin/env python3
 """classify.py — assign each entry's Function (mach:subcategory) deterministically.
 
-Type (mach:category) comes from the folder. Function is assigned here by ordered,
-published rules over the entry's harvested keywords and implemented standards:
-a rule fires when the keywords intersect its triggers, or supportsSpec names the
-standard. If no rule fires, a small curator table supplies the value (entries the
-rules could not decide). Every assignment records how it happened via
-`mach:subcategoryBy`:  "rule:keyword" | "rule:spec" | "curator".
+Type (mach:category) comes from the entry or its folder. Function is assigned here
+by ordered, published rules over the entry's harvested keywords and implemented
+standards, with a fallback to name + description text when keywords are empty or
+unmatched. If no rule fires, a curator table supplies the value (entries the
+rules could not decide).
+
+Every assignment records how it happened via `mach:subcategoryBy`:
+  "rule:keyword" | "rule:spec" | "rule:text" | "catalog" | "curator" | "existing" | "fallback".
 
 The allowed Functions per category are defined in data/taxonomy/categories.yaml
 and enforced here, so classification can never drift to a free-text value.
 
 Usage:
-    python scripts/classify.py            # apply to all entries
-    python scripts/classify.py --check    # report only, write nothing (CI)
+    python scripts/classify.py                 # apply to all entries
+    python scripts/classify.py --check         # report only, write nothing (CI)
+    python scripts/classify.py --fallback ...  # optional fallback function if unmatched
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 import yaml
@@ -26,27 +30,41 @@ import yaml
 ENTRIES_DIR = Path("entries")
 TAXONOMY = Path("data/taxonomy/categories.yaml")
 
+FOLDER_TO_CATEGORY: dict[str, str] = {
+    "models": "ai-ml-models",
+}
+
 # ── Ordered rules: category → [(function, {keyword triggers}, spec substring or None)] ──
 RULES: dict[str, list[tuple[str, set[str], str | None]]] = {
     "software": [
         ("medical-imaging", {"dicom", "medical-imaging", "radiology", "whole-slide-imaging",
                              "digital-pathology", "pathology", "computational-pathology",
-                             "neuroimaging", "mri", "ct", "pacs", "image-computing",
-                             "microscopy", "bioimage-analysis", "image-guided-therapy",
+                             "neuroimaging", "neuro-imaging", "neuroanatomical", "mri", "ct",
+                             "microct", "pacs", "image-computing", "microscopy",
+                             "cellular-segmentation", "segmentation", "volumetric", "morphometrics",
+                             "surface-rendering", "bioimage-analysis", "image-guided-therapy",
                              "surgical-navigation", "pet", "spect", "nuclear-medicine",
-                             "tomographic-reconstruction", "image-reconstruction"}, "dicom"),
-        ("interoperability", {"fhir", "interoperability", "hl7", "integration-engine", "openehr"}, "fhir"),
+                             "tomographic-reconstruction", "image-reconstruction", "meg", "fnirs",
+                             "ecog", "seeg", "electrophysiology", "polysomnographic", "eyegaze"}, "dicom"),
+        ("interoperability", {"fhir", "interoperability", "hl7", "integration-engine",
+                              "openehr", "cdisc", "adam", "rules-engine"}, "fhir"),
         ("clinical-system", {"ehr", "emr", "his", "clinical-decision-support", "decision-support",
-                             "hospital-information-system", "tumor-board"}, None),
+                             "hospital-information-system", "tumor-board", "patient-matching"}, None),
         ("privacy-deid", {"de-identification", "deidentification", "pii", "privacy", "redaction",
                           "anonymisation", "anonymization"}, None),
         ("pharmacometrics", {"pharmacometrics", "pk-pd", "pharmacokinetics", "pharmacodynamics", "nlme"}, None),
         ("federated-analytics", {"federated-learning", "federated-analysis"}, None),
         ("bioinformatics-pipeline", {"pipeline", "bioinformatics", "variant-calling", "genomics",
-                                     "signal-processing", "ecg", "workflow", "cheminformatics",
-                                     "molecular-descriptors", "computational-chemistry"}, None),
+                                     "single-cell", "metagenomes", "microbial", "network-analysis",
+                                     "drug-discovery", "molecular-simulation", "signal-processing",
+                                     "ecg", "workflow", "cheminformatics", "molecular-descriptors",
+                                     "computational-chemistry", "biopython"}, None),
         ("clinical-nlp", {"clinical-nlp", "named-entity-recognition", "ner", "nlp"}, None),
-        ("research-platform", {"research-platform", "data-platform", "biobank", "data-management"}, None),
+        ("research-platform", {"research-platform", "data-platform", "biobank", "data-management",
+                             "annotated-data", "survival-analysis", "statistical", "meta-analysis",
+                             "systematic-reviews", "evidence-synthesis", "causal-models",
+                             "decision-curve-analysis", "sample-size", "risk-of-bias",
+                             "reference-atlas", "simulation", "modelling", "modeling", "mesh"}, None),
         ("mhealth", {"mhealth", "mobile-health", "wearable", "digital-health", "cgm",
                      "continuous-glucose-monitoring", "diabetes", "automated-insulin-delivery",
                      "artificial-pancreas", "closed-loop", "remote-monitoring"}, None),
@@ -78,8 +96,10 @@ RULES: dict[str, list[tuple[str, set[str], str | None]]] = {
         ("benchmark", {"benchmark", "clinical-benchmark", "evaluation", "eval", "leaderboard",
                        "llm-evaluation"}, None),
         ("imaging-dataset", {"medical-imaging", "radiology", "pathology", "whole-slide-imaging",
-                             "digital-pathology", "histopathology"}, None),
-        ("clinical-dataset", {"ehr", "clinical", "icu", "patient", "cohort", "ecg", "eeg", "waveform"}, None),
+                             "digital-pathology", "histopathology", "anatomography", "anatomy",
+                             "neuromorpho", "morphology"}, None),
+        ("clinical-dataset", {"ehr", "clinical", "icu", "patient", "cohort", "ecg", "eeg",
+                              "waveform", "hirid", "mimic", "inspire", "picdb", "sicdb"}, None),
     ],
     "data-sources": [
         ("terminology", {"terminology", "ontology", "vocabulary", "snomed", "loinc", "icd"}, None),
@@ -117,29 +137,184 @@ CURATOR: dict[str, str] = {
     "openonco": "clinical-system",
     "veil": "privacy-deid",
     "no-show": "clinical-system",  # deployed hospital-operations prediction tool
+    "hirid": "clinical-dataset",
+    "mimic-iii": "clinical-dataset",
+    "mimic-iv-ed": "clinical-dataset",
+    "mimic-iv-ext-cardiac": "clinical-dataset",
+    "inspire": "clinical-dataset",
+    "picdb": "clinical-dataset",
+    "sicdb": "clinical-dataset",
+    "bodyparts3d": "imaging-dataset",
+    "neuromorpho": "imaging-dataset",
+    "z-anatomy": "imaging-dataset",
+    "admiral": "interoperability",
+    "afni": "medical-imaging",
+    "asreview": "research-platform",
+    "autodock-vina": "bioinformatics-pipeline",
+    "biogears": "research-platform",
+    "bioimage-model-zoo": "research-platform",
+    "brainbrowser": "medical-imaging",
+    "brainrender": "medical-imaging",
+    "brainstorm": "medical-imaging",
+    "brian2": "research-platform",
+    "camisim": "bioinformatics-pipeline",
+    "cellxgene": "bioinformatics-pipeline",
+    "chaste": "research-platform",
+    "citationchaser": "research-platform",
+    "cms-hte-patient-matching": "clinical-system",
+    "colabfold": "bioinformatics-pipeline",
+    "copasi": "bioinformatics-pipeline",
+    "cytomine": "medical-imaging",
+    "cytoscape": "bioinformatics-pipeline",
+    "dagitty": "research-platform",
+    "dcurves": "research-platform",
+    "deepchem": "bioinformatics-pipeline",
+    "eyemine": "research-platform",
+    "fast": "medical-imaging",
+    "febio": "research-platform",
+    "galaxy": "bioinformatics-pipeline",
+    "gnomad-browser": "bioinformatics-pipeline",
+    "gtsummary": "research-platform",
+    "hubmap-hra": "research-platform",
+    "jamovi": "research-platform",
+    "jasp": "research-platform",
+    "k-wave-python": "medical-imaging",
+    "lapy": "medical-imaging",
+    "matrad": "medical-imaging",
+    "medpy": "medical-imaging",
+    "meshlab": "medical-imaging",
+    "meta-r": "research-platform",
+    "metafor": "research-platform",
+    "mimic-code": "research-platform",
+    "mne-python": "medical-imaging",
+    "nest-simulator": "research-platform",
+    "neuron": "research-platform",
+    "neurovault": "medical-imaging",
+    "opencor": "research-platform",
+    "openice": "clinical-system",
+    "openmm": "bioinformatics-pipeline",
+    "openseadragon": "medical-imaging",
+    "opensim": "research-platform",
+    "osbv2": "research-platform",
+    "papaya": "medical-imaging",
+    "physicell": "research-platform",
+    "pingouin": "research-platform",
+    "plus-toolkit": "medical-imaging",
+    "pmsampsize": "research-platform",
+    "prisma2020": "research-platform",
+    "pyradiomics": "medical-imaging",
+    "ribodetector": "bioinformatics-pipeline",
+    "robvis": "research-platform",
+    "scib": "bioinformatics-pipeline",
+    "siibra-explorer": "medical-imaging",
+    "simnibs": "medical-imaging",
+    "simpleitk": "medical-imaging",
+    "slicermorph": "medical-imaging",
+    "slicerrt": "medical-imaging",
+    "sofa": "research-platform",
+    "spm": "medical-imaging",
+    "surf-ice": "medical-imaging",
+    "tableone": "research-platform",
+    "trackmate": "medical-imaging",
+    "vcell": "research-platform",
+    "vmtk": "medical-imaging",
+    "webplotdigitizer": "research-platform",
+    "yasa": "medical-imaging",
 }
+
+
+def _as_text(val: object) -> str:
+    if val is None:
+        return ""
+    if isinstance(val, str):
+        return val.strip()
+    if isinstance(val, list):
+        return " ".join(part for item in val if (part := _as_text(item)))
+    if isinstance(val, dict):
+        for key in ("@value", "name", "label", "identifier", "id"):
+            if key in val and isinstance(val[key], str) and val[key].strip():
+                return val[key].strip()
+    return ""
+
+
+def _extract_keywords(val: object) -> set[str]:
+    if not val:
+        return set()
+    items = val if isinstance(val, list) else [val]
+    out: set[str] = set()
+    for item in items:
+        text = _as_text(item).lower()
+        if not text:
+            continue
+        out.add(text)
+        normalized = re.sub(r"[\s_]+", "-", text).strip("-")
+        if normalized:
+            out.add(normalized)
+    return out
+
+
+def _infer_category(entry: dict, path: Path | None = None) -> str | None:
+    raw_cat = _as_text(entry.get("mach:category")).lower()
+    raw_cat = FOLDER_TO_CATEGORY.get(raw_cat, raw_cat)
+    if raw_cat in RULES:
+        return raw_cat
+    if path is not None:
+        for parent in path.parents:
+            candidate = parent.name.lower()
+            candidate = FOLDER_TO_CATEGORY.get(candidate, candidate)
+            if candidate in RULES:
+                return candidate
+    return raw_cat or None
 
 
 def load_allowed() -> dict[str, set[str]]:
     tax = yaml.safe_load(TAXONOMY.read_text(encoding="utf-8"))
-    out = {}
-    for c in tax["categories"]:
+    out: dict[str, set[str]] = {}
+    for c in tax.get("categories", []):
         out[c["id"]] = {fn["id"] for fn in c.get("functions", [])}
     return out
 
 
-def classify(entry: dict) -> tuple[str | None, str]:
-    """Return (function, how). how ∈ rule:keyword|rule:spec|catalog|existing|curator|unclassified."""
-    cat = entry.get("mach:category")
-    ident = entry.get("identifier", "")
+def classify(
+    entry: dict,
+    path: Path | None = None,
+    fallback: str | None = None,
+) -> tuple[str | None, str]:
+    """Return (function, how).
+
+    `how` in `rule:keyword|rule:spec|rule:text|catalog|existing|curator|fallback|unclassified`.
+    """
+    cat = _infer_category(entry, path)
+    ident = _as_text(entry.get("identifier"))
 
     if cat == "ai-tooling":
-        return entry.get("mach:subcategory"), "existing"
+        existing = _as_text(entry.get("mach:subcategory")) or None
+        if existing:
+            return existing, "existing"
+        if fallback:
+            return fallback, "fallback"
+        return None, "unclassified"
 
-    kws = {k.lower() for k in (entry.get("keywords") or [])}
-    specs = " ".join(entry.get("mach:supportsSpec") or []).lower()
+    kws = _extract_keywords(entry.get("keywords"))
+    specs = _as_text(entry.get("mach:supportsSpec")).lower()
 
-    for func, triggers, spec_sub in RULES.get(cat, []):
+    name_text = _as_text(entry.get("name"))
+    desc_text = _as_text(entry.get("description"))
+    text = f"{name_text} {desc_text}".lower().strip()
+    text_tokens = set(re.findall(r"[a-z0-9][a-z0-9+-]*", text)) if text else set()
+
+    def text_hits(triggers: set[str]) -> bool:
+        if not text:
+            return False
+        for t in triggers:
+            if "-" in t or " " in t:
+                if t.replace("-", " ") in text or t in text:
+                    return True
+            elif t in text_tokens:
+                return True
+        return False
+
+    for func, triggers, spec_sub in RULES.get(cat or "", []):
         if triggers and (kws & triggers):
             return func, "rule:keyword"
         if spec_sub and spec_sub in specs:
@@ -147,34 +322,56 @@ def classify(entry: dict) -> tuple[str | None, str]:
         if cat == "catalogs":
             return func, "catalog"
 
-    if ident in CURATOR:
+    if ident and ident in CURATOR:
         return CURATOR[ident], "curator"
+
+    for func, triggers, _spec_sub in RULES.get(cat or "", []):
+        if triggers and text_hits(triggers):
+            return func, "rule:text"
+
+    if fallback:
+        return fallback, "fallback"
+
     return None, "unclassified"
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true", help="report only; write nothing")
+    ap.add_argument(
+        "--fallback",
+        default=None,
+        help="optional allowed function ID to assign when no rule or curator entry matches",
+    )
     args = ap.parse_args()
 
     allowed = load_allowed()
     changed = 0
-    unclassified = []
-    bad_value = []
-    counts = {"rule:keyword": 0, "rule:spec": 0, "catalog": 0, "curator": 0, "existing": 0}
+    unclassified: list[str] = []
+    bad_value: list[str] = []
+    counts = {
+        "rule:keyword": 0,
+        "rule:spec": 0,
+        "rule:text": 0,
+        "catalog": 0,
+        "curator": 0,
+        "existing": 0,
+        "fallback": 0,
+    }
 
     for path in sorted(ENTRIES_DIR.rglob("*.jsonld")):
         if path.name.startswith("_"):
             continue
         d = json.loads(path.read_text(encoding="utf-8"))
-        func, how = classify(d)
-        cat = d.get("mach:category")
+        func, how = classify(d, path, fallback=args.fallback)
+        cat = _infer_category(d, path)
+        label = _as_text(d.get("identifier")) or path.stem
 
         if func is None:
-            unclassified.append(d.get("identifier"))
+            unclassified.append(label)
             continue
         if cat in allowed and func not in allowed[cat]:
-            bad_value.append(f"{d.get('identifier')}: {cat}/{func} not in vocab")
+            bad_value.append(f"{label}: {cat}/{func} not in vocab")
             continue
 
         counts[how] = counts.get(how, 0) + 1
