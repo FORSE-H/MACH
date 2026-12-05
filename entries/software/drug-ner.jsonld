@@ -42,7 +42,7 @@
   },
   "mach:governance": "vendor-led",
   "mach:category": "software",
-  "mach:subcategory": "clinical-nlp",
+  "mach:subcategory": "bioinformatics-pipeline",
   "mach:editorialReviewedAt": "2026-05-12",
   "mach:clinicalDomain": [
     "research",
