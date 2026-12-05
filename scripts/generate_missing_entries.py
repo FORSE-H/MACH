@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -44,7 +45,11 @@ GH_TREE = "https://github.com/FORSE-H/MACH/tree/main/entries"
 # match the catalogue's conventions exactly.
 TYPES: dict[str, list[str]] = {
     "software": ["schema:SoftwareApplication", "schema:SoftwareSourceCode"],
-    "ai-ml-models": ["schema:SoftwareApplication", "schema:SoftwareSourceCode", "mach:MLModel"],
+    "ai-ml-models": [
+        "schema:SoftwareApplication",
+        "schema:SoftwareSourceCode",
+        "mach:MLModel",
+    ],
     "ai-tooling": ["schema:SoftwareApplication", "schema:SoftwareSourceCode"],
     "datasets": ["schema:Dataset"],
     "data-sources": ["schema:DataCatalog", "mach:DataSource"],
@@ -108,10 +113,20 @@ def _evidence(sig: dict) -> list[dict]:
     signals = sig.get("signals") or {}
     homepage = signals.get("homepage")
     if repo:
-        ev.append({"@type": "schema:WebPage", "url": repo, "mach:evidenceType": "primary-repo"})
+        ev.append(
+            {
+                "@type": "schema:WebPage",
+                "url": repo,
+                "mach:evidenceType": "primary-repo",
+            }
+        )
     if homepage and homepage not in (repo, url):
         ev.append(
-            {"@type": "schema:WebPage", "url": homepage, "mach:evidenceType": "documentation"}
+            {
+                "@type": "schema:WebPage",
+                "url": homepage,
+                "mach:evidenceType": "documentation",
+            }
         )
     # Package registry evidence when the harvester discovered one.
     for key, label in (
@@ -128,7 +143,9 @@ def _evidence(sig: dict) -> list[dict]:
                 }
             )
     if not ev and url:
-        ev.append({"@type": "schema:WebPage", "url": url, "mach:evidenceType": "primary-repo"})
+        ev.append(
+            {"@type": "schema:WebPage", "url": url, "mach:evidenceType": "primary-repo"}
+        )
     return ev
 
 
@@ -142,6 +159,11 @@ def build_entry(sig: dict, folder: str, today: str) -> tuple[dict | None, list[s
     url = sig.get("url") or sig.get("code_repository")
     if not ident or not name or not category or not url:
         return None, [f"{ident or '?'}: missing identifier/name/category/url — skipped"]
+    # Identifier becomes a filename and an @id path segment: it must be a plain
+    # slug, never a path that could escape the entries folder. Refuse anything with
+    # a separator, '..', or whitespace rather than write a file outside the tree.
+    if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]*", ident):
+        return None, [f"{ident!r}: identifier is not a safe slug — skipped"]
 
     facts = _facts(sig)
     signals = sig.get("signals") or {}
@@ -154,10 +176,28 @@ def build_entry(sig: dict, folder: str, today: str) -> tuple[dict | None, list[s
         description = name  # minimal honest placeholder (name), flagged for review
         flags.append(f"{ident}: no harvested description — used name; review")
 
-    # licence — harvested SPDX, else honest no-licence sentinel.
+    # licence — tell it as it is. Not every licence is SPDX, and that's fine.
+    #   - a real value (SPDX or otherwise) is used verbatim;
+    #   - GitHub's "NOASSERTION" means the detector couldn't MAP it to SPDX — a
+    #     licence may well exist (e.g. 3D Slicer's BSD-style licence), so we must
+    #     NOT claim "no licence file". Represent it honestly as unverified, with a
+    #     note, and flag it for a human to record the real licence;
+    #   - a genuinely absent licence fact -> LicenseRef-no-license-file.
     lic_fact = facts.get("license")
     license_value = lic_fact["value"] if lic_fact and lic_fact.get("value") else None
-    if not license_value:
+    license_note = None
+    if license_value and license_value.strip().upper() == "NOASSERTION":
+        license_value = "LicenseRef-unverified"
+        license_note = (
+            "A licence was present but the automated detector could not "
+            "map it to an SPDX identifier; not yet verified against the "
+            "repository's LICENSE file."
+        )
+        flags.append(
+            f"{ident}: licence not SPDX-identified (NOASSERTION) — "
+            "LicenseRef-unverified; record the real licence on review"
+        )
+    elif not license_value:
         license_value = "LicenseRef-no-license-file"
         flags.append(f"{ident}: no harvested licence — LicenseRef-no-license-file")
 
@@ -174,6 +214,8 @@ def build_entry(sig: dict, folder: str, today: str) -> tuple[dict | None, list[s
         entry["codeRepository"] = sig["code_repository"]
 
     entry["license"] = license_value
+    if license_note:
+        entry["mach:licenseNote"] = license_note
 
     # dateModified from last commit (date part only), if harvested.
     last_commit = signals.get("repo_last_commit")
@@ -205,15 +247,19 @@ def build_entry(sig: dict, folder: str, today: str) -> tuple[dict | None, list[s
         flags.append(f"{ident}: subcategory classification skipped ({exc})")
 
     entry["mach:evidence"] = _evidence(sig)
-    entry["mach:autoGenerated"] = True  # provenance: this file was scaffolded from signals
+    entry["mach:autoGenerated"] = (
+        True  # provenance: this file was scaffolded from signals
+    )
 
     # Model-specific fields the schema expects (best-effort + flag the unharvestable).
     if category == "ai-ml-models":
         entry["mach:weightsLicense"] = license_value
         entry["mach:trainingDataSummary"] = "Not specified."
         entry["mach:intendedUse"] = description
-        flags.append(f"{ident}: model — weightsLicense defaulted to licence; "
-                     "trainingDataSummary/intendedUse need review")
+        flags.append(
+            f"{ident}: model — weightsLicense defaulted to licence; "
+            "trainingDataSummary/intendedUse need review"
+        )
 
     return entry, flags
 
@@ -246,7 +292,9 @@ def generate(write: bool) -> tuple[list[Path], list[str], list[str]]:
         out = ENTRIES_DIR / folder / f"{ident}.jsonld"
         if write:
             out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(json.dumps(entry, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            out.write_text(
+                json.dumps(entry, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+            )
         created.append(out)
 
     return created, flags, skipped
@@ -271,17 +319,27 @@ def validate(paths: list[Path]) -> list[str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--write", action="store_true", help="create the files (default: dry run)")
-    ap.add_argument("--check", action="store_true", help="dry run + report (write nothing)")
-    ap.add_argument("--validate", action="store_true", help="validate generated files; exit 1 on error")
+    ap.add_argument(
+        "--write", action="store_true", help="create the files (default: dry run)"
+    )
+    ap.add_argument(
+        "--check", action="store_true", help="dry run + report (write nothing)"
+    )
+    ap.add_argument(
+        "--validate",
+        action="store_true",
+        help="validate generated files; exit 1 on error",
+    )
     args = ap.parse_args()
     do_write = args.write and not args.check
 
     created, flags, skipped = generate(write=do_write)
 
     verb = "Created" if do_write else "Would create"
-    print(f"{verb} {len(created)} entries from signals.json "
-          f"({len(_existing_identifiers())} already exist).")
+    print(
+        f"{verb} {len(created)} entries from signals.json "
+        f"({len(_existing_identifiers())} already exist)."
+    )
     if skipped:
         print(f"\nSkipped {len(skipped)} (cannot build a valid entry):")
         for s in skipped:
@@ -298,7 +356,9 @@ def main() -> int:
             for e in errors:
                 print(f"  {e}", file=sys.stderr)
             return 1
-        print(f"\nValidation: all {len(created)} generated files pass required-field + JSON checks.")
+        print(
+            f"\nValidation: all {len(created)} generated files pass required-field + JSON checks."
+        )
 
     return 0
 

@@ -11,7 +11,9 @@ from pathlib import Path
 import pytest
 
 # Import the script by path (scripts/ is not a package).
-_SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "generate_missing_entries.py"
+_SCRIPT = (
+    Path(__file__).resolve().parents[2] / "scripts" / "generate_missing_entries.py"
+)
 _spec = importlib.util.spec_from_file_location("gen_missing", _SCRIPT)
 gen = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(gen)
@@ -38,10 +40,18 @@ def _sig(**over):
             "discovered_pypi": "demo-tool",
         },
         "facts": [
-            {"field_name": "description", "value": "A demo healthcare tool.",
-             "source_id": "github_api", "fetch_status": "ok"},
-            {"field_name": "license", "value": "MIT",
-             "source_id": "github_api", "fetch_status": "ok"},
+            {
+                "field_name": "description",
+                "value": "A demo healthcare tool.",
+                "source_id": "github_api",
+                "fetch_status": "ok",
+            },
+            {
+                "field_name": "license",
+                "value": "MIT",
+                "source_id": "github_api",
+                "fetch_status": "ok",
+            },
         ],
         "history": [],
     }
@@ -51,11 +61,20 @@ def _sig(**over):
 
 # ── required fields + lineage ─────────────────────────────────────────────────
 
+
 def test_build_entry_has_all_required_fields():
     entry, _flags = gen.build_entry(_sig(), "software", TODAY)
     assert entry is not None
-    for field in ["identifier", "name", "description", "url", "license",
-                  "mach:category", "mach:editorialReviewedAt", "mach:evidence"]:
+    for field in [
+        "identifier",
+        "name",
+        "description",
+        "url",
+        "license",
+        "mach:category",
+        "mach:editorialReviewedAt",
+        "mach:evidence",
+    ]:
         assert entry.get(field) not in (None, "", []), f"missing {field}"
     assert entry["mach:editorialReviewedAt"] == TODAY
     assert entry["mach:category"] == "software"
@@ -76,10 +95,15 @@ def test_language_keywords_and_date_from_signals():
 
 # ── the trust rules: never write scorer-owned fields ─────────────────────────
 
+
 def test_never_writes_scorer_fields():
     entry, _ = gen.build_entry(_sig(), "software", TODAY)
-    for forbidden in ["mach:judgement", "mach:judgementReason", "mach:maturity",
-                      "mach:licenseVerified"]:
+    for forbidden in [
+        "mach:judgement",
+        "mach:judgementReason",
+        "mach:maturity",
+        "mach:licenseVerified",
+    ]:
         assert forbidden not in entry, f"must NOT write {forbidden} (scorer owns it)"
 
 
@@ -95,17 +119,103 @@ def test_governance_defaults_to_community():
 
 # ── honest fallbacks + flags ─────────────────────────────────────────────────
 
+
 def test_missing_licence_falls_back_to_no_licence_sentinel_and_flags():
-    sig = _sig(facts=[{"field_name": "description", "value": "d",
-                       "source_id": "github_api", "fetch_status": "ok"}])  # no licence fact
+    sig = _sig(
+        facts=[
+            {
+                "field_name": "description",
+                "value": "d",
+                "source_id": "github_api",
+                "fetch_status": "ok",
+            }
+        ]
+    )  # no licence fact
     entry, flags = gen.build_entry(sig, "software", TODAY)
     assert entry["license"] == "LicenseRef-no-license-file"
     assert any("licence" in f.lower() for f in flags)
 
 
+def test_noassertion_licence_is_marked_unverified_not_published_verbatim():
+    # GitHub's "NOASSERTION" means a licence likely EXISTS but the detector couldn't
+    # map it to SPDX (e.g. 3d-slicer's BSD-style licence). Tell it as it is: don't
+    # publish "NOASSERTION" as an SPDX id, and don't claim "no licence file" either
+    # — mark it unverified with a note, and keep the entry.
+    sig = _sig(
+        facts=[
+            {
+                "field_name": "description",
+                "value": "d",
+                "source_id": "github_api",
+                "fetch_status": "ok",
+            },
+            {
+                "field_name": "license",
+                "value": "NOASSERTION",
+                "source_id": "github_api",
+                "fetch_status": "ok",
+            },
+        ]
+    )
+    entry, flags = gen.build_entry(sig, "software", TODAY)
+    assert entry is not None  # still catalogued
+    assert entry["license"] == "LicenseRef-unverified"
+    assert "mach:licenseNote" in entry
+    assert any("noassertion" in f.lower() for f in flags)
+
+
+def test_no_licence_is_kept_and_told_as_is():
+    # An open repo with NO licence file is still catalogued — MACH states the
+    # situation honestly and the adoption risk is the user's to weigh.
+    sig = _sig(
+        facts=[
+            {
+                "field_name": "description",
+                "value": "open but unlicensed",
+                "source_id": "github_api",
+                "fetch_status": "ok",
+            },
+        ]
+    )
+    entry, flags = gen.build_entry(sig, "software", TODAY)
+    assert entry is not None  # NOT excluded for lacking a licence
+    assert entry["license"] == "LicenseRef-no-license-file"
+
+
+def test_unsafe_identifier_is_skipped():
+    # An identifier is used as a filename + @id segment; a path-like one must be
+    # refused, never written outside the entries tree.
+    for bad in ["../evil", "a/b", "has space", ".hidden"]:
+        sig = _sig(identifier=bad)
+        entry, flags = gen.build_entry(sig, "software", TODAY)
+        assert entry is None, f"should skip unsafe id {bad!r}"
+        assert flags
+
+
+def test_normal_identifier_is_accepted():
+    for good in [
+        "scanpy",
+        "au-core",
+        "mimic-iv",
+        "cms-hte-patient-matching",
+        "nnU-Net",
+    ]:
+        sig = _sig(identifier=good)
+        entry, _ = gen.build_entry(sig, "software", TODAY)
+        assert entry is not None and entry["identifier"] == good
+
+
 def test_missing_description_falls_back_to_name_and_flags():
-    sig = _sig(facts=[{"field_name": "license", "value": "MIT",
-                       "source_id": "github_api", "fetch_status": "ok"}])  # no description fact
+    sig = _sig(
+        facts=[
+            {
+                "field_name": "license",
+                "value": "MIT",
+                "source_id": "github_api",
+                "fetch_status": "ok",
+            }
+        ]
+    )  # no description fact
     entry, flags = gen.build_entry(sig, "software", TODAY)
     assert entry["description"] == entry["name"]
     assert any("description" in f.lower() for f in flags)
@@ -113,12 +223,22 @@ def test_missing_description_falls_back_to_name_and_flags():
 
 def test_errored_fact_is_not_used():
     # A fact with fetch_status != ok must be ignored (not trusted as a value).
-    sig = _sig(facts=[
-        {"field_name": "description", "value": "stale/wrong", "source_id": "x",
-         "fetch_status": "error"},
-        {"field_name": "license", "value": "MIT", "source_id": "github_api",
-         "fetch_status": "ok"},
-    ])
+    sig = _sig(
+        facts=[
+            {
+                "field_name": "description",
+                "value": "stale/wrong",
+                "source_id": "x",
+                "fetch_status": "error",
+            },
+            {
+                "field_name": "license",
+                "value": "MIT",
+                "source_id": "github_api",
+                "fetch_status": "ok",
+            },
+        ]
+    )
     entry, flags = gen.build_entry(sig, "software", TODAY)
     assert entry["description"] != "stale/wrong"  # the errored fact is dropped
     assert entry["description"] == entry["name"]  # fell back
@@ -126,12 +246,13 @@ def test_errored_fact_is_not_used():
 
 # ── evidence ─────────────────────────────────────────────────────────────────
 
+
 def test_evidence_includes_repo_homepage_and_registry():
     entry, _ = gen.build_entry(_sig(), "software", TODAY)
     urls = [e["url"] for e in entry["mach:evidence"]]
-    assert "https://github.com/org/demo" in urls            # primary repo
-    assert "https://demo.org/docs" in urls                  # homepage
-    assert "https://pypi.org/project/demo-tool/" in urls    # discovered registry
+    assert "https://github.com/org/demo" in urls  # primary repo
+    assert "https://demo.org/docs" in urls  # homepage
+    assert "https://pypi.org/project/demo-tool/" in urls  # discovered registry
     assert len(entry["mach:evidence"]) >= 1
 
 
@@ -144,6 +265,7 @@ def test_evidence_always_has_at_least_one_from_url_when_no_repo():
 
 # ── skip when it cannot build a valid entry ──────────────────────────────────
 
+
 @pytest.mark.parametrize("missing", ["identifier", "name", "category"])
 def test_skips_record_missing_core_field(missing):
     sig = _sig()
@@ -154,6 +276,7 @@ def test_skips_record_missing_core_field(missing):
 
 
 # ── model-specific fields ────────────────────────────────────────────────────
+
 
 def test_model_category_adds_model_fields_and_flags():
     sig = _sig(category="ai-ml-models")
@@ -166,8 +289,10 @@ def test_model_category_adds_model_fields_and_flags():
 
 # ── the validator gate matches the required-field contract ───────────────────
 
+
 def test_validate_passes_a_good_file(tmp_path):
     import json
+
     entry, _ = gen.build_entry(_sig(), "software", TODAY)
     p = tmp_path / "demo-tool.jsonld"
     p.write_text(json.dumps(entry), encoding="utf-8")
@@ -176,6 +301,7 @@ def test_validate_passes_a_good_file(tmp_path):
 
 def test_validate_catches_a_bad_file(tmp_path):
     import json
+
     bad = {"identifier": "x", "name": "X"}  # missing most required fields
     p = tmp_path / "bad.jsonld"
     p.write_text(json.dumps(bad), encoding="utf-8")
