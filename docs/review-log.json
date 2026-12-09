@@ -1,0 +1,220 @@
+{
+  "built_at": "2026-12-09T20:47:24+00:00",
+  "harvest_generated_at": "2026-12-05T12:44:12.630500+00:00",
+  "untrusted_lookups": [
+    {
+      "identifier": "biogears",
+      "field": "pypi_downloads",
+      "source": "pypi",
+      "status": "rate_limited"
+    },
+    {
+      "identifier": "biopython",
+      "field": "pypi_downloads",
+      "source": "pypi",
+      "status": "rate_limited"
+    },
+    {
+      "identifier": "bioreason",
+      "field": "hf_downloads",
+      "source": "huggingface",
+      "status": "401"
+    },
+    {
+      "identifier": "cbioportal",
+      "field": "pypi_downloads",
+      "source": "pypi",
+      "status": "rate_limited"
+    },
+    {
+      "identifier": "colabfold",
+      "field": "pypi_downloads",
+      "source": "pypi",
+      "status": "rate_limited"
+    },
+    {
+      "identifier": "gnomad-browser",
+      "field": "pypi_downloads",
+      "source": "pypi",
+      "status": "rate_limited"
+    },
+    {
+      "identifier": "meshlab",
+      "field": "pypi_downloads",
+      "source": "pypi",
+      "status": "rate_limited"
+    },
+    {
+      "identifier": "mimic-code",
+      "field": "pypi_downloads",
+      "source": "pypi",
+      "status": "rate_limited"
+    },
+    {
+      "identifier": "openonco",
+      "field": "pypi_downloads",
+      "source": "pypi",
+      "status": "rate_limited"
+    },
+    {
+      "identifier": "physicell",
+      "field": "pypi_downloads",
+      "source": "pypi",
+      "status": "rate_limited"
+    },
+    {
+      "identifier": "simnibs",
+      "field": "pypi_downloads",
+      "source": "pypi",
+      "status": "rate_limited"
+    },
+    {
+      "identifier": "slicermorph",
+      "field": "pypi_downloads",
+      "source": "pypi",
+      "status": "rate_limited"
+    },
+    {
+      "identifier": "smart-launcher",
+      "field": "pypi_downloads",
+      "source": "pypi",
+      "status": "rate_limited"
+    },
+    {
+      "identifier": "tableone",
+      "field": "pypi_downloads",
+      "source": "pypi",
+      "status": "rate_limited"
+    }
+  ],
+  "entries_missing_signal": [],
+  "orphan_signals": [],
+  "unreadable_entry_files": [],
+  "not_scored": [
+    "au-core",
+    "au-erequesting",
+    "au-patient-summary",
+    "bio-tools",
+    "bioportal",
+    "bodyparts3d",
+    "brainx-data-archive",
+    "camelyon",
+    "cdisc-adam",
+    "cdisc-sdtm",
+    "chembl",
+    "clinicaltrials",
+    "clinvar",
+    "cms-coverage",
+    "dicom",
+    "eicu",
+    "ema-medicines",
+    "fhir-r4",
+    "h-optimus-0",
+    "health-ri-data-catalogue",
+    "healthdcat-ap",
+    "healthmap",
+    "hirid",
+    "icd11-api",
+    "inspire",
+    "iso-13485",
+    "iso-14971",
+    "iso-15189",
+    "medvidbench",
+    "mimic-iii",
+    "mimic-iv",
+    "mimic-iv-ed",
+    "mimic-iv-ext-cardiac",
+    "monuseg",
+    "nct-crc-he-100k",
+    "neuromorpho",
+    "nhs-synthetic-clinical-notes",
+    "odrl",
+    "open-nursing-core-ig",
+    "open-targets",
+    "opendata-nhs-scotland",
+    "openfda",
+    "paho-opendata",
+    "panda",
+    "pannuke",
+    "physionet-sepsis-2019",
+    "picdb",
+    "pro-act",
+    "promed",
+    "ptb-xl",
+    "pubmed",
+    "sciagent-skills",
+    "sicdb",
+    "sphn-metadata-catalog",
+    "tcia",
+    "tuh-eeg",
+    "vivli",
+    "who-don"
+  ],
+  "not_found_by_source_field": [
+    {
+      "source": "huggingface",
+      "field": "hf_downloads",
+      "count": 370
+    },
+    {
+      "source": "discovery",
+      "field": "discovered_cran",
+      "count": 327
+    },
+    {
+      "source": "discovery",
+      "field": "discovered_conda",
+      "count": 323
+    },
+    {
+      "source": "discovery",
+      "field": "discovered_npm",
+      "count": 311
+    },
+    {
+      "source": "discovery",
+      "field": "discovered_hf",
+      "count": 301
+    },
+    {
+      "source": "pypi",
+      "field": "pypi_downloads",
+      "count": 261
+    },
+    {
+      "source": "openssf",
+      "field": "ssf_score",
+      "count": 234
+    },
+    {
+      "source": "discovery",
+      "field": "discovered_pypi",
+      "count": 203
+    },
+    {
+      "source": "discovery",
+      "field": "discovered_doi",
+      "count": 166
+    },
+    {
+      "source": "npm",
+      "field": "npm_downloads",
+      "count": 13
+    },
+    {
+      "source": "openalex",
+      "field": "citations",
+      "count": 6
+    },
+    {
+      "source": "cran",
+      "field": "cran_downloads",
+      "count": 3
+    },
+    {
+      "source": "conda",
+      "field": "conda_downloads",
+      "count": 1
+    }
+  ]
+}

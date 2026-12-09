@@ -10,7 +10,7 @@ jobs:
     name: Check all entry URLs for dead links
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write   # commits the regenerated docs/review-log.md
 
     steps:
       - name: Harden runner
@@ -30,4 +30,41 @@ jobs:
         run: pip install requests
 
       - name: Check primary URLs
-        run: python scripts/check_urls.py --primary-only
+        id: urls
+        # Writes the markdown report as well as failing on dead links, so the
+        # review log below can fold the findings in. continue-on-error keeps a
+        # dead link from skipping the log — a broken link is exactly what the
+        # log exists to record.
+        continue-on-error: true
+        run: python scripts/check_urls.py --primary-only --output url-report.md
+
+      - name: Rebuild the review log
+        # One durable record of everything the pipeline could not resolve:
+        # untrusted lookups (rate limits, auth failures), entries with no signal,
+        # orphan signals, unreadable entry files, and dead links. CI run logs age
+        # out; this is committed, so "was this broken last month?" is answerable.
+        #
+        # Never a gate: it reports, and validate.yml / reconcile.py do the gating.
+        run: |
+          python scripts/build_review_log.py \
+            --json docs/review-log.json \
+            --links-report url-report.md
+
+      - name: Commit the review log if it changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/review-log.md docs/review-log.json
+          if git diff --staged --quiet; then
+            echo "Review log unchanged."
+            exit 0
+          fi
+          git commit -m "chore: refresh the review log [skip ci]"
+          git push
+
+      - name: Fail if dead links were found
+        # Runs last, so the log is written and committed even on a failure.
+        if: steps.urls.outcome == 'failure'
+        run: |
+          echo "::error::check_urls.py reported dead links — see docs/review-log.md"
+          exit 1
