@@ -1,0 +1,86 @@
+{
+  "@context": "../../data/context/mach.jsonld",
+  "@id": "https://github.com/FORSE-H/MACH/tree/main/entries/software/medlog",
+  "@type": [
+    "schema:SoftwareApplication",
+    "schema:SoftwareSourceCode"
+  ],
+  "identifier": "medlog",
+  "name": "MedLog",
+  "alternateName": [
+    "MedLog Protocol"
+  ],
+  "description": "Protocol for event-level logging of clinical AI, with the analysis code for its four real-world deployment studies. MedLog specifies a schema recording each model invocation — inputs, outputs, intermediate artifacts, and, where available, clinical outcomes and user feedback — so that AI use in care leaves an auditable trail rather than going unrecorded. The protocol maps onto existing standards (USCDI/FHIR, W3C PROV, OpenLineage, OpenTelemetry semantic conventions) and defines five event endpoints. This repository holds the Kedro-style analysis pipeline that reproduces the paper's figures and statistics across four deployments: BEACON (Bern), tetanus monitoring (Ho Chi Minh City), sepsis abstraction (UC San Diego Health) and attendance prediction (Mount Sinai). MIT, 37 stars, Python. Preprint arXiv:2510.04033 ('A global log for medical AI', under review). Developed by the Zitnik Lab at Harvard Medical School with a stated team of 51 institutions across 11 countries.",
+  "url": "https://medlogprotocol.ai/",
+  "codeRepository": "https://github.com/mims-harvard/MedLog",
+  "relatedLink": [
+    "https://medlogprotocol.ai/",
+    "https://github.com/mims-harvard/medlog-spec",
+    "https://github.com/mims-harvard/medlog-system",
+    "https://arxiv.org/abs/2510.04033"
+  ],
+  "license": "MIT",
+  "mach:licenseNote": "MIT covers THIS repository, which is the analysis code for the paper's four deployment studies. The protocol itself is split across two separate repositories pulled in as git submodules — mims-harvard/medlog-spec (the OpenAPI definition and OpenTelemetry semantic conventions) and mims-harvard/medlog-system (the reference implementation: collector, event-receiver, ClickHouse) — and as checked on 2026-12-09 NEITHER of those repositories contains a LICENSE file, so the spec and reference implementation are effectively unlicensed. Anyone intending to implement the protocol should confirm licensing with the authors first. The deployment data analysed here is not included in the repository.",
+  "dateModified": "2026-10-21",
+  "programmingLanguage": [
+    "Python"
+  ],
+  "operatingSystem": [
+    "Linux",
+    "macOS"
+  ],
+  "applicationCategory": "Healthcare",
+  "keywords": [
+    "clinical-ai",
+    "ai-logging",
+    "auditability",
+    "provenance",
+    "model-monitoring",
+    "ai-governance",
+    "observability",
+    "opentelemetry",
+    "fhir",
+    "post-market-surveillance",
+    "harvard",
+    "python"
+  ],
+  "author": [
+    {
+      "@type": "Organization",
+      "name": "Zitnik Lab, Harvard Medical School",
+      "url": "https://zitniklab.hms.harvard.edu/"
+    }
+  ],
+  "mach:governance": "academic",
+  "mach:category": "software",
+  "mach:deploymentContext": [
+    "self-hosted"
+  ],
+  "mach:clinicalDomain": [
+    "research",
+    "clinical-decision-support",
+    "health-informatics"
+  ],
+  "mach:editorialReviewedAt": "2026-12-09",
+  "mach:evidence": [
+    {
+      "@type": "schema:WebPage",
+      "url": "https://github.com/mims-harvard/MedLog",
+      "mach:evidenceType": "primary-repo"
+    },
+    {
+      "@type": "schema:WebPage",
+      "url": "https://medlogprotocol.ai/",
+      "mach:evidenceType": "documentation"
+    },
+    {
+      "@type": "schema:ScholarlyArticle",
+      "url": "https://arxiv.org/abs/2510.04033",
+      "mach:evidenceType": "preprint",
+      "schema:name": "A global log for medical AI. arXiv:2510.04033, 2025 (under review)."
+    }
+  ],
+  "mach:licenseUrl": "https://github.com/mims-harvard/MedLog/blob/main/LICENSE",
+  "mach:subcategory": "interoperability",
+  "mach:subcategoryBy": "rule:keyword"
+}

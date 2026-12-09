@@ -1,0 +1,87 @@
+{
+  "@context": "../../data/context/mach.jsonld",
+  "@id": "https://github.com/FORSE-H/MACH/tree/main/entries/ai-tooling/pvatlas",
+  "@type": [
+    "schema:SoftwareApplication",
+    "schema:SoftwareSourceCode"
+  ],
+  "identifier": "pvatlas",
+  "name": "PVAtlas",
+  "description": "Agent environment for global drug safety assessment. PVAtlas brings the records a pharmacovigilance reviewer consults into a single environment an agent can act in — regulatory guidelines, drug labels, individual case safety reports, MedDRA terminology and a curated drug-safety graph — reachable through nine query actions, each one bound by the date and region of the case so an agent cannot retrieve evidence that post-dates the report it is assessing. Serves as the environment that the PVigil agent is trained and evaluated against, and can host other agents. MIT, Python, with a configs/scripts layout, test suite and CITATION.cff. Developed by the Zitnik Lab at Harvard Medical School. Early-stage: created November 2026, 2 stars at review.",
+  "url": "https://mims-harvard.github.io/PVAtlas/",
+  "codeRepository": "https://github.com/mims-harvard/PVAtlas",
+  "relatedLink": [
+    "https://mims-harvard.github.io/PVAtlas/",
+    "https://github.com/mims-harvard/PVigil",
+    "https://www.alphaxiv.org/abs/2612.pvigil-verifiable-drug-safety-monitoring"
+  ],
+  "license": "MIT",
+  "mach:licenseNote": "MIT covers the environment code. The underlying content it serves is not all open: individual case safety reports used in the authors' own work are confidential and not distributed, and MedDRA (and UMLS, where used) require a separate licence from their providers. Running PVAtlas against real safety data therefore requires licences the repository cannot grant.",
+  "dateModified": "2026-12-06",
+  "programmingLanguage": [
+    "Python"
+  ],
+  "operatingSystem": [
+    "Linux"
+  ],
+  "applicationCategory": "Healthcare",
+  "keywords": [
+    "pharmacovigilance",
+    "drug-safety",
+    "agent-environment",
+    "evidence-grounding",
+    "meddra",
+    "drug-labels",
+    "knowledge-graph",
+    "benchmark",
+    "harvard"
+  ],
+  "author": [
+    {
+      "@type": "Organization",
+      "name": "Zitnik Lab, Harvard Medical School",
+      "url": "https://zitniklab.hms.harvard.edu/"
+    },
+    {
+      "@type": "Person",
+      "name": "Xiaorui Su",
+      "affiliation": "Harvard Medical School"
+    },
+    {
+      "@type": "Person",
+      "name": "Marinka Zitnik",
+      "affiliation": "Harvard Medical School"
+    }
+  ],
+  "mach:governance": "academic",
+  "mach:category": "ai-tooling",
+  "mach:deploymentContext": [
+    "self-hosted"
+  ],
+  "mach:clinicalDomain": [
+    "pharmacovigilance",
+    "research"
+  ],
+  "mach:editorialReviewedAt": "2026-12-09",
+  "mach:evidence": [
+    {
+      "@type": "schema:WebPage",
+      "url": "https://github.com/mims-harvard/PVAtlas",
+      "mach:evidenceType": "primary-repo"
+    },
+    {
+      "@type": "schema:WebPage",
+      "url": "https://mims-harvard.github.io/PVAtlas/",
+      "mach:evidenceType": "project-page"
+    },
+    {
+      "@type": "schema:ScholarlyArticle",
+      "url": "https://www.alphaxiv.org/abs/2612.pvigil-verifiable-drug-safety-monitoring",
+      "mach:evidenceType": "preprint",
+      "schema:name": "Su et al. An AI Agent With Verifiable Reasoning for Global Monitoring of Drug Safety. alphaXiv, 2026. No DOI assigned."
+    }
+  ],
+  "mach:licenseUrl": "https://github.com/mims-harvard/PVAtlas/blob/main/LICENSE",
+  "mach:subcategory": "ai-agent",
+  "mach:subcategoryBy": "curator"
+}
