@@ -5042,7 +5042,7 @@
     </div>
   </div>
   <p id="usage-note" style="margin:14px 0 0;font-size:.7rem;color:var(--gray-500);opacity:.75;max-width:78ch;">
-    Privacy-first, aggregate counts only — GoatCounter sets no cookies and stores no personal data; MCP counts are per-tool totals with no caller identity. MCP counts reset on each server deploy.
+    Privacy-first, aggregate counts only — GoatCounter sets no cookies and stores no personal data; MCP counts are per-tool totals with no caller identity. MCP totals are checkpointed by the weekly harvest.
   </p>
 </section>
 
@@ -5722,28 +5722,53 @@
     })
     .catch(function () {});
 
-  // MCP tool calls — our own /stats endpoint (CORS-allowed for this origin).
-  fetch(API + '/stats', { mode: 'cors' })
+  // MCP tool calls — read the CHECKPOINT file, not the live API.
+  //
+  // The served container tallies calls in memory and is replaced on every
+  // deploy, so /stats only ever reports "since this container booted". The
+  // weekly harvest folds each reading into data/usage.json in the render-deploy
+  // repo, which therefore holds the durable total. Reading the file instead of
+  // the API also means the homepage no longer wakes a sleeping free-tier
+  // service, so this number renders immediately rather than after a ~50s cold
+  // start. Shape: { total_calls, tools: { name: count } } — note `tools` maps
+  // to a plain integer here, unlike /stats, which nests { calls, last_called }.
+  var USAGE_URL = 'https://raw.githubusercontent.com/FORSE-H/mach-render-deploy/main/data/usage.json';
+
+  function renderMcp(total, counts) {
+    var el = document.getElementById('usage-mcp');
+    el.textContent = (total || 0).toLocaleString();
+    live(el);
+    var names = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+    if (!names.length) return;
+    var ul = document.getElementById('usage-mcp-tools');
+    ul.innerHTML = names.map(function (n) {
+      return '<li style="display:flex;justify-content:space-between;gap:18px;padding:1px 0;">'
+        + '<span style="font-family:\'DM Mono\',monospace;">' + n + '</span>'
+        + '<span style="font-variant-numeric:tabular-nums;">' + counts[n].toLocaleString() + '</span></li>';
+    }).join('');
+    ul.style.display = 'block';
+  }
+
+  fetch(USAGE_URL, { mode: 'cors' })
     .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
     .then(function (d) {
-      if (!d) return;
-      var total = d.total_calls || 0;
-      var el = document.getElementById('usage-mcp');
-      el.textContent = total.toLocaleString();
-      live(el);
-      var tools = d.tools || {};
-      var names = Object.keys(tools).sort(function (a, b) { return tools[b].calls - tools[a].calls; });
-      if (names.length) {
-        var ul = document.getElementById('usage-mcp-tools');
-        ul.innerHTML = names.map(function (n) {
-          return '<li style="display:flex;justify-content:space-between;gap:18px;padding:1px 0;">'
-            + '<span style="font-family:\'DM Mono\',monospace;">' + n + '</span>'
-            + '<span style="font-variant-numeric:tabular-nums;">' + tools[n].calls.toLocaleString() + '</span></li>';
-        }).join('');
-        ul.style.display = 'block';
-      }
+      if (!d || d.total_calls == null) return Promise.reject();
+      renderMcp(d.total_calls, d.tools || {});
     })
-    .catch(function () {});
+    .catch(function () {
+      // Fallback: the checkpoint is missing or unreadable (e.g. before the first
+      // harvest writes it). Ask the live API, which at least reports the current
+      // container's calls. Flatten its nested shape to plain counts.
+      return fetch(API + '/stats', { mode: 'cors' })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (d) {
+          if (!d) return;
+          var counts = {};
+          Object.keys(d.tools || {}).forEach(function (n) { counts[n] = d.tools[n].calls; });
+          renderMcp(d.total_calls || 0, counts);
+        })
+        .catch(function () {});
+    });
 })();
 </script>
 
