@@ -1,0 +1,74 @@
+{
+  "@context": "../../data/context/mach.jsonld",
+  "@id": "https://github.com/FORSE-H/MACH/tree/main/entries/models/echoprime",
+  "@type": [
+    "schema:SoftwareApplication",
+    "schema:SoftwareSourceCode",
+    "mach:MLModel"
+  ],
+  "identifier": "echoprime",
+  "name": "EchoPrime",
+  "description": "A multi-video, view-informed vision-language model for echocardiography that interprets a whole study rather than a single clip, and generates structured reports from it.",
+  "url": "https://arxiv.org/abs/2410.09704",
+  "codeRepository": "https://github.com/echonet/EchoPrime",
+  "license": "LicenseRef-academic-noncommercial",
+  "mach:licenseUrl": "https://github.com/echonet/EchoPrime/blob/main/LICENSE",
+  "mach:licenseNote": "Not an open-source licence. The repository carries a Cedars-Sinai Medical Center Academic Software License granting use only to academic or nonprofit researchers, so commercial use is excluded and the terms do not meet the OSI definition. Recorded here because the code and weights are publicly available and the restriction is stated plainly.",
+  "programmingLanguage": [
+    "Python",
+    "Jupyter Notebook"
+  ],
+  "keywords": [
+    "imaging-model",
+    "echocardiography",
+    "cardiac-ultrasound",
+    "vision-language-model",
+    "report-generation",
+    "cardiology",
+    "multimodal"
+  ],
+  "author": [
+    {
+      "@type": "Organization",
+      "name": "EchoNet, Cedars-Sinai Medical Center",
+      "url": "https://github.com/echonet"
+    }
+  ],
+  "mach:governance": "academic",
+  "mach:foundation": "Cedars-Sinai Medical Center",
+  "mach:category": "ai-ml-models",
+  "mach:deploymentContext": [
+    "self-hosted",
+    "embedded-library"
+  ],
+  "mach:clinicalDomain": [
+    "cardiology",
+    "research"
+  ],
+  "mach:weightsLicense": "LicenseRef-academic-noncommercial",
+  "mach:trainingDataSummary": "Echocardiogram studies paired with their clinical reports. The repository publishes inference code and pretrained weights; it does not release the training data, and the dataset's composition and provenance are described in the paper rather than in the repository.",
+  "mach:intendedUse": "Research use by academic and nonprofit researchers, as the licence requires. Not validated or cleared for clinical decision-making, and the repository states no regulatory status.",
+  "mach:accessModel": "open-weights",
+  "mach:editorialReviewedAt": "2026-12-09",
+  "mach:evidence": [
+    {
+      "@type": "schema:WebPage",
+      "url": "https://github.com/echonet/EchoPrime",
+      "mach:evidenceType": "primary-repo"
+    },
+    {
+      "@type": "schema:ScholarlyArticle",
+      "url": "https://arxiv.org/abs/2410.09704",
+      "name": "EchoPrime: A Multi-Video View-Informed Vision-Language Model for Comprehensive Echocardiography Interpretation",
+      "mach:evidenceType": "publication"
+    },
+    {
+      "@type": "schema:WebPage",
+      "url": "https://github.com/echonet/EchoPrime/releases/tag/v1.0.0",
+      "mach:evidenceType": "model-weights"
+    }
+  ],
+  "mach:alternativeTo": [],
+  "mach:subcategory": "foundation-model",
+  "mach:subcategoryBy": "rule:keyword"
+}

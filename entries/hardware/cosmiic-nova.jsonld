@@ -1,0 +1,59 @@
+{
+  "@context": "../../data/context/mach.jsonld",
+  "@id": "https://github.com/FORSE-H/MACH/tree/main/entries/hardware/cosmiic-nova",
+  "@type": [
+    "schema:Product",
+    "schema:SoftwareSourceCode"
+  ],
+  "identifier": "cosmiic-nova",
+  "name": "NOVA",
+  "description": "An open-source high channel count implantable device design from the COSMIIC project, extending the Networked Neuroprosthesis platform to larger electrode arrays.",
+  "url": "https://cosmiic.org/projects-applications/",
+  "codeRepository": "https://github.com/COSMIIC-Community/NOVA",
+  "license": "LicenseRef-no-license-file",
+  "mach:licenseNote": "The repository carries no LICENSE file, so no licence can be verified from the source. Sibling COSMIIC repositories use CERN-OHL-P-2.0 for hardware and MIT for firmware, but that cannot be assumed to extend here. Treat the terms as unresolved until the project states them.",
+  "programmingLanguage": [
+    "C"
+  ],
+  "keywords": [
+    "open-hardware",
+    "implantable",
+    "neuroprosthesis",
+    "neurostimulation",
+    "neural-interface",
+    "high-channel-count",
+    "electrode-array",
+    "firmware"
+  ],
+  "copyrightHolder": {
+    "@type": "Organization",
+    "name": "COSMIIC",
+    "url": "https://cosmiic.org"
+  },
+  "mach:governance": "academic",
+  "mach:foundation": "Case Western Reserve University and The MetroHealth System",
+  "mach:category": "hardware",
+  "mach:deploymentContext": [
+    "self-build"
+  ],
+  "mach:clinicalDomain": [
+    "neurology",
+    "research"
+  ],
+  "mach:editorialReviewedAt": "2026-12-09",
+  "mach:evidence": [
+    {
+      "@type": "schema:WebPage",
+      "url": "https://github.com/COSMIIC-Community/NOVA",
+      "mach:evidenceType": "primary-repo"
+    },
+    {
+      "@type": "schema:WebPage",
+      "url": "https://cosmiic.org/projects-applications/",
+      "mach:evidenceType": "project-page"
+    }
+  ],
+  "mach:alternativeTo": [],
+  "mach:subcategory": "therapeutic-device",
+  "mach:subcategoryBy": "rule:keyword"
+}

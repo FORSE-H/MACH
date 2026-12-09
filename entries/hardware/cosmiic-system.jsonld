@@ -1,0 +1,78 @@
+{
+  "@context": "../../data/context/mach.jsonld",
+  "@id": "https://github.com/FORSE-H/MACH/tree/main/entries/hardware/cosmiic-system",
+  "@type": [
+    "schema:Product",
+    "schema:SoftwareSourceCode"
+  ],
+  "identifier": "cosmiic-system",
+  "name": "COSMIIC System",
+  "alternateName": [
+    "Networked Neuroprosthesis",
+    "NNP"
+  ],
+  "description": "An open-source modular platform of active implantable devices for neural stimulation and recording, comprising implantable power and pulse-generator modules, electrodes, an external wireless link, and the firmware and APIs that drive them.",
+  "url": "https://cosmiic.org",
+  "codeRepository": "https://github.com/COSMIIC-Community/NNP-API",
+  "license": "CERN-OHL-P-2.0",
+  "mach:licenseNote": "Licences differ by layer: the hardware designs (Implantables-*, Externals-*, DevelopmentKits-Hardware) are CERN-OHL-P-2.0; the firmware and APIs (NNP-API, Implantables-PM-App, the VSCode tooling) are MIT; documentation and regulatory examples are CC-BY-4.0. The CERN-OHL-P-2.0 recorded here covers the hardware designs, which are the defining artefact.",
+  "programmingLanguage": [
+    "C",
+    "Python"
+  ],
+  "keywords": [
+    "open-hardware",
+    "implantable",
+    "neuroprosthesis",
+    "neurostimulation",
+    "neuromodulation",
+    "spinal-cord-injury",
+    "functional-electrical-stimulation",
+    "firmware",
+    "pcb"
+  ],
+  "copyrightHolder": {
+    "@type": "Organization",
+    "name": "COSMIIC",
+    "url": "https://cosmiic.org"
+  },
+  "mach:governance": "academic",
+  "mach:foundation": "Case Western Reserve University and The MetroHealth System",
+  "mach:category": "hardware",
+  "mach:deploymentContext": [
+    "self-build"
+  ],
+  "mach:clinicalDomain": [
+    "neurology",
+    "rehabilitation",
+    "research"
+  ],
+  "mach:editorialReviewedAt": "2026-12-09",
+  "mach:evidence": [
+    {
+      "@type": "schema:WebPage",
+      "url": "https://github.com/COSMIIC-Community",
+      "mach:evidenceType": "primary-repo"
+    },
+    {
+      "@type": "schema:WebPage",
+      "url": "https://cosmiic.org/about.html",
+      "mach:evidenceType": "project-page"
+    },
+    {
+      "@type": "schema:WebPage",
+      "url": "https://docs.cosmiic.org",
+      "mach:evidenceType": "documentation"
+    },
+    {
+      "@type": "schema:ScholarlyArticle",
+      "url": "https://doi.org/10.1186/s42234-026-00213-z",
+      "name": "Accelerating the development of bioelectronic medicine: outcomes and innovations from the NIH SPARC initiative",
+      "mach:evidenceType": "funding-programme-context",
+      "description": "A programme-level review of NIH SPARC, which funds COSMIIC through the SPARC HORNET grant U41NS129436. Context for the funding and field, not a paper about this platform."
+    }
+  ],
+  "mach:alternativeTo": [],
+  "mach:subcategory": "therapeutic-device",
+  "mach:subcategoryBy": "rule:keyword"
+}
