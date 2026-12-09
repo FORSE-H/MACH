@@ -60,10 +60,10 @@
       "mach:evidenceType": "primary-instance"
     },
     {
-      "@type": "schema:ScholarlyArticle",
-      "url": "https://doi.org/10.5281/zenodo.248073292",
-      "mach:evidenceType": "academic-reference",
-      "schema:name": "Interactive, in-browser cinematic volume rendering of medical images. MICCAI AE-CAI Workshop, 2022."
+      "@type": "schema:WebPage",
+      "url": "https://doi.org/10.5281/zenodo.4815670",
+      "mach:evidenceType": "archive",
+      "schema:name": "Zenodo software archive (concept DOI, all versions). The project paper, Xu et al. Interactive, in-browser cinematic volume rendering of medical images (MICCAI 2022 AE-CAI Workshop, Singapore), has no DOI assigned; see the repository README for its citation."
     }
   ],
   "mach:subcategory": "medical-imaging",
