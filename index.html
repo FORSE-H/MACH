@@ -1254,6 +1254,106 @@
     </div>
   </div>
   <p style="margin-top:0.75rem; font-size:0.8rem; color:var(--gray-500);"><sup>*</sup> Entries are already mapped to these standards in the JSON-LD. Downloadable per-standard exports and validators are planned, not yet automated.</p>
+
+  <p class="section-label" style="margin-top:3.5rem;">Where the facts come from</p>
+  <h2>Every field names<br>its own source</h2>
+  <p class="section-lead">
+    Curation is editorial; the signals are harvested. Each harvested fact carries the
+    service it came from and whether that fetch succeeded, so a number on this site can
+    always be traced back to who said it. The catalog currently holds
+    <strong><!-- STAT:FACTS -->11,741<!-- /STAT:FACTS --></strong> harvested facts
+    from <strong><!-- STAT:SOURCES -->16<!-- /STAT:SOURCES --></strong> sources.
+  </p>
+  <div class="standards-grid">
+    <!-- SOURCES:START -->
+    <div class="standard-cell">
+      <span class="standard-cell-label">5,566 facts</span>
+      <a class="standard-cell-name" href="https://docs.github.com/en/rest" target="_blank" rel="noopener">GitHub</a>
+      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">Repository activity, licence, languages, releases.</span>
+    </div>
+    <div class="standard-cell">
+      <span class="standard-cell-label">2,034 facts</span>
+      <span class="standard-cell-name">Repository files</span>
+      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">Package names and DOIs read out of pyproject.toml, package.json, CITATION.cff and the README.</span>
+    </div>
+    <div class="standard-cell">
+      <span class="standard-cell-label">868 facts</span>
+      <a class="standard-cell-name" href="https://securityscorecards.dev/" target="_blank" rel="noopener">OpenSSF Scorecard</a>
+      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">Development-security posture. Displayed, never scored.</span>
+    </div>
+    <div class="standard-cell">
+      <span class="standard-cell-label">841 facts</span>
+      <a class="standard-cell-name" href="https://openalex.org/" target="_blank" rel="noopener">OpenAlex</a>
+      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">Citation counts and publication metadata, looked up by DOI.</span>
+    </div>
+    <div class="standard-cell">
+      <span class="standard-cell-label">666 facts</span>
+      <span class="standard-cell-name">MACH scorer</span>
+      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">The deterministic Adopt / Assess / Caution judgement, computed from the signals above.</span>
+    </div>
+    <div class="standard-cell">
+      <span class="standard-cell-label">666 facts</span>
+      <span class="standard-cell-name">MACH health</span>
+      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">Repository-health banding, computed from maintenance signals.</span>
+    </div>
+    <div class="standard-cell">
+      <span class="standard-cell-label">391 facts</span>
+      <a class="standard-cell-name" href="https://huggingface.co/docs/hub/api" target="_blank" rel="noopener">Hugging Face</a>
+      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">Model and dataset downloads, weights licences.</span>
+    </div>
+    <div class="standard-cell">
+      <span class="standard-cell-label">391 facts</span>
+      <a class="standard-cell-name" href="https://warehouse.pypa.io/api-reference/" target="_blank" rel="noopener">PyPI</a>
+      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">Python package downloads, verified against the entry&#x27;s own repository.</span>
+    </div>
+    <div class="standard-cell">
+      <span class="standard-cell-label">174 facts</span>
+      <a class="standard-cell-name" href="https://osv.dev/" target="_blank" rel="noopener">OSV</a>
+      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">Known vulnerabilities in a project&#x27;s dependencies.</span>
+    </div>
+    <div class="standard-cell">
+      <span class="standard-cell-label">42 facts</span>
+      <a class="standard-cell-name" href="https://docs.github.com/en/rest" target="_blank" rel="noopener">GitHub + licence text</a>
+      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">Licence identified by reading the LICENSE file where the forge reports none, which is how open-hardware licences such as CERN-OHL and TAPR are caught.</span>
+    </div>
+    <div class="standard-cell">
+      <span class="standard-cell-label">29 facts</span>
+      <a class="standard-cell-name" href="https://docs.npmjs.com/" target="_blank" rel="noopener">npm</a>
+      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">JavaScript package presence and downloads.</span>
+    </div>
+    <div class="standard-cell">
+      <span class="standard-cell-label">17 facts</span>
+      <a class="standard-cell-name" href="https://docs.gitlab.com/ee/api/" target="_blank" rel="noopener">GitLab</a>
+      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">The same repository signals, for projects hosted on GitLab.</span>
+    </div>
+    <div class="standard-cell">
+      <span class="standard-cell-label">16 facts</span>
+      <a class="standard-cell-name" href="https://anaconda.org/conda-forge" target="_blank" rel="noopener">conda-forge</a>
+      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">conda package presence.</span>
+    </div>
+    <div class="standard-cell">
+      <span class="standard-cell-label">16 facts</span>
+      <a class="standard-cell-name" href="https://codeberg.org/api/swagger" target="_blank" rel="noopener">Codeberg</a>
+      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">Repository signals for Codeberg and other Gitea forges.</span>
+    </div>
+    <div class="standard-cell">
+      <span class="standard-cell-label">12 facts</span>
+      <a class="standard-cell-name" href="https://cran.r-project.org/" target="_blank" rel="noopener">CRAN</a>
+      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">R package presence.</span>
+    </div>
+    <div class="standard-cell">
+      <span class="standard-cell-label">12 facts</span>
+      <a class="standard-cell-name" href="https://developer.atlassian.com/cloud/bitbucket/rest/" target="_blank" rel="noopener">Bitbucket</a>
+      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">Repository signals for projects hosted on Bitbucket.</span>
+    </div>
+    <!-- /SOURCES:END -->
+  </div>
+  <p style="margin-top:0.75rem; font-size:0.8rem; color:var(--gray-500);">
+    Counts are regenerated from <code>data/signals.json</code> at every build, so this
+    list is the harvest's own record rather than a hand-written claim. Security and
+    citation signals are shown for context and never feed the Adopt / Assess / Caution
+    judgement.
+  </p>
 </div>
 
 <div class="section" id="categories">
@@ -1286,7 +1386,7 @@
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:2rem;">
     <div style="background:var(--white);padding:1rem 1.25rem;">
       <p style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--gray-500);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.25rem;">Total entries</p>
-      <p style="font-size:1.75rem;font-weight:600;color:#1D9E75;"><!-- STAT:TOTAL -->395<!-- /STAT:TOTAL --></p>
+      <p style="font-size:1.75rem;font-weight:600;color:#1D9E75;"><!-- STAT:TOTAL -->398<!-- /STAT:TOTAL --></p>
     </div>
     <div style="background:var(--white);padding:1rem 1.25rem;">
       <p style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--gray-500);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.25rem;">Entry types</p>
@@ -1486,6 +1586,24 @@
       <div class="entry-tags"><span class="entry-type">MCP Server</span><a href="https://github.com/deak-ai/openehr-mcp-server/blob/main/LICENSE" target="_blank" rel="noopener" class="entry-lic" title="Licence">MIT</a><span class="entry-lang">Python</span><span class="entry-health health-dormant" title="Repo health: Dormant — last commit ~18 mo ago; has tests, CI">&#9679;</span></div>
       <p class="entry-desc">MCP server for runtime interaction with EHRbase via openEHR REST APIs. Exposes 11 MCP tools covering template operations, EHR lifecycle mana…</p>
       <div class="entry-card-links"><a href="entry/openehr-mcp-deak.html" class="entry-url entry-detail" title="Signals &amp; lineage">&#8505; details</a><a href="https://github.com/deak-ai/openehr-mcp-server" target="_blank" rel="noopener" class="entry-url">&#8599; repo</a><a href="https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/deak-ai/openehr-mcp-server" target="_blank" rel="noopener" class="entry-url entry-swh" title="Archived on Software Heritage&#10;swh:1:snp:7f6e49ada02c404236f68e50407196a1307e7fda"><img src="logos/swh.svg" alt="" class="swh-icon">swh</a><a href="https://github.com/FORSE-H/MACH/blob/main/entries/ai-tooling/openehr-mcp-deak.jsonld" target="_blank" rel="noopener" class="entry-url entry-jsonld" title="View raw JSON-LD metadata">&#123;&#125; JSON-LD</a></div>
+    </div>
+    <div class="entry-card" data-cat="ai-tooling" data-license="MIT" data-license-bucket="permissive" data-lang="" data-health="" data-governance="academic" data-pypi="" data-hf="" data-judgement="" data-updated="" data-search="pvatlas agent environment for global drug safety assessment. pvatlas brings the records a pharmacovigilance reviewer consults into a single environment an agent can act in — regulatory guidelines, drug labels, individual case safety reports, meddra terminology and a curated drug-safety graph — reachable through nine query actions, each one bound by the date and region of the case so an agent cannot retrieve evidence that post-dates the report it is assessing. serves as the environment that the pvigil agent is trained and evaluated against, and can host other agents. mit, python, with a configs/scripts layout, test suite and citation.cff. developed by the zitnik lab at harvard medical school. early-stage: created november 2026, 2 stars at review. pharmacovigilance drug-safety agent-environment evidence-grounding meddra drug-labels knowledge-graph benchmark harvard">
+      <div class="entry-card-meta">
+        <span class="entry-cat">AI Tooling</span><span class="entry-judgement ring-none" title="No harvestable repository signal — not auto-scored">not scored</span>
+      </div>
+      <p class="entry-name"><a href="entry/pvatlas.html" class="entry-name-link" title="Open details &amp; lineage">PVAtlas</a></p>
+      <div class="entry-tags"><span class="entry-type">AI Agent</span><a href="https://github.com/mims-harvard/PVAtlas/blob/main/LICENSE" target="_blank" rel="noopener" class="entry-lic" title="Licence">MIT</a></div>
+      <p class="entry-desc">Agent environment for global drug safety assessment. PVAtlas brings the records a pharmacovigilance reviewer consults into a single environm…</p>
+      <div class="entry-card-links"><a href="entry/pvatlas.html" class="entry-url entry-detail" title="Signals &amp; lineage">&#8505; details</a><a href="https://mims-harvard.github.io/PVAtlas/" target="_blank" rel="noopener" class="entry-url">&#8599; site</a><a href="https://github.com/mims-harvard/PVAtlas" target="_blank" rel="noopener" class="entry-url">&#8599; repo</a><a href="https://github.com/FORSE-H/MACH/blob/main/entries/ai-tooling/pvatlas.jsonld" target="_blank" rel="noopener" class="entry-url entry-jsonld" title="View raw JSON-LD metadata">&#123;&#125; JSON-LD</a></div>
+    </div>
+    <div class="entry-card" data-cat="ai-tooling" data-license="MIT" data-license-bucket="permissive" data-lang="" data-health="" data-governance="academic" data-pypi="" data-hf="" data-judgement="" data-updated="" data-search="pvigil ai agent with verifiable reasoning for pharmacovigilance — assessing individual case safety reports (icsrs) for drug safety signals. each turn the agent writes an explicit reasoning step, attaches the supporting records it relied on, and either takes one of nine query actions against the pvatlas environment or gives a final answer; it can also leave a case open for a human safety expert when the available records are insufficient. trained with supervised fine-tuning followed by reinforcement learning, with reward verifiers included. mit, python, pip-installable from the repository, with training scripts for both sft and rl stages. developed by the zitnik lab at harvard medical school with co-authors from gsk pharmacovigilance. early-stage: created november 2026, 4 stars at review. pharmacovigilance drug-safety ai-agent adverse-event-reporting icsr reinforcement-learning evidence-grounding verifiable-reasoning signal-detection harvard">
+      <div class="entry-card-meta">
+        <span class="entry-cat">AI Tooling</span><span class="entry-judgement ring-none" title="No harvestable repository signal — not auto-scored">not scored</span>
+      </div>
+      <p class="entry-name"><a href="entry/pvigil.html" class="entry-name-link" title="Open details &amp; lineage">PVigil</a></p>
+      <div class="entry-tags"><span class="entry-type">AI Agent</span><a href="https://github.com/mims-harvard/PVigil/blob/main/LICENSE" target="_blank" rel="noopener" class="entry-lic" title="Licence">MIT</a></div>
+      <p class="entry-desc">AI agent with verifiable reasoning for pharmacovigilance — assessing individual case safety reports (ICSRs) for drug safety signals. Each tu…</p>
+      <div class="entry-card-links"><a href="entry/pvigil.html" class="entry-url entry-detail" title="Signals &amp; lineage">&#8505; details</a><a href="http://zitniklab.hms.harvard.edu/PVigil/" target="_blank" rel="noopener" class="entry-url">&#8599; site</a><a href="https://github.com/mims-harvard/PVigil" target="_blank" rel="noopener" class="entry-url">&#8599; repo</a><a href="https://github.com/FORSE-H/MACH/blob/main/entries/ai-tooling/pvigil.jsonld" target="_blank" rel="noopener" class="entry-url entry-jsonld" title="View raw JSON-LD metadata">&#123;&#125; JSON-LD</a></div>
     </div>
     <div class="entry-card" data-cat="ai-tooling" data-license="CC-BY-4.0" data-license-bucket="opendata" data-lang="" data-health="" data-governance="individual" data-pypi="" data-hf="" data-judgement="" data-updated="" data-search="sciagent-skills an open library of ~199 life-science and bioinformatics &#x27;skills&#x27; — plain-markdown skill.md files that give ai coding agents (claude code, codex cli, cursor, windsurf) procedural domain knowledge across rna-seq, single-cell, genomics, proteomics, drug discovery, cheminformatics, biostatistics, structural/systems biology, and lab automation. skills are grouped as toolkits, database connectors, guides, and pipelines; they are read directly by the agent with no runtime dependencies (python 3.12+ is used only for validation scripts, and each skill lists its own tool prerequisites). the project reports 92.0% accuracy on bixbench-verified-50 versus a 65.3% claude code (opus 4.6) baseline — a self-reported figure, not independently verified. it powers the omicshorizon web platform (omicshorizon.ai). ai-agent-skills bioinformatics rna-seq single-cell genomics proteomics drug-discovery cheminformatics biostatistics claude-code">
       <div class="entry-card-meta">
@@ -3620,6 +3738,15 @@
       <p class="entry-desc">Clinical NLP toolkit for named entity recognition and linking in free-text clinical notes. Performs concept extraction and normalisation aga…</p>
       <div class="entry-card-links"><a href="entry/medcat.html" class="entry-url entry-detail" title="Signals &amp; lineage">&#8505; details</a><a href="https://medcat.readthedocs.io/" target="_blank" rel="noopener" class="entry-url">&#8599; site</a><a href="https://github.com/CogStack/MedCAT" target="_blank" rel="noopener" class="entry-url">&#8599; repo</a><a href="https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/CogStack/MedCAT" target="_blank" rel="noopener" class="entry-url entry-swh" title="Archived on Software Heritage&#10;swh:1:snp:12414481bfd88e53def331f955eb963a79de8ba3"><img src="logos/swh.svg" alt="" class="swh-icon">swh</a><a href="https://github.com/FORSE-H/MACH/blob/main/entries/software/medcat.jsonld" target="_blank" rel="noopener" class="entry-url entry-jsonld" title="View raw JSON-LD metadata">&#123;&#125; JSON-LD</a></div>
     </div>
+    <div class="entry-card" data-cat="software" data-license="MIT" data-license-bucket="permissive" data-lang="" data-health="" data-governance="academic" data-pypi="" data-hf="" data-judgement="" data-updated="" data-search="medlog protocol for event-level logging of clinical ai, with the analysis code for its four real-world deployment studies. medlog specifies a schema recording each model invocation — inputs, outputs, intermediate artifacts, and, where available, clinical outcomes and user feedback — so that ai use in care leaves an auditable trail rather than going unrecorded. the protocol maps onto existing standards (uscdi/fhir, w3c prov, openlineage, opentelemetry semantic conventions) and defines five event endpoints. this repository holds the kedro-style analysis pipeline that reproduces the paper&#x27;s figures and statistics across four deployments: beacon (bern), tetanus monitoring (ho chi minh city), sepsis abstraction (uc san diego health) and attendance prediction (mount sinai). mit, 37 stars, python. preprint arxiv:2510.04033 (&#x27;a global log for medical ai&#x27;, under review). developed by the zitnik lab at harvard medical school with a stated team of 51 institutions across 11 countries. clinical-ai ai-logging auditability provenance model-monitoring ai-governance observability opentelemetry fhir post-market-surveillance harvard python">
+      <div class="entry-card-meta">
+        <span class="entry-cat">Software</span><span class="entry-judgement ring-none" title="No harvestable repository signal — not auto-scored">not scored</span>
+      </div>
+      <p class="entry-name"><a href="entry/medlog.html" class="entry-name-link" title="Open details &amp; lineage">MedLog</a></p>
+      <div class="entry-tags"><span class="entry-type">Software</span><a href="https://github.com/mims-harvard/MedLog/blob/main/LICENSE" target="_blank" rel="noopener" class="entry-lic" title="Licence">MIT</a></div>
+      <p class="entry-desc">Protocol for event-level logging of clinical AI, with the analysis code for its four real-world deployment studies. MedLog specifies a schem…</p>
+      <div class="entry-card-links"><a href="entry/medlog.html" class="entry-url entry-detail" title="Signals &amp; lineage">&#8505; details</a><a href="https://medlogprotocol.ai/" target="_blank" rel="noopener" class="entry-url">&#8599; site</a><a href="https://github.com/mims-harvard/MedLog" target="_blank" rel="noopener" class="entry-url">&#8599; repo</a><a href="https://github.com/FORSE-H/MACH/blob/main/entries/software/medlog.jsonld" target="_blank" rel="noopener" class="entry-url entry-jsonld" title="View raw JSON-LD metadata">&#123;&#125; JSON-LD</a></div>
+    </div>
     <div class="entry-card" data-cat="software" data-license="Apache-2.0" data-license-bucket="permissive" data-lang="TypeScript" data-health="active" data-governance="vendor-led" data-pypi="" data-hf="" data-judgement="Adopt" data-updated="2026-12-07" data-search="medplum open-source, self-hostable fhir server and fhir-native developer platform for building and deploying clinical software, operated by orangebot inc. the fhir r4 server (clinical data repository with a restful api) sits inside a full-stack typescript monorepo (node.js api, react frontend, postgresql, redis) that also covers smart-on-fhir authentication, serverless bots for workflow automation, a react component library for clinical uis, and client sdks. onc certified (including hti-4), soc 2 type ii, hipaa, cfr part 11, epcs, and iso 9001 certified. used in production by ro, rad ai, summer health, thirty madison, color, and tia across custom ehrs, ai scribe agents, patient engagement portals, and population health tools. apache 2.0 licensed, self-hostable, with a managed cloud option. openssf best practices certified, 150+ open-source contributors. fhir fhir-server fhir-r4 smart-on-fhir ehr clinical-data-repository typescript nodejs react onc-certified hipaa soc2 developer-platform healthcare-api serverless">
       <div class="entry-card-meta">
         <span class="entry-cat">Software</span><span class="entry-stars" title="GitHub stars">&#9733; 2.8k</span><span class="entry-judgement ring-adopt" title="Adopt — committed within 3 months; 2846 stars (strong community); permissive licence (Apache-2.0).">Adopt</span>
@@ -4574,13 +4701,13 @@
       <p class="entry-desc">Open-source Swift XCFramework for iOS that connects Apple Health (and other data sources) through Terra. It is the native iOS SDK for integr…</p>
       <div class="entry-card-links"><a href="entry/terraios.html" class="entry-url entry-detail" title="Signals &amp; lineage">&#8505; details</a><a href="https://github.com/tryterra/TerraiOS" target="_blank" rel="noopener" class="entry-url">&#8599; repo</a><a href="https://github.com/FORSE-H/MACH/blob/main/entries/software/terraios.jsonld" target="_blank" rel="noopener" class="entry-url entry-jsonld" title="View raw JSON-LD metadata">&#123;&#125; JSON-LD</a></div>
     </div>
-    <div class="entry-card" data-cat="software" data-license="BSD-3-Clause" data-license-bucket="permissive" data-lang="Python" data-health="active" data-governance="academic" data-pypi="1" data-hf="" data-judgement="Adopt" data-updated="2026-12-07" data-search="tia toolbox end-to-end python api for computational pathology built on pytorch, developed by the tia centre at the university of warwick. provides a unified pipeline covering data loading, stain normalisation, tissue segmentation, patch extraction, model inference, and result visualisation for whole slide images. includes pretrained models for common tasks (cell segmentation, tissue classification, stain normalisation) and supports custom model integration. bsd-3-clause, 526 stars, v2.0.1 (march 2026). published in the journal of pathology: clinical research 2022. digital-pathology whole-slide-imaging computational-pathology cell-segmentation tissue-segmentation stain-normalisation pytorch histopathology warwick tia-centre">
+    <div class="entry-card" data-cat="software" data-license="BSD-3-Clause" data-license-bucket="permissive" data-lang="Python" data-health="active" data-governance="academic" data-pypi="1" data-hf="" data-judgement="Adopt" data-updated="2026-12-07" data-search="tiatoolbox python library for computational pathology that provides an end-to-end pipeline for whole slide image (wsi) analysis. supplies a format-agnostic wsi reader built on openslide and ome-tiff, patch extraction, stain normalisation and stain augmentation, tissue masking, patch and semantic segmentation, nucleus instance segmentation and classification, and a graph-construction module for slide-level representation. ships pretrained engines for registered models (hover-net, hover-net+, sccnn, mapde, kongnet, plus patch classifiers trained on kather100k, pcam, bcss and others) and an interactive visualisation tool for overlaying predictions on slides. designed so each stage can be used independently or chained, with cli and python apis. bsd-3-clause, 572 stars, v2.1.3 (july 2026), python 3.11-3.14. published in communications medicine 2022 (doi: 10.1038/s43856-022-00186-5) with 135+ citations. developed by the tissue image analytics (tia) centre at the university of warwick. computational-pathology digital-pathology whole-slide-imaging wsi histopathology cell-segmentation cell-classification tissue-segmentation stain-normalization nucleus-segmentation deep-learning medical-image-analysis python university-of-warwick">
       <div class="entry-card-meta">
         <span class="entry-cat">Software</span><span class="entry-stars" title="GitHub stars">&#9733; 572</span><span class="entry-judgement ring-adopt" title="Adopt — committed within 3 months; 572 stars; 4899 monthly downloads; permissive licence (BSD-3-Clause).">Adopt</span>
       </div>
-      <p class="entry-name"><a href="entry/tiatoolbox.html" class="entry-name-link" title="Open details &amp; lineage">TIA Toolbox</a></p>
-      <div class="entry-tags"><span class="entry-type">Software</span><a href="https://github.com/TissueImageAnalytics/tiatoolbox/blob/master/LICENSE" target="_blank" rel="noopener" class="entry-lic" title="Licence">BSD-3-Clause</a><span class="entry-lang">Python</span><span class="entry-health health-active" title="Repo health: Active — committed within the last month; has tests, CI, releases">&#9679;</span></div>
-      <p class="entry-desc">End-to-end Python API for computational pathology built on PyTorch, developed by the TIA Centre at the University of Warwick. Provides a uni…</p>
+      <p class="entry-name"><a href="entry/tiatoolbox.html" class="entry-name-link" title="Open details &amp; lineage">TIAToolbox</a></p>
+      <div class="entry-tags"><span class="entry-type">Software</span><a href="https://github.com/TissueImageAnalytics/tiatoolbox/blob/develop/LICENSE" target="_blank" rel="noopener" class="entry-lic" title="Licence">BSD-3-Clause</a><span class="entry-lang">Python</span><span class="entry-health health-active" title="Repo health: Active — committed within the last month; has tests, CI, releases">&#9679;</span></div>
+      <p class="entry-desc">Python library for computational pathology that provides an end-to-end pipeline for whole slide image (WSI) analysis. Supplies a format-agno…</p>
       <div class="entry-card-links"><a href="entry/tiatoolbox.html" class="entry-url entry-detail" title="Signals &amp; lineage">&#8505; details</a><a href="https://tia-toolbox.readthedocs.io/" target="_blank" rel="noopener" class="entry-url">&#8599; site</a><a href="https://github.com/TissueImageAnalytics/tiatoolbox" target="_blank" rel="noopener" class="entry-url">&#8599; repo</a><a href="https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/TissueImageAnalytics/tiatoolbox" target="_blank" rel="noopener" class="entry-url entry-swh" title="Archived on Software Heritage&#10;swh:1:snp:99e9b8f5de4752c9fa4b1db01b6728bbe47a2d60"><img src="logos/swh.svg" alt="" class="swh-icon">swh</a><a href="https://github.com/FORSE-H/MACH/blob/main/entries/software/tiatoolbox.jsonld" target="_blank" rel="noopener" class="entry-url entry-jsonld" title="View raw JSON-LD metadata">&#123;&#125; JSON-LD</a></div>
     </div>
     <div class="entry-card" data-cat="software" data-license="BSD-2-Clause" data-license-bucket="permissive" data-lang="Go" data-health="active" data-governance="foundation" data-pypi="1" data-hf="" data-judgement="Assess" data-updated="2026-12-07" data-search="tidepool open-source nonprofit diabetes data platform that aggregates, visualises, and shares data from 50+ diabetes devices including cgms (dexcom, abbott freestyle libre), insulin pumps (tandem, omnipod, medtronic), and aps systems. enables patients to share structured diabetes data with clinicians, caregivers, and researchers. the tidepool loop automated insulin delivery algorithm is commercially distributed by sequel med tech as twiist loop. governed as a us 501(c)(3) nonprofit. bsd-2-clause, go-based backend, active development. diabetes cgm insulin-pump closed-loop aps patient-data data-platform go nonprofit dexcom device-integration">

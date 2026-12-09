@@ -48,6 +48,78 @@ def load_signals():
     return {e["identifier"]: e for e in data.get("entries", [])}
 
 
+# Where each harvest source_id comes from, for the "where the facts come from"
+# block. Keyed by the source_id the harvester actually stamps on a fact, so a
+# source that stops being used simply stops appearing. `None` as a URL means the
+# source is MACH's own computation rather than an outside service.
+_SOURCE_INFO = {
+    "github_api": ("GitHub", "https://docs.github.com/en/rest", "Repository activity, licence, languages, releases."),
+    "gitlab_api": ("GitLab", "https://docs.gitlab.com/ee/api/", "The same repository signals, for projects hosted on GitLab."),
+    "codeberg_api": ("Codeberg", "https://codeberg.org/api/swagger", "Repository signals for Codeberg and other Gitea forges."),
+    "bitbucket_api": ("Bitbucket", "https://developer.atlassian.com/cloud/bitbucket/rest/", "Repository signals for projects hosted on Bitbucket."),
+    "huggingface": ("Hugging Face", "https://huggingface.co/docs/hub/api", "Model and dataset downloads, weights licences."),
+    "openalex": ("OpenAlex", "https://openalex.org/", "Citation counts and publication metadata, looked up by DOI."),
+    "openssf": ("OpenSSF Scorecard", "https://securityscorecards.dev/", "Development-security posture. Displayed, never scored."),
+    "osv": ("OSV", "https://osv.dev/", "Known vulnerabilities in a project's dependencies."),
+    "pypi": ("PyPI", "https://warehouse.pypa.io/api-reference/", "Python package downloads, verified against the entry's own repository."),
+    "npm": ("npm", "https://docs.npmjs.com/", "JavaScript package presence and downloads."),
+    "conda": ("conda-forge", "https://anaconda.org/conda-forge", "conda package presence."),
+    "cran": ("CRAN", "https://cran.r-project.org/", "R package presence."),
+    "discovery": ("Repository files", None, "Package names and DOIs read out of pyproject.toml, package.json, CITATION.cff and the README."),
+    "mach_scorer": ("MACH scorer", None, "The deterministic Adopt / Assess / Caution judgement, computed from the signals above."),
+    "mach_health": ("MACH health", None, "Repository-health banding, computed from maintenance signals."),
+    "github_api+license_text": ("GitHub + licence text", "https://docs.github.com/en/rest", "Licence identified by reading the LICENSE file where the forge reports none, which is how open-hardware licences such as CERN-OHL and TAPR are caught."),
+}
+
+
+def harvest_sources():
+    """Count facts per harvest source, newest signals file wins.
+
+    Returns a list of (display name, url, blurb, fact count), busiest first, plus
+    the total. Built from signals.json rather than hand-listed so the page can
+    never claim a source the harvest no longer uses, or omit one it gained."""
+    if not SIGNALS_PATH.exists():
+        return [], 0
+    try:
+        data = json.loads(SIGNALS_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return [], 0
+
+    counts = {}
+    for entry in data.get("entries", []):
+        for fact in entry.get("facts") or []:
+            sid = fact.get("source_id")
+            if sid:
+                counts[sid] = counts.get(sid, 0) + 1
+
+    rows = []
+    for sid, n in sorted(counts.items(), key=lambda kv: -kv[1]):
+        name, url, blurb = _SOURCE_INFO.get(sid, (sid, None, ""))
+        rows.append((name, url, blurb, n))
+    return rows, sum(counts.values())
+
+
+def build_sources_html(rows):
+    """The source grid, mirroring .standards-grid so it needs no new CSS."""
+    if not rows:
+        return '<p class="section-lead">No harvested signals available yet.</p>'
+    cells = []
+    for name, url, blurb, n in rows:
+        label = f"{n:,} facts"
+        link = (
+            f'<a class="standard-cell-name" href="{esc_attr(url)}" target="_blank" rel="noopener">{esc_attr(name)}</a>'
+            if url else f'<span class="standard-cell-name">{esc_attr(name)}</span>'
+        )
+        cells.append(
+            '    <div class="standard-cell">\n'
+            f'      <span class="standard-cell-label">{label}</span>\n'
+            f'      {link}\n'
+            f'      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">{esc_attr(blurb)}</span>\n'
+            '    </div>'
+        )
+    return "\n".join(cells)
+
+
 def _fmt_count(n):
     """9018 -> '9,018'; large numbers -> '9.0k'."""
     if n is None:
@@ -356,6 +428,28 @@ def patch_html(html, entries):
         f'<!-- STAT:CATS -->{cats}<!-- /STAT:CATS -->',
         html
     )
+
+    # ── Replace the harvest-sources block ───────────────────────────────────
+    source_rows, fact_total = harvest_sources()
+    if source_rows:
+        html = re.sub(
+            r'<!-- SOURCES:START -->.*?<!-- /SOURCES:END -->',
+            lambda _: ('<!-- SOURCES:START -->\n'
+                       + build_sources_html(source_rows)
+                       + '\n    <!-- /SOURCES:END -->'),
+            html,
+            flags=re.DOTALL
+        )
+        html = re.sub(
+            r'<!-- STAT:FACTS -->[^<]*<!-- /STAT:FACTS -->',
+            f'<!-- STAT:FACTS -->{fact_total:,}<!-- /STAT:FACTS -->',
+            html
+        )
+        html = re.sub(
+            r'<!-- STAT:SOURCES -->[^<]*<!-- /STAT:SOURCES -->',
+            f'<!-- STAT:SOURCES -->{len(source_rows)}<!-- /STAT:SOURCES -->',
+            html
+        )
 
     return html
 

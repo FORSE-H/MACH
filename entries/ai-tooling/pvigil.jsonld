@@ -1,0 +1,89 @@
+{
+  "@context": "../../data/context/mach.jsonld",
+  "@id": "https://github.com/FORSE-H/MACH/tree/main/entries/ai-tooling/pvigil",
+  "@type": [
+    "schema:SoftwareApplication",
+    "schema:SoftwareSourceCode"
+  ],
+  "identifier": "pvigil",
+  "name": "PVigil",
+  "description": "AI agent with verifiable reasoning for pharmacovigilance — assessing individual case safety reports (ICSRs) for drug safety signals. Each turn the agent writes an explicit reasoning step, attaches the supporting records it relied on, and either takes one of nine query actions against the PVAtlas environment or gives a final answer; it can also leave a case open for a human safety expert when the available records are insufficient. Trained with supervised fine-tuning followed by reinforcement learning, with reward verifiers included. MIT, Python, pip-installable from the repository, with training scripts for both SFT and RL stages. Developed by the Zitnik Lab at Harvard Medical School with co-authors from GSK pharmacovigilance. Early-stage: created November 2026, 4 stars at review.",
+  "url": "http://zitniklab.hms.harvard.edu/PVigil/",
+  "codeRepository": "https://github.com/mims-harvard/PVigil",
+  "relatedLink": [
+    "http://zitniklab.hms.harvard.edu/PVigil/",
+    "https://github.com/mims-harvard/PVAtlas",
+    "https://www.alphaxiv.org/abs/2612.pvigil-verifiable-drug-safety-monitoring"
+  ],
+  "license": "MIT",
+  "mach:licenseNote": "MIT covers the code only. Model weights are NOT released — the authors state the model was trained on confidential case safety reports. The ICSR data and the PVBench benchmark are likewise not public, and MedDRA and UMLS, which the system relies on, are available only under separate licence from their respective providers. So the code is open but the trained system is not reproducible from public resources alone.",
+  "dateModified": "2026-12-06",
+  "programmingLanguage": [
+    "Python",
+    "Shell"
+  ],
+  "operatingSystem": [
+    "Linux"
+  ],
+  "applicationCategory": "Healthcare",
+  "keywords": [
+    "pharmacovigilance",
+    "drug-safety",
+    "ai-agent",
+    "adverse-event-reporting",
+    "icsr",
+    "reinforcement-learning",
+    "evidence-grounding",
+    "verifiable-reasoning",
+    "signal-detection",
+    "harvard"
+  ],
+  "author": [
+    {
+      "@type": "Organization",
+      "name": "Zitnik Lab, Harvard Medical School",
+      "url": "https://zitniklab.hms.harvard.edu/"
+    },
+    {
+      "@type": "Person",
+      "name": "Xiaorui Su",
+      "affiliation": "Harvard Medical School"
+    },
+    {
+      "@type": "Person",
+      "name": "Marinka Zitnik",
+      "affiliation": "Harvard Medical School"
+    }
+  ],
+  "mach:governance": "academic",
+  "mach:category": "ai-tooling",
+  "mach:deploymentContext": [
+    "self-hosted"
+  ],
+  "mach:clinicalDomain": [
+    "pharmacovigilance",
+    "research"
+  ],
+  "mach:editorialReviewedAt": "2026-12-09",
+  "mach:evidence": [
+    {
+      "@type": "schema:WebPage",
+      "url": "https://github.com/mims-harvard/PVigil",
+      "mach:evidenceType": "primary-repo"
+    },
+    {
+      "@type": "schema:WebPage",
+      "url": "http://zitniklab.hms.harvard.edu/PVigil/",
+      "mach:evidenceType": "project-page"
+    },
+    {
+      "@type": "schema:ScholarlyArticle",
+      "url": "https://www.alphaxiv.org/abs/2612.pvigil-verifiable-drug-safety-monitoring",
+      "mach:evidenceType": "preprint",
+      "schema:name": "Su et al. An AI Agent With Verifiable Reasoning for Global Monitoring of Drug Safety. alphaXiv, 2026. No DOI assigned."
+    }
+  ],
+  "mach:licenseUrl": "https://github.com/mims-harvard/PVigil/blob/main/LICENSE",
+  "mach:subcategory": "ai-agent",
+  "mach:subcategoryBy": "curator"
+}

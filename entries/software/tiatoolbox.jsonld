@@ -6,16 +6,22 @@
     "schema:SoftwareSourceCode"
   ],
   "identifier": "tiatoolbox",
-  "name": "TIA Toolbox",
-  "description": "End-to-end Python API for computational pathology built on PyTorch, developed by the TIA Centre at the University of Warwick. Provides a unified pipeline covering data loading, stain normalisation, tissue segmentation, patch extraction, model inference, and result visualisation for whole slide images. Includes pretrained models for common tasks (cell segmentation, tissue classification, stain normalisation) and supports custom model integration. BSD-3-Clause, 526 stars, v2.0.1 (March 2026). Published in the Journal of Pathology: Clinical Research 2022.",
+  "name": "TIAToolbox",
+  "alternateName": [
+    "Tissue Image Analytics Toolbox"
+  ],
+  "description": "Python library for computational pathology that provides an end-to-end pipeline for whole slide image (WSI) analysis. Supplies a format-agnostic WSI reader built on OpenSlide and OME-TIFF, patch extraction, stain normalisation and stain augmentation, tissue masking, patch and semantic segmentation, nucleus instance segmentation and classification, and a graph-construction module for slide-level representation. Ships pretrained engines for registered models (HoVer-Net, HoVer-Net+, SCCNN, MapDE, KongNet, plus patch classifiers trained on Kather100K, PCam, BCSS and others) and an interactive visualisation tool for overlaying predictions on slides. Designed so each stage can be used independently or chained, with CLI and Python APIs. BSD-3-Clause, 572 stars, v2.1.3 (July 2026), Python 3.11-3.14. Published in Communications Medicine 2022 (DOI: 10.1038/s43856-022-00186-5) with 135+ citations. Developed by the Tissue Image Analytics (TIA) Centre at the University of Warwick.",
   "url": "https://tia-toolbox.readthedocs.io/",
   "codeRepository": "https://github.com/TissueImageAnalytics/tiatoolbox",
   "relatedLink": [
-    "https://tia-toolbox.readthedocs.io/"
+    "https://tia-toolbox.readthedocs.io/",
+    "https://pypi.org/project/tiatoolbox/",
+    "https://warwick.ac.uk/tia"
   ],
   "license": "BSD-3-Clause",
-  "version": "2.0.1",
-  "dateModified": "2026-03-16",
+  "mach:licenseNote": "The source code is BSD-3-Clause. The pretrained model weights are NOT covered by it: each released model carries the licence of the dataset it was trained on, and these differ per model — CC0-1.0 (PCam, BCSS, PUMA), CC-BY-4.0 (Kather100K, MONKEY, MIDOG 2025), Apache-2.0 (CoNSeP) and CC-BY-NC-SA-4.0, which is non-commercial, for the tissue-mask, PanNuke, MoNuSAC, Kumar, CRCHisto, CoNIC and OED models. Check the per-model licence in the pretrained-models documentation before any commercial use.",
+  "version": "2.1.3",
+  "dateModified": "2026-07-21",
   "programmingLanguage": [
     "Python"
   ],
@@ -26,35 +32,40 @@
   ],
   "applicationCategory": "Healthcare",
   "keywords": [
+    "computational-pathology",
     "digital-pathology",
     "whole-slide-imaging",
-    "computational-pathology",
-    "cell-segmentation",
-    "tissue-segmentation",
-    "stain-normalisation",
-    "pytorch",
+    "wsi",
     "histopathology",
-    "warwick",
-    "tia-centre"
+    "cell-segmentation",
+    "cell-classification",
+    "tissue-segmentation",
+    "stain-normalization",
+    "nucleus-segmentation",
+    "deep-learning",
+    "medical-image-analysis",
+    "python",
+    "university-of-warwick"
   ],
   "author": [
     {
       "@type": "Organization",
-      "name": "TIA Centre, University of Warwick",
-      "url": "https://warwick.ac.uk/fac/cross_fac/tia/"
+      "name": "Tissue Image Analytics (TIA) Centre, University of Warwick",
+      "url": "https://warwick.ac.uk/tia"
     }
   ],
   "mach:governance": "academic",
   "mach:category": "software",
   "mach:deploymentContext": [
-    "self-hosted"
+    "self-hosted",
+    "offline-capable"
   ],
   "mach:clinicalDomain": [
+    "pathology",
     "oncology",
-    "research",
-    "pathology"
+    "research"
   ],
-  "mach:editorialReviewedAt": "2026-05-15",
+  "mach:editorialReviewedAt": "2026-12-09",
   "mach:evidence": [
     {
       "@type": "schema:WebPage",
@@ -65,10 +76,21 @@
       "@type": "schema:WebPage",
       "url": "https://tia-toolbox.readthedocs.io/",
       "mach:evidenceType": "documentation"
+    },
+    {
+      "@type": "schema:ScholarlyArticle",
+      "url": "https://doi.org/10.1038/s43856-022-00186-5",
+      "mach:evidenceType": "academic-reference",
+      "schema:name": "Pocock et al. TIAToolbox as an end-to-end library for advanced tissue image analytics. Communications Medicine 2:120, 2022."
+    },
+    {
+      "@type": "schema:WebPage",
+      "url": "https://pypi.org/project/tiatoolbox/",
+      "mach:evidenceType": "package-registry"
     }
   ],
   "mach:swhid": "swh:1:snp:99e9b8f5de4752c9fa4b1db01b6728bbe47a2d60",
-  "mach:licenseUrl": "https://github.com/TissueImageAnalytics/tiatoolbox/blob/master/LICENSE",
+  "mach:licenseUrl": "https://github.com/TissueImageAnalytics/tiatoolbox/blob/develop/LICENSE",
   "mach:subcategory": "medical-imaging",
   "mach:subcategoryBy": "rule:keyword"
 }
