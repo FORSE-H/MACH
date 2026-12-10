@@ -1245,15 +1245,11 @@
       <a class="standard-cell-name" href="https://semiceu.github.io/DCAT-AP/" target="_blank" rel="noopener">DCAT-AP</a>
     </div>
     <div class="standard-cell">
-      <span class="standard-cell-label">Data products</span>
-      <a class="standard-cell-name" href="https://github.com/bitol-io/open-data-product-standard" target="_blank" rel="noopener">Bitol ODPS</a>
-    </div>
-    <div class="standard-cell">
       <span class="standard-cell-label">Standards / Specs</span>
       <a class="standard-cell-name" href="https://schema.org/" target="_blank" rel="noopener">schema.org + MACH</a>
     </div>
   </div>
-  <p style="margin-top:0.75rem; font-size:0.8rem; color:var(--gray-500);"><sup>*</sup> Entries are already mapped to these standards in the JSON-LD. Downloadable per-standard exports and validators are planned, not yet automated.</p>
+  <p style="margin-top:0.75rem; font-size:0.72rem; line-height:1.5; color:var(--rose);"><sup>*</sup> MACH's own vocabulary is schema.org-based and complete across all entries. Alignment to CodeMeta, MLDCAT-AP, Croissant, DCAT-AP and server.json is the export target these standards define. Per-standard exports and validators are in development, not yet published.</p>
 
   <p class="section-label" style="margin-top:3.5rem;">Where the facts come from</p>
   <h2>Every field names<br>its own source</h2>
@@ -1261,96 +1257,13 @@
     Curation is editorial; the signals are harvested. Each harvested fact carries the
     service it came from and whether that fetch succeeded, so a number on this site can
     always be traced back to who said it. The catalog currently holds
-    <strong><!-- STAT:FACTS -->11,741<!-- /STAT:FACTS --></strong> harvested facts
-    from <strong><!-- STAT:SOURCES -->16<!-- /STAT:SOURCES --></strong> sources.
+    <strong><!-- STAT:FACTS -->10,409<!-- /STAT:FACTS --></strong> harvested facts
+    from <strong><!-- STAT:SOURCES -->14<!-- /STAT:SOURCES --></strong> sources.
+    <a href="sources.html">See every source and what it contributes &rarr;</a>
   </p>
-  <div class="standards-grid">
-    <!-- SOURCES:START -->
-    <div class="standard-cell">
-      <span class="standard-cell-label">5,566 facts</span>
-      <a class="standard-cell-name" href="https://docs.github.com/en/rest" target="_blank" rel="noopener">GitHub</a>
-      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">Repository activity, licence, languages, releases.</span>
-    </div>
-    <div class="standard-cell">
-      <span class="standard-cell-label">2,034 facts</span>
-      <span class="standard-cell-name">Repository files</span>
-      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">Package names and DOIs read out of pyproject.toml, package.json, CITATION.cff and the README.</span>
-    </div>
-    <div class="standard-cell">
-      <span class="standard-cell-label">868 facts</span>
-      <a class="standard-cell-name" href="https://securityscorecards.dev/" target="_blank" rel="noopener">OpenSSF Scorecard</a>
-      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">Development-security posture. Displayed, never scored.</span>
-    </div>
-    <div class="standard-cell">
-      <span class="standard-cell-label">841 facts</span>
-      <a class="standard-cell-name" href="https://openalex.org/" target="_blank" rel="noopener">OpenAlex</a>
-      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">Citation counts and publication metadata, looked up by DOI.</span>
-    </div>
-    <div class="standard-cell">
-      <span class="standard-cell-label">666 facts</span>
-      <span class="standard-cell-name">MACH scorer</span>
-      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">The deterministic Adopt / Assess / Caution judgement, computed from the signals above.</span>
-    </div>
-    <div class="standard-cell">
-      <span class="standard-cell-label">666 facts</span>
-      <span class="standard-cell-name">MACH health</span>
-      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">Repository-health banding, computed from maintenance signals.</span>
-    </div>
-    <div class="standard-cell">
-      <span class="standard-cell-label">391 facts</span>
-      <a class="standard-cell-name" href="https://huggingface.co/docs/hub/api" target="_blank" rel="noopener">Hugging Face</a>
-      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">Model and dataset downloads, weights licences.</span>
-    </div>
-    <div class="standard-cell">
-      <span class="standard-cell-label">391 facts</span>
-      <a class="standard-cell-name" href="https://warehouse.pypa.io/api-reference/" target="_blank" rel="noopener">PyPI</a>
-      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">Python package downloads, verified against the entry&#x27;s own repository.</span>
-    </div>
-    <div class="standard-cell">
-      <span class="standard-cell-label">174 facts</span>
-      <a class="standard-cell-name" href="https://osv.dev/" target="_blank" rel="noopener">OSV</a>
-      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">Known vulnerabilities in a project&#x27;s dependencies.</span>
-    </div>
-    <div class="standard-cell">
-      <span class="standard-cell-label">42 facts</span>
-      <a class="standard-cell-name" href="https://docs.github.com/en/rest" target="_blank" rel="noopener">GitHub + licence text</a>
-      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">Licence identified by reading the LICENSE file where the forge reports none, which is how open-hardware licences such as CERN-OHL and TAPR are caught.</span>
-    </div>
-    <div class="standard-cell">
-      <span class="standard-cell-label">29 facts</span>
-      <a class="standard-cell-name" href="https://docs.npmjs.com/" target="_blank" rel="noopener">npm</a>
-      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">JavaScript package presence and downloads.</span>
-    </div>
-    <div class="standard-cell">
-      <span class="standard-cell-label">17 facts</span>
-      <a class="standard-cell-name" href="https://docs.gitlab.com/ee/api/" target="_blank" rel="noopener">GitLab</a>
-      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">The same repository signals, for projects hosted on GitLab.</span>
-    </div>
-    <div class="standard-cell">
-      <span class="standard-cell-label">16 facts</span>
-      <a class="standard-cell-name" href="https://anaconda.org/conda-forge" target="_blank" rel="noopener">conda-forge</a>
-      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">conda package presence.</span>
-    </div>
-    <div class="standard-cell">
-      <span class="standard-cell-label">16 facts</span>
-      <a class="standard-cell-name" href="https://codeberg.org/api/swagger" target="_blank" rel="noopener">Codeberg</a>
-      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">Repository signals for Codeberg and other Gitea forges.</span>
-    </div>
-    <div class="standard-cell">
-      <span class="standard-cell-label">12 facts</span>
-      <a class="standard-cell-name" href="https://cran.r-project.org/" target="_blank" rel="noopener">CRAN</a>
-      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">R package presence.</span>
-    </div>
-    <div class="standard-cell">
-      <span class="standard-cell-label">12 facts</span>
-      <a class="standard-cell-name" href="https://developer.atlassian.com/cloud/bitbucket/rest/" target="_blank" rel="noopener">Bitbucket</a>
-      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">Repository signals for projects hosted on Bitbucket.</span>
-    </div>
-    <!-- /SOURCES:END -->
-  </div>
   <p style="margin-top:0.75rem; font-size:0.8rem; color:var(--gray-500);">
-    Counts are regenerated from <code>data/signals.json</code> at every build, so this
-    list is the harvest's own record rather than a hand-written claim. Security and
+    Counts are regenerated from <code>data/signals.json</code> at every build, so they
+    are the harvest's own record rather than a hand-written claim. Security and
     citation signals are shown for context and never feed the Adopt / Assess / Caution
     judgement.
   </p>
