@@ -66,8 +66,8 @@
     },
     {
       "@type": "schema:WebPage",
-      "name": "Zenodo archive (DOI)",
-      "url": "https://doi.org/10.5281/zenodo.549199889",
+      "name": "Zenodo archive (concept DOI, all versions)",
+      "url": "https://doi.org/10.5281/zenodo.7706954",
       "mach:evidenceType": "archive"
     }
   ],
