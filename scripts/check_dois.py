@@ -31,6 +31,7 @@ Exit codes:
 import argparse
 import concurrent.futures
 import json
+import logging
 import re
 import sys
 import time
@@ -41,6 +42,11 @@ from datetime import date
 from pathlib import Path
 
 ENTRIES_DIR = Path("entries")
+
+# Diagnostics go to stderr so a report on stdout stays pipeable. Warnings are
+# shown by default: a lookup that could not be completed is something the
+# operator should see, even though it never fails the gate on its own.
+log = logging.getLogger("check_dois")
 
 # A DOI is "10." then a 4-9 digit registrant, a slash, then the suffix. Stop at
 # whitespace, quotes, angle brackets and the punctuation that ends a sentence or
@@ -58,6 +64,22 @@ RETRY_STATUS = {429, 500, 502, 503, 504}
 MAX_ATTEMPTS = 4
 
 
+def _retry_after_seconds(header):
+    """Seconds requested by a Retry-After header, or 0 if it says nothing usable.
+
+    RFC 9110 allows either a delay in seconds or an HTTP date. We honour the
+    numeric form and deliberately ignore the date form and anything malformed,
+    falling back to our own backoff: a header we cannot parse is a reason to
+    wait our default, never a reason to abandon the retry.
+    """
+    if not header:
+        return 0.0
+    text = header.strip()
+    if not re.fullmatch(r"\d+(\.\d+)?", text):
+        return 0.0  # an HTTP-date or junk; our own backoff covers it
+    return float(text)
+
+
 def _get(url):
     """Return parsed JSON, retrying the statuses that mean 'ask again later'."""
     delay = 2.0
@@ -69,19 +91,17 @@ def _get(url):
         except urllib.error.HTTPError as e:
             if e.code not in RETRY_STATUS or attempt == MAX_ATTEMPTS:
                 raise
-            # Honour Retry-After when the server sends one.
-            wait = delay
             hdr = e.headers.get("Retry-After") if e.headers else None
-            if hdr:
-                try:
-                    wait = max(wait, float(hdr))
-                except ValueError:
-                    pass
-            time.sleep(min(wait, 30.0))
+            wait = min(max(delay, _retry_after_seconds(hdr)), 30.0)
+            log.debug("HTTP %s from %s (attempt %d/%d); retrying in %.1fs",
+                      e.code, url, attempt, MAX_ATTEMPTS, wait)
+            time.sleep(wait)
             delay *= 2
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
             if attempt == MAX_ATTEMPTS:
                 raise
+            log.debug("%s from %s (attempt %d/%d): %s; retrying in %.1fs",
+                      type(e).__name__, url, attempt, MAX_ATTEMPTS, e, delay)
             time.sleep(delay)
             delay *= 2
     raise RuntimeError("unreachable")
@@ -105,9 +125,15 @@ def resolve(doi):
         return "ok", " ".join(msg.get("title") or []) or "(untitled record)"
     except urllib.error.HTTPError as e:
         if e.code != 404:
+            log.warning("crossref lookup of %s failed: HTTP %s %s", clean, e.code, e.reason)
             return "unchecked", f"crossref HTTP {e.code}"
-    except Exception as e:  # DNS, TLS, timeout, malformed JSON
-        return "unchecked", f"crossref {type(e).__name__}"
+        log.debug("crossref has no record for %s; trying datacite", clean)
+    except Exception as e:  # DNS, TLS, timeout, malformed payload
+        # Keep the message and the traceback: a bare type name ("URLError")
+        # is not enough to debug a CI failure days later.
+        log.warning("crossref lookup of %s failed: %s: %s", clean, type(e).__name__, e)
+        log.debug("crossref traceback for %s", clean, exc_info=True)
+        return "unchecked", f"crossref {type(e).__name__}: {e}"
 
     # Not in Crossref. Zenodo/Dataverse/figshare DOIs live in DataCite.
     try:
@@ -116,10 +142,15 @@ def resolve(doi):
         return "ok", titles[0].get("title") or "(untitled record)"
     except urllib.error.HTTPError as e:
         if e.code == 404:
+            # Absent from BOTH registries. This is the finding the gate exists for.
+            log.info("%s resolves on neither crossref nor datacite", clean)
             return "dead", ""
+        log.warning("datacite lookup of %s failed: HTTP %s %s", clean, e.code, e.reason)
         return "unchecked", f"datacite HTTP {e.code}"
     except Exception as e:
-        return "unchecked", f"datacite {type(e).__name__}"
+        log.warning("datacite lookup of %s failed: %s: %s", clean, type(e).__name__, e)
+        log.debug("datacite traceback for %s", clean, exc_info=True)
+        return "unchecked", f"datacite {type(e).__name__}: {e}"
 
 
 def collect(paths):
@@ -150,7 +181,15 @@ def main():
     # Low by default: Crossref throttles anonymous bursts, and a throttled run
     # verifies nothing. Slower and correct beats fast and uninformative.
     ap.add_argument("--jobs", type=int, default=3, help="parallel lookups (default 3)")
+    ap.add_argument("-v", "--verbose", action="store_true",
+                    help="log every retry and the full traceback of failed lookups")
     args = ap.parse_args()
+
+    logging.basicConfig(
+        stream=sys.stderr,
+        level=logging.DEBUG if args.verbose else logging.INFO,
+        format="%(levelname)s %(message)s",
+    )
 
     paths = entry_files(args)
     if not paths:
