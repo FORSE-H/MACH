@@ -54,6 +54,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -162,13 +163,43 @@ def collect(signals: dict, entry_ids: set[str]) -> dict:
     }
 
 
+def _demote_headings(markdown: str, below: int) -> str:
+    """Push an embedded report's headings beneath the section that contains it.
+
+    A report written to stand alone starts at ``#``. Pasted verbatim under an
+    ``###`` section that produces an H1 inside an H3, and the report's own
+    ``##`` headings then read as siblings of the review log's top-level
+    sections rather than as part of this one, so the document outline and any
+    generated table of contents come out wrong.
+
+    Fenced code blocks are left alone: a ``#`` there is a comment or a shell
+    prompt, not a heading.
+    """
+    out, in_fence = [], False
+    for line in markdown.splitlines():
+        stripped = line.lstrip()
+        if stripped.startswith("```") or stripped.startswith("~~~"):
+            in_fence = not in_fence
+            out.append(line)
+            continue
+        m = re.match(r"^(#{1,6})(\s+)(.*)$", line) if not in_fence else None
+        if m:
+            # Cap at H6, the deepest level Markdown defines.
+            level = min(len(m.group(1)) + below, 6)
+            out.append("#" * level + m.group(2) + m.group(3))
+        else:
+            out.append(line)
+    return "\n".join(out)
+
+
 def _table(rows: list[tuple[str, ...]], headers: tuple[str, ...]) -> list[str]:
     out = ["| " + " | ".join(headers) + " |", "|" + "---|" * len(headers)]
     out += ["| " + " | ".join(r) + " |" for r in rows]
     return out
 
 
-def render(data: dict, broken_files: list[str], links_report: str | None) -> str:
+def render(data: dict, broken_files: list[str], links_report: str | None,
+           dois_report: str | None = None) -> str:
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     harvested = data.get("generated_at") or "unknown"
     L: list[str] = []
@@ -274,6 +305,16 @@ def render(data: dict, broken_files: list[str], links_report: str | None) -> str
         L.append(links_report.strip())
         L.append("")
 
+    if dois_report:
+        # Kept with the action items, not the informational tail: a DOI that
+        # resolves to nothing is a citation the catalogue cannot support, and
+        # unlike a dead link it cannot be spotted by eye -- a fabricated
+        # identifier is indistinguishable from a real one until resolved.
+        L.append("### Unresolvable DOIs")
+        L.append("")
+        L.append(_demote_headings(dois_report.strip(), below=3))
+        L.append("")
+
     # ---- informational ----
     L.append("## Not scored")
     L.append("")
@@ -322,6 +363,10 @@ def main() -> int:
         "--links-report",
         help="a markdown report from check_urls.py --output, folded in as the dead-links section",
     )
+    p.add_argument(
+        "--dois-report",
+        help="a markdown report from check_dois.py --output, folded in as the unresolvable-DOIs section",
+    )
     args = p.parse_args()
 
     signals = load_signals(SIGNALS)
@@ -335,7 +380,17 @@ def main() -> int:
         except OSError as exc:
             links = f"_Link report could not be read: {exc}_"
 
-    body = render(data, broken_files, links)
+    dois = None
+    if args.dois_report:
+        try:
+            dois = Path(args.dois_report).read_text(encoding="utf-8")
+        except OSError as exc:
+            # Say so in the log rather than omitting the section silently: a
+            # missing section reads as "nothing wrong", which is the opposite
+            # of what an unreadable report means.
+            dois = f"_DOI report could not be read: {exc}_"
+
+    body = render(data, broken_files, links, dois)
 
     out = Path(args.out)
     try:

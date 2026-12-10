@@ -1,15 +1,9 @@
 {
-  "built_at": "2026-12-09T20:47:24+00:00",
-  "harvest_generated_at": "2026-12-05T12:44:12.630500+00:00",
+  "built_at": "2026-12-10T10:12:20+00:00",
+  "harvest_generated_at": "2026-12-07T17:03:20.152050+00:00",
   "untrusted_lookups": [
     {
-      "identifier": "biogears",
-      "field": "pypi_downloads",
-      "source": "pypi",
-      "status": "rate_limited"
-    },
-    {
-      "identifier": "biopython",
+      "identifier": "aws-healthlake-cli",
       "field": "pypi_downloads",
       "source": "pypi",
       "status": "rate_limited"
@@ -21,73 +15,75 @@
       "status": "401"
     },
     {
-      "identifier": "cbioportal",
+      "identifier": "deepvariant",
       "field": "pypi_downloads",
       "source": "pypi",
       "status": "rate_limited"
     },
     {
-      "identifier": "colabfold",
+      "identifier": "digital-slide-archive",
       "field": "pypi_downloads",
       "source": "pypi",
       "status": "rate_limited"
     },
     {
-      "identifier": "gnomad-browser",
+      "identifier": "drug-ner",
       "field": "pypi_downloads",
       "source": "pypi",
       "status": "rate_limited"
     },
     {
-      "identifier": "meshlab",
+      "identifier": "ehrbase",
       "field": "pypi_downloads",
       "source": "pypi",
       "status": "rate_limited"
     },
     {
-      "identifier": "mimic-code",
+      "identifier": "fastslide",
       "field": "pypi_downloads",
       "source": "pypi",
       "status": "rate_limited"
     },
     {
-      "identifier": "openonco",
+      "identifier": "gnuhealth",
       "field": "pypi_downloads",
       "source": "pypi",
       "status": "rate_limited"
     },
     {
-      "identifier": "physicell",
+      "identifier": "hapi-fhir",
       "field": "pypi_downloads",
       "source": "pypi",
       "status": "rate_limited"
     },
     {
-      "identifier": "simnibs",
+      "identifier": "healthbench",
       "field": "pypi_downloads",
       "source": "pypi",
       "status": "rate_limited"
     },
     {
-      "identifier": "slicermorph",
+      "identifier": "ohdsi-atlas",
       "field": "pypi_downloads",
       "source": "pypi",
       "status": "rate_limited"
     },
     {
-      "identifier": "smart-launcher",
-      "field": "pypi_downloads",
-      "source": "pypi",
-      "status": "rate_limited"
-    },
-    {
-      "identifier": "tableone",
+      "identifier": "virchow2",
       "field": "pypi_downloads",
       "source": "pypi",
       "status": "rate_limited"
     }
   ],
-  "entries_missing_signal": [],
+  "entries_missing_signal": [
+    "cosmiic-nova",
+    "cosmiic-system",
+    "echoprime",
+    "hmftools",
+    "medlog",
+    "pvatlas",
+    "pvigil"
+  ],
   "orphan_signals": [],
   "unreadable_entry_files": [],
   "not_scored": [
@@ -169,7 +165,7 @@
     {
       "source": "discovery",
       "field": "discovered_npm",
-      "count": 311
+      "count": 310
     },
     {
       "source": "discovery",
@@ -179,12 +175,12 @@
     {
       "source": "pypi",
       "field": "pypi_downloads",
-      "count": 261
+      "count": 262
     },
     {
       "source": "openssf",
       "field": "ssf_score",
-      "count": 234
+      "count": 235
     },
     {
       "source": "discovery",
