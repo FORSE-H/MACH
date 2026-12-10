@@ -48,6 +48,12 @@ def load_signals():
     return {e["identifier"]: e for e in data.get("entries", [])}
 
 
+# Source ids MACH computes itself rather than fetching from an outside service.
+# Excluded from the headline fact count and the source list, and described in
+# prose on sources.html instead. Imported from generate_sources.py rather than
+# restated, so the homepage headline and the provenance page cannot disagree.
+from generate_sources import COMPUTED_IDS as _COMPUTED_IDS
+
 # Where each harvest source_id comes from, for the "where the facts come from"
 # block. Keyed by the source_id the harvester actually stamps on a fact, so a
 # source that stops being used simply stops appearing. `None` as a URL means the
@@ -66,8 +72,6 @@ _SOURCE_INFO = {
     "conda": ("conda-forge", "https://anaconda.org/conda-forge", "conda package presence."),
     "cran": ("CRAN", "https://cran.r-project.org/", "R package presence."),
     "discovery": ("Repository files", None, "Package names and DOIs read out of pyproject.toml, package.json, CITATION.cff and the README."),
-    "mach_scorer": ("MACH scorer", None, "The deterministic Adopt / Assess / Caution judgement, computed from the signals above."),
-    "mach_health": ("MACH health", None, "Repository-health banding, computed from maintenance signals."),
     "github_api+license_text": ("GitHub + licence text", "https://docs.github.com/en/rest", "Licence identified by reading the LICENSE file where the forge reports none, which is how open-hardware licences such as CERN-OHL and TAPR are caught."),
 }
 
@@ -92,32 +96,18 @@ def harvest_sources():
             if sid:
                 counts[sid] = counts.get(sid, 0) + 1
 
+    # MACH's own computed fields (scorer, health banding) name no outside
+    # service, so they are excluded here exactly as they are on sources.html.
+    # Keeping the two pages on one rule is what stops the headline figure and
+    # the provenance page disagreeing.
     rows = []
     for sid, n in sorted(counts.items(), key=lambda kv: -kv[1]):
+        if sid in _COMPUTED_IDS:
+            continue
         name, url, blurb = _SOURCE_INFO.get(sid, (sid, None, ""))
         rows.append((name, url, blurb, n))
-    return rows, sum(counts.values())
-
-
-def build_sources_html(rows):
-    """The source grid, mirroring .standards-grid so it needs no new CSS."""
-    if not rows:
-        return '<p class="section-lead">No harvested signals available yet.</p>'
-    cells = []
-    for name, url, blurb, n in rows:
-        label = f"{n:,} facts"
-        link = (
-            f'<a class="standard-cell-name" href="{esc_attr(url)}" target="_blank" rel="noopener">{esc_attr(name)}</a>'
-            if url else f'<span class="standard-cell-name">{esc_attr(name)}</span>'
-        )
-        cells.append(
-            '    <div class="standard-cell">\n'
-            f'      <span class="standard-cell-label">{label}</span>\n'
-            f'      {link}\n'
-            f'      <span style="display:block;margin-top:.35rem;font-size:.72rem;line-height:1.45;color:var(--gray-500);">{esc_attr(blurb)}</span>\n'
-            '    </div>'
-        )
-    return "\n".join(cells)
+    external = sum(n for sid, n in counts.items() if sid not in _COMPUTED_IDS)
+    return rows, external
 
 
 def _fmt_count(n):
@@ -429,17 +419,13 @@ def patch_html(html, entries):
         html
     )
 
-    # ── Replace the harvest-sources block ───────────────────────────────────
+    # ── Refresh the harvest-sources headline ────────────────────────────────
+    # The full source grid lives on sources.html (scripts/generate_sources.py);
+    # the homepage keeps only the two totals and a link to it. Both pages count
+    # from the same signals.json and exclude the same MACH-computed ids, so the
+    # figure here and the one there are always the same number.
     source_rows, fact_total = harvest_sources()
     if source_rows:
-        html = re.sub(
-            r'<!-- SOURCES:START -->.*?<!-- /SOURCES:END -->',
-            lambda _: ('<!-- SOURCES:START -->\n'
-                       + build_sources_html(source_rows)
-                       + '\n    <!-- /SOURCES:END -->'),
-            html,
-            flags=re.DOTALL
-        )
         html = re.sub(
             r'<!-- STAT:FACTS -->[^<]*<!-- /STAT:FACTS -->',
             f'<!-- STAT:FACTS -->{fact_total:,}<!-- /STAT:FACTS -->',

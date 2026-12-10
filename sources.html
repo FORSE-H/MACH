@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MACH — Where the facts come from</title>
+<meta name="description" content="Every harvested value in the MACH catalogue names the outside service it came from. 10,409 facts from 14 sources.">
+<style>
+  :root {
+    --bg:#f7f9f8; --surface:#fff; --ink:#11201b; --muted:#5a6b64; --line:#dde6e2;
+    --teal:#0f6e56; --teal-bright:#1d9e75; --teal-tint:#e4f3ee;
+    --display:'Fraunces',Georgia,serif; --body:'Inter',-apple-system,'Segoe UI',system-ui,sans-serif; --mono:'DM Mono',ui-monospace,monospace;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#0e1613;--surface:#142019;--ink:#e7efea;--muted:#9db3aa;--line:#25352d;
+    --teal:#4fc3a1;--teal-bright:#6fd9ba;--teal-tint:#15271f;color-scheme:dark;}}
+  :root[data-theme="dark"]{
+    --bg:#0e1613;--surface:#142019;--ink:#e7efea;--muted:#9db3aa;--line:#25352d;
+    --teal:#4fc3a1;--teal-bright:#6fd9ba;--teal-tint:#15271f;color-scheme:dark;}
+  * { box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:var(--body); line-height:1.5; margin:0; }
+  .wrap { max-width:900px; margin:0 auto; padding:32px 16px 56px; }
+  header { border-bottom:3px solid var(--teal); padding-bottom:16px; margin-bottom:8px; }
+  h1 { font-family:var(--display); font-weight:600; font-size:2rem; margin:0; letter-spacing:-0.01em; }
+  h1 span { color:var(--teal); }
+  .sub { color:var(--muted); font-size:0.9rem; margin-top:4px; }
+  .lede { color:var(--muted); font-size:0.92rem; max-width:72ch; margin:16px 0 20px; }
+  .lede b { color:var(--ink); }
+  .prov { background:var(--teal-tint); border:1px solid var(--line); border-radius:10px; padding:12px 16px; font-size:0.86rem; margin:14px 0 26px; }
+  .prov b { color:var(--teal); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; }
+  .src { background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--teal); border-radius:10px; padding:12px 14px; min-width:0; }
+  .src .n { font-family:var(--mono); font-size:0.64rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--teal); font-weight:700; }
+  .src .nm { display:block; margin-top:2px; font-family:var(--display); font-size:1rem; font-weight:600; color:var(--ink); text-decoration:none; }
+  .src a.nm:hover { color:var(--teal); text-decoration:underline; }
+  .src .bl { color:var(--muted); font-size:0.78rem; line-height:1.45; margin:6px 0 0; }
+  h2 { font-family:var(--display); font-weight:600; font-size:1.35rem; margin:34px 0 2px; }
+  .cd { color:var(--muted); font-size:0.85rem; margin:0 0 12px; max-width:72ch; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--line); font-size:0.78rem; color:var(--muted); }
+  footer a { color:var(--teal); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Where the <span>facts</span> come from</h1>
+    <div class="sub">10,409 harvested facts · 14 sources · last harvest 7 December 2026</div>
+  </header>
+
+  <p class="lede">Curation is editorial; the signals are harvested. Each harvested fact
+  carries the service it came from and whether that fetch succeeded, so <b>a number on this
+  site can always be traced back to who said it</b>. A failed lookup is recorded as a
+  failure rather than quietly dropped.</p>
+
+  <div class="prov">
+    Counts are regenerated from <code>data/signals.json</code> at every build, so this list
+    is <b>the harvest's own record</b> rather than a hand-written claim. Security and
+    citation signals are shown for context and <b>never</b> feed the Adopt / Assess /
+    Caution judgement.
+  </div>
+
+  <div class="grid">
+    <div class="src">
+      <div class="n">5,566 facts</div>
+      <a class="nm" href="https://docs.github.com/en/rest" target="_blank" rel="noopener">GitHub</a>
+      <p class="bl">Repository activity, licence, languages, releases.</p>
+    </div>
+    <div class="src">
+      <div class="n">2,034 facts</div>
+      <span class="nm">Repository files</span>
+      <p class="bl">Package names and DOIs read out of pyproject.toml, package.json, CITATION.cff and the README.</p>
+    </div>
+    <div class="src">
+      <div class="n">868 facts</div>
+      <a class="nm" href="https://securityscorecards.dev/" target="_blank" rel="noopener">OpenSSF Scorecard</a>
+      <p class="bl">Development-security posture. Displayed, never scored.</p>
+    </div>
+    <div class="src">
+      <div class="n">841 facts</div>
+      <a class="nm" href="https://openalex.org/" target="_blank" rel="noopener">OpenAlex</a>
+      <p class="bl">Citation counts and publication metadata, looked up by DOI.</p>
+    </div>
+    <div class="src">
+      <div class="n">391 facts</div>
+      <a class="nm" href="https://huggingface.co/docs/hub/api" target="_blank" rel="noopener">Hugging Face</a>
+      <p class="bl">Model and dataset downloads, weights licences.</p>
+    </div>
+    <div class="src">
+      <div class="n">391 facts</div>
+      <a class="nm" href="https://warehouse.pypa.io/api-reference/" target="_blank" rel="noopener">PyPI</a>
+      <p class="bl">Python package downloads, verified against the entry&#x27;s own repository.</p>
+    </div>
+    <div class="src">
+      <div class="n">174 facts</div>
+      <a class="nm" href="https://osv.dev/" target="_blank" rel="noopener">OSV</a>
+      <p class="bl">Known published advisories affecting a project&#x27;s discovered packages.</p>
+    </div>
+    <div class="src">
+      <div class="n">42 facts</div>
+      <a class="nm" href="https://docs.github.com/en/rest" target="_blank" rel="noopener">GitHub + licence text</a>
+      <p class="bl">Licence identified by reading the LICENSE file where the forge reports none, which is how open-hardware licences such as CERN-OHL and TAPR are caught.</p>
+    </div>
+    <div class="src">
+      <div class="n">29 facts</div>
+      <a class="nm" href="https://docs.npmjs.com/" target="_blank" rel="noopener">npm</a>
+      <p class="bl">JavaScript package presence and downloads.</p>
+    </div>
+    <div class="src">
+      <div class="n">17 facts</div>
+      <a class="nm" href="https://docs.gitlab.com/ee/api/" target="_blank" rel="noopener">GitLab</a>
+      <p class="bl">The same repository signals, for projects hosted on GitLab.</p>
+    </div>
+    <div class="src">
+      <div class="n">16 facts</div>
+      <a class="nm" href="https://anaconda.org/conda-forge" target="_blank" rel="noopener">conda-forge</a>
+      <p class="bl">conda package presence.</p>
+    </div>
+    <div class="src">
+      <div class="n">16 facts</div>
+      <a class="nm" href="https://codeberg.org/api/swagger" target="_blank" rel="noopener">Codeberg</a>
+      <p class="bl">Repository signals for Codeberg and other Gitea forges.</p>
+    </div>
+    <div class="src">
+      <div class="n">12 facts</div>
+      <a class="nm" href="https://cran.r-project.org/" target="_blank" rel="noopener">CRAN</a>
+      <p class="bl">R package presence.</p>
+    </div>
+    <div class="src">
+      <div class="n">12 facts</div>
+      <a class="nm" href="https://developer.atlassian.com/cloud/bitbucket/rest/" target="_blank" rel="noopener">Bitbucket</a>
+      <p class="bl">Repository signals for projects hosted on Bitbucket.</p>
+    </div>
+  </div>
+
+  <h2>What MACH computes itself</h2>
+  <p class="cd">Two further fields carry no outside source, because MACH derives them
+  from the signals above rather than fetching them: the deterministic
+  <b>Adopt / Assess / Caution</b> judgement, and the <b>repository-health</b> banding
+  computed from maintenance signals. Together they account for a further
+  1,332 recorded values, which are excluded from the 10,409 above so that
+  every figure on this page names an outside service. How the judgement is derived is
+  published, so it is auditable rather than opinion.</p>
+
+  <footer>
+    MACH — Machine-Actionable Catalog for Healthcare · provenance derived from
+    391 entries, regenerated in CI · December 2026 ·
+    <a href="index.html">machcatalog.org</a> · <a href="taxonomy.html">Taxonomy</a>
+  </footer>
+</div>
+<script data-goatcounter="https://machcatalog.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

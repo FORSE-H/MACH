@@ -73,6 +73,9 @@ jobs:
       - name: Run generate_taxonomy.py
         run: python scripts/generate_taxonomy.py
 
+      - name: Run generate_sources.py
+        run: python scripts/generate_sources.py
+
       - name: Run build_graph.py
         run: python scripts/build_graph.py
 

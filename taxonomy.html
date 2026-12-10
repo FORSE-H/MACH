@@ -53,65 +53,65 @@
 <div class="wrap">
   <header>
     <h1>MACH <span>Taxonomy</span></h1>
-    <div class="sub">A multi-axis, EDAM-inspired classification · 250 entries · November 2026</div>
+    <div class="sub">A four-axis classification · 398 entries · December 2026</div>
   </header>
 
   <p class="lede">Every entry is classified on four orthogonal axes. <b>Type</b> is the top-level category (from the entry's folder). <b>Function</b> is a controlled sub-type, assigned by published deterministic rules or an explicit curator decision. <b>Domain</b> is the clinical area, and <b>Standards</b> are the specifications a tool implements.</p>
 
   <div class="axes">
-    <div class="axis"><div class="e">EDAM · Data</div><h3>Type</h3><code>mach:category</code></div>
-    <div class="axis"><div class="e">EDAM · Operation</div><h3>Function</h3><code>mach:subcategory</code></div>
-    <div class="axis"><div class="e">EDAM · Topic</div><h3>Domain</h3><code>mach:clinicalDomain</code></div>
-    <div class="axis"><div class="e">EDAM · Format</div><h3>Standards</h3><code>mach:supportsSpec</code></div>
+    <div class="axis"><div class="e">Axis 1</div><h3>Type</h3><code>mach:category</code></div>
+    <div class="axis"><div class="e">Axis 2</div><h3>Function</h3><code>mach:subcategory</code></div>
+    <div class="axis"><div class="e">Axis 3</div><h3>Domain</h3><code>mach:clinicalDomain</code></div>
+    <div class="axis"><div class="e">Axis 4</div><h3>Standards</h3><code>mach:supportsSpec</code></div>
   </div>
 
   <div class="prov">
-    Function is assigned deterministically where a signal is clear: <b>228</b> by rule
-    (from harvested keywords / implemented standards), <b>3</b> by curator decision,
-    <b>19</b> authored (AI tooling). Each entry records how it was classified
+    Function is assigned deterministically where a signal is clear: <b>247</b> by rule
+    (from harvested keywords / implemented standards), <b>88</b> by curator decision,
+    <b>21</b> authored (AI tooling). Each entry records how it was classified
     (<code>mach:subcategoryBy</code>), so the taxonomy is auditable, not opinion.
   </div>
 
     <section class="cat">
-      <h2>Software <span class="ct">116</span></h2>
+      <h2>Software <span class="ct">241</span></h2>
       <p class="cd">Open-source healthcare software tools, platforms, and applications</p>
       <table>
         <thead><tr><th>Function</th><th>n</th><th>entries</th></tr></thead>
-        <tbody><tr><td class="fn">Medical imaging <code>medical-imaging</code></td><td class="n">62</td><td class="ex">3D Slicer, ANTs (Advanced Normalization Tools), batchgenerators, Bio-Formats, CellProfiler, Comp2Comp, Cornerstone3D, dcm2niix …</td></tr><tr><td class="fn">Interoperability <code>interoperability</code></td><td class="n">21</td><td class="ex">Android FHIR SDK, Ballerina Health FHIR R4, Blaze, bWell FHIR Server (Helix), CARE, Apache cTAKES, datastew, DHIS2 …</td></tr><tr><td class="fn">Clinical system <code>clinical-system</code></td><td class="n">12</td><td class="ex">Discharge Documentation Generator, FEMR, GNU Health, hf_ehr, MedCAT, No-Show Prediction, OpenOnco, OpenScribe …</td></tr><tr><td class="fn">Bioinformatics pipeline <code>bioinformatics-pipeline</code></td><td class="n">7</td><td class="ex">DeepVariant, fastVEP, GATK, NeuroKit2, Open-ECG-Digitizer, RDKit, WFDB Python</td></tr><tr><td class="fn">Research platform <code>research-platform</code></td><td class="n">4</td><td class="ex">BBMRI-ERIC Negotiator, MOLGENIS EMX2, Opal, Tidepool</td></tr><tr><td class="fn">Federated analytics <code>federated-analytics</code></td><td class="n">2</td><td class="ex">DataSHIELD, OHDSI ATLAS</td></tr><tr><td class="fn">Clinical NLP <code>clinical-nlp</code></td><td class="n">3</td><td class="ex">clin-summ, Drug Named Entity Recognition, MedVAL</td></tr><tr><td class="fn">Pharmacometrics <code>pharmacometrics</code></td><td class="n">1</td><td class="ex">nlmixr2</td></tr><tr><td class="fn">Privacy &amp; de-identification <code>privacy-deid</code></td><td class="n">1</td><td class="ex">Veil</td></tr><tr><td class="fn">mHealth <code>mhealth</code></td><td class="n">3</td><td class="ex">AndroidAPS, Nightscout, OpenAPS</td></tr></tbody>
+        <tbody><tr><td class="fn">Medical imaging <code>medical-imaging</code></td><td class="n">111</td><td class="ex">3D Slicer, AFNI, Aliza MS, ANTs (Advanced Normalization Tools), batchgenerators, Bio-Formats, BrainBrowser, Braindecode …</td></tr><tr><td class="fn">Interoperability <code>interoperability</code></td><td class="n">30</td><td class="ex">admiral (pharmaverse), Android FHIR SDK, AWS HealthLake CLI, Ballerina Health FHIR R4, Blaze, bWell FHIR Server (Helix), CARE, CDISC Open Rules Engine (CORE) …</td></tr><tr><td class="fn">Clinical system <code>clinical-system</code></td><td class="n">14</td><td class="ex">CMS HTE Patient Matching, Discharge Documentation Generator, FEMR, GNU Health, hf_ehr, MedCAT, No-Show Prediction, OpenICE …</td></tr><tr><td class="fn">Bioinformatics pipeline <code>bioinformatics-pipeline</code></td><td class="n">32</td><td class="ex">AutoDock Vina, Biopython, CAMISIM, cBioPortal, CellRank, CZ CELLxGENE Discover, ColabFold, COPASI …</td></tr><tr><td class="fn">Research platform <code>research-platform</code></td><td class="n">38</td><td class="ex">AnnData, ASReview LAB, BBMRI-ERIC Negotiator, BioGears, BioImage Model Zoo, Brian 2, Chaste, citationchaser …</td></tr><tr><td class="fn">Federated analytics <code>federated-analytics</code></td><td class="n">2</td><td class="ex">DataSHIELD, OHDSI ATLAS</td></tr><tr><td class="fn">Clinical NLP <code>clinical-nlp</code></td><td class="n">3</td><td class="ex">clin-summ, MedVAL, Notetaker</td></tr><tr><td class="fn">Pharmacometrics <code>pharmacometrics</code></td><td class="n">1</td><td class="ex">nlmixr2</td></tr><tr><td class="fn">Privacy &amp; de-identification <code>privacy-deid</code></td><td class="n">1</td><td class="ex">Veil</td></tr><tr><td class="fn">mHealth <code>mhealth</code></td><td class="n">9</td><td class="ex">AndroidAPS, E-Rezept App (Android), MW75 Streamer, Nightscout, Open Wearables, OpenAPS, Terra Client (Java), Terra Flutter …</td></tr></tbody>
       </table>
     </section>
     <section class="cat">
-      <h2>Medical Hardware <span class="ct">11</span></h2>
+      <h2>Medical Hardware <span class="ct">13</span></h2>
       <p class="cd">Open-source medical and laboratory hardware — device designs, PCBs, firmware, and 3D-printable builds (imaging consoles, biosignal boards, microscopes, lab robots, therapeutic devices).
 </p>
       <table>
         <thead><tr><th>Function</th><th>n</th><th>entries</th></tr></thead>
-        <tbody><tr><td class="fn">Imaging hardware <code>imaging-hardware</code></td><td class="n">6</td><td class="ex">echOmods, MaRCoS, OCRA, OpenFlexure Microscope, openUC2, un0rick</td></tr><tr><td class="fn">Biosignal acquisition <code>biosignal-acquisition</code></td><td class="n">3</td><td class="ex">BioAmp EXG Pill, HealthyPi 5, OpenBCI GUI</td></tr><tr><td class="fn">Lab automation <code>lab-automation</code></td><td class="n">1</td><td class="ex">Opentrons</td></tr><tr><td class="fn">Therapeutic device <code>therapeutic-device</code></td><td class="n">1</td><td class="ex">Loop</td></tr><tr class="empty"><td class="fn">Point-of-care device <code>point-of-care-device</code></td><td class="n">0</td><td class="ex"></td></tr></tbody>
+        <tbody><tr><td class="fn">Imaging hardware <code>imaging-hardware</code></td><td class="n">6</td><td class="ex">echOmods, MaRCoS, OCRA, OpenFlexure Microscope, openUC2, un0rick</td></tr><tr><td class="fn">Biosignal acquisition <code>biosignal-acquisition</code></td><td class="n">3</td><td class="ex">BioAmp EXG Pill, HealthyPi 5, OpenBCI GUI</td></tr><tr><td class="fn">Lab automation <code>lab-automation</code></td><td class="n">1</td><td class="ex">Opentrons</td></tr><tr><td class="fn">Therapeutic device <code>therapeutic-device</code></td><td class="n">3</td><td class="ex">NOVA, COSMIIC System, Loop</td></tr><tr class="empty"><td class="fn">Point-of-care device <code>point-of-care-device</code></td><td class="n">0</td><td class="ex"></td></tr></tbody>
       </table>
     </section>
     <section class="cat">
-      <h2>AI / ML Models <span class="ct">34</span></h2>
+      <h2>AI / ML Models <span class="ct">36</span></h2>
       <p class="cd">Clinical AI models, medical imaging models, biomedical NLP, foundation models</p>
       <table>
         <thead><tr><th>Function</th><th>n</th><th>entries</th></tr></thead>
-        <tbody><tr><td class="fn">Imaging model <code>imaging-model</code></td><td class="n">20</td><td class="ex">CellViT, CONCH, H-optimus-0, HookNet, HoVer-Net, MedGemma, MedVAE, Merlin …</td></tr><tr><td class="fn">Foundation model <code>foundation-model</code></td><td class="n">8</td><td class="ex">ECG-FM, ECGFounder, EchoJEPA, MedSAM, MedSAM2, OpenTSLM, scGPT, uAI-NEXUS-MedVLM (MedGRPO)</td></tr><tr><td class="fn">Genomics model <code>genomics-model</code></td><td class="n">4</td><td class="ex">BioReason, ESM-2, ESMC, GeneAgent</td></tr><tr><td class="fn">Clinical NLP model <code>clinical-nlp</code></td><td class="n">1</td><td class="ex">OpenMed</td></tr><tr><td class="fn">Agent model <code>agent-model</code></td><td class="n">1</td><td class="ex">TxAgent</td></tr></tbody>
+        <tbody><tr><td class="fn">Imaging model <code>imaging-model</code></td><td class="n">21</td><td class="ex">CellViT, CONCH, EchoAlign, H-optimus-0, HookNet, HoVer-Net, MedGemma, MedVAE …</td></tr><tr><td class="fn">Foundation model <code>foundation-model</code></td><td class="n">9</td><td class="ex">ECG-FM, ECGFounder, EchoJEPA, EchoPrime, MedSAM, MedSAM2, OpenTSLM, scGPT …</td></tr><tr><td class="fn">Genomics model <code>genomics-model</code></td><td class="n">4</td><td class="ex">BioReason, ESM-2, ESMC, GeneAgent</td></tr><tr><td class="fn">Clinical NLP model <code>clinical-nlp</code></td><td class="n">1</td><td class="ex">OpenMed</td></tr><tr><td class="fn">Agent model <code>agent-model</code></td><td class="n">1</td><td class="ex">TxAgent</td></tr></tbody>
       </table>
     </section>
     <section class="cat">
-      <h2>AI Tooling <span class="ct">19</span></h2>
+      <h2>AI Tooling <span class="ct">23</span></h2>
       <p class="cd">AI agents, agent-skill libraries, MCP servers, and orchestration/swarm frameworks for healthcare AI.
 </p>
       <table>
         <thead><tr><th>Function</th><th>n</th><th>entries</th></tr></thead>
-        <tbody><tr><td class="fn">MCP server <code>mcp-server</code></td><td class="n">9</td><td class="ex">FHIR MCP Server (WSO2), Folklore Clinical Variant Interpretation MCP, Noodle Biomedical Literature Discovery MCP, OMCP, OMOPHub MCP Server, openEHR Assistant MCP (Cadasto), openEHR MCP Server (deak-ai), MCP SNOMED CT …</td></tr><tr><td class="fn">AI agent <code>ai-agent</code></td><td class="n">6</td><td class="ex">Biomni, MedRAX, MedRAX2, SimEHR, Talk2Biomodels, TrialGPT</td></tr><tr><td class="fn">Agent skills <code>agent-skills</code></td><td class="n">3</td><td class="ex">ClawBio, OpenClaw Medical Skills, SciAgent-Skills</td></tr><tr><td class="fn">Agent swarm <code>ai-swarm</code></td><td class="n">1</td><td class="ex">MARC v1</td></tr></tbody>
+        <tbody><tr><td class="fn">MCP server <code>mcp-server</code></td><td class="n">11</td><td class="ex">Apple Health MCP Server, FHIR MCP Server, FHIR MCP Server (WSO2), Folklore Clinical Variant Interpretation MCP, Noodle Biomedical Literature Discovery MCP, OMCP, OMOPHub MCP Server, openEHR Assistant MCP (Cadasto) …</td></tr><tr><td class="fn">AI agent <code>ai-agent</code></td><td class="n">8</td><td class="ex">Biomni, MedRAX, MedRAX2, PVAtlas, PVigil, SimEHR, Talk2Biomodels, TrialGPT</td></tr><tr><td class="fn">Agent skills <code>agent-skills</code></td><td class="n">3</td><td class="ex">ClawBio, OpenClaw Medical Skills, SciAgent-Skills</td></tr><tr><td class="fn">Agent swarm <code>ai-swarm</code></td><td class="n">1</td><td class="ex">MARC v1</td></tr></tbody>
       </table>
     </section>
     <section class="cat">
-      <h2>Datasets <span class="ct">30</span></h2>
+      <h2>Datasets <span class="ct">40</span></h2>
       <p class="cd">Healthcare datasets, clinical benchmarks, and evaluation corpora</p>
       <table>
         <thead><tr><th>Function</th><th>n</th><th>entries</th></tr></thead>
-        <tbody><tr><td class="fn">Benchmark <code>benchmark</code></td><td class="n">25</td><td class="ex">AgentClinic, CAMELYON, Chi-Bench, clin-bhc-summ, CliniCARE-Bench, EHRSHOT, eICU Collaborative Research Database, FHIR-AgentBench …</td></tr><tr><td class="fn">Clinical dataset <code>clinical-dataset</code></td><td class="n">3</td><td class="ex">AmsterdamUMCdb, NHS England Synthetic Clinical Notes, TUH EEG Corpus</td></tr><tr><td class="fn">Imaging dataset <code>imaging-dataset</code></td><td class="n">2</td><td class="ex">NCI Imaging Data Commons, The Cancer Genome Atlas</td></tr></tbody>
+        <tbody><tr><td class="fn">Benchmark <code>benchmark</code></td><td class="n">25</td><td class="ex">AgentClinic, CAMELYON, Chi-Bench, clin-bhc-summ, CliniCARE-Bench, EHRSHOT, eICU Collaborative Research Database, FHIR-AgentBench …</td></tr><tr><td class="fn">Clinical dataset <code>clinical-dataset</code></td><td class="n">10</td><td class="ex">AmsterdamUMCdb, HiRID, INSPIRE Perioperative Dataset, MIMIC-III, MIMIC-IV-ED, MIMIC-IV-Ext Cardiac Disease, NHS England Synthetic Clinical Notes, Paediatric Intensive Care Database (PIC) …</td></tr><tr><td class="fn">Imaging dataset <code>imaging-dataset</code></td><td class="n">5</td><td class="ex">BodyParts3D / Anatomography, NCI Imaging Data Commons, NeuroMorpho.Org, The Cancer Genome Atlas, Z-Anatomy</td></tr></tbody>
       </table>
     </section>
     <section class="cat">
@@ -131,24 +131,23 @@
       </table>
     </section>
     <section class="cat">
-      <h2>Specs <span class="ct">14</span></h2>
+      <h2>Specs <span class="ct">19</span></h2>
       <p class="cd">Clinical interoperability specifications, protocols, and terminology systems</p>
       <table>
         <thead><tr><th>Function</th><th>n</th><th>entries</th></tr></thead>
-        <tbody><tr><td class="fn">Interoperability standard <code>interoperability-standard</code></td><td class="n">7</td><td class="ex">DICOM, FAIR Data Point (FDP) Specification, HL7 FHIR R4, HealthDCAT-AP, International Patient Summary, Open Nursing Core Implementation Guide, openEHR</td></tr><tr><td class="fn">Terminology standard <code>terminology</code></td><td class="n">1</td><td class="ex">HITO</td></tr><tr><td class="fn">Quality standard <code>quality-standard</code></td><td class="n">3</td><td class="ex">ISO 13485:2016, ISO 14971:2019, ISO 15189:2022</td></tr><tr><td class="fn">Research data standard <code>research-data-standard</code></td><td class="n">2</td><td class="ex">CDISC ADaM, CDISC SDTM</td></tr><tr><td class="fn">Data governance <code>data-governance</code></td><td class="n">1</td><td class="ex">ODRL</td></tr></tbody>
+        <tbody><tr><td class="fn">Interoperability standard <code>interoperability-standard</code></td><td class="n">12</td><td class="ex">AU Core (HL7 Australia FHIR IG), AU eRequesting (HL7 Australia FHIR IG), AU Patient Summary (HL7 Australia FHIR IG), DICOM, FAIR Data Point (FDP) Specification, HL7 FHIR R4, gematik E-Rezept API, HealthDCAT-AP …</td></tr><tr><td class="fn">Terminology standard <code>terminology</code></td><td class="n">1</td><td class="ex">HITO</td></tr><tr><td class="fn">Quality standard <code>quality-standard</code></td><td class="n">3</td><td class="ex">ISO 13485:2016, ISO 14971:2019, ISO 15189:2022</td></tr><tr><td class="fn">Research data standard <code>research-data-standard</code></td><td class="n">2</td><td class="ex">CDISC ADaM, CDISC SDTM</td></tr><tr><td class="fn">Data governance <code>data-governance</code></td><td class="n">1</td><td class="ex">ODRL</td></tr></tbody>
       </table>
     </section>
 
     <section class="cat">
-      <h2>Domain <span class="ct">top 20 of 49</span></h2>
+      <h2>Domain <span class="ct">top 20 of 55</span></h2>
       <p class="cd">Clinical and scientific areas (an entry may have several).</p>
-      <table><thead><tr><th>Domain</th><th>n</th></tr></thead><tbody><tr><td>research</td><td class="n">126</td></tr><tr><td>oncology</td><td class="n">67</td></tr><tr><td>primary-care</td><td class="n">38</td></tr><tr><td>radiology</td><td class="n">38</td></tr><tr><td>secondary-care</td><td class="n">35</td></tr><tr><td>pathology</td><td class="n">28</td></tr><tr><td>public-health</td><td class="n">27</td></tr><tr><td>cardiology</td><td class="n">21</td></tr><tr><td>neurology</td><td class="n">21</td></tr><tr><td>rare-disease</td><td class="n">20</td></tr><tr><td>genomics</td><td class="n">19</td></tr><tr><td>medical-imaging</td><td class="n">12</td></tr><tr><td>clinical-research</td><td class="n">11</td></tr><tr><td>global-health</td><td class="n">10</td></tr><tr><td>epidemiology</td><td class="n">9</td></tr><tr><td>surgery</td><td class="n">8</td></tr><tr><td>pharmacology</td><td class="n">6</td></tr><tr><td>critical-care</td><td class="n">6</td></tr><tr><td>drug-discovery</td><td class="n">5</td></tr><tr><td>interoperability</td><td class="n">5</td></tr></tbody></table>
+      <table><thead><tr><th>Domain</th><th>n</th></tr></thead><tbody><tr><td>research</td><td class="n">134</td></tr><tr><td>oncology</td><td class="n">68</td></tr><tr><td>radiology</td><td class="n">39</td></tr><tr><td>primary-care</td><td class="n">38</td></tr><tr><td>secondary-care</td><td class="n">35</td></tr><tr><td>pathology</td><td class="n">28</td></tr><tr><td>public-health</td><td class="n">27</td></tr><tr><td>cardiology</td><td class="n">23</td></tr><tr><td>neurology</td><td class="n">23</td></tr><tr><td>rare-disease</td><td class="n">20</td></tr><tr><td>genomics</td><td class="n">20</td></tr><tr><td>medical-imaging</td><td class="n">12</td></tr><tr><td>clinical-research</td><td class="n">11</td></tr><tr><td>global-health</td><td class="n">10</td></tr><tr><td>epidemiology</td><td class="n">9</td></tr><tr><td>surgery</td><td class="n">8</td></tr><tr><td>interoperability</td><td class="n">7</td></tr><tr><td>pharmacology</td><td class="n">6</td></tr><tr><td>critical-care</td><td class="n">6</td></tr><tr><td>drug-discovery</td><td class="n">5</td></tr></tbody></table>
     </section>
 
   <footer>
-    MACH — Machine-Actionable Catalog for Healthcare · taxonomy derived from 250 entries, regenerated in CI ·
-    model inspired by <a href="https://edamontology.org/" target="_blank" rel="noopener">EDAM</a> ·
-    <a href="index.html">machcatalog.org</a>
+    MACH — Machine-Actionable Catalog for Healthcare · taxonomy derived from 398 entries, regenerated in CI ·
+    <a href="index.html">machcatalog.org</a> · <a href="sources.html">Sources</a>
   </footer>
 </div>
 <script data-goatcounter="https://machcatalog.goatcounter.com/count"
