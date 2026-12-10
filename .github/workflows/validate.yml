@@ -83,6 +83,16 @@ jobs:
         # YYYY-MM-DD, SPDX-EXPRESSION-HERE, ...) — i.e. a half-filled clone.
         run: python scripts/check_placeholders.py
 
+      - name: Check standards claims match the data
+        # Fail if a public page claims PRESENT-TENSE alignment to a metadata
+        # standard that no entry actually uses. The homepage and .zenodo.json
+        # both once asserted entries were "mapped to" MLDCAT-AP, Croissant and
+        # DCAT-AP while those prefixes appeared in zero entries — a declared
+        # @context prefix that nothing uses maps nothing. Roadmap wording
+        # ("planned", "export target", "in development") never fails.
+        # Re-run locally with: python scripts/check_standards_claims.py
+        run: python scripts/check_standards_claims.py
+
       - name: Audit licences (curated vs harvested)
         # Non-blocking: print the count of entries whose curated licence disagrees
         # with the harvested signals.license and is NOT yet reconciled (verified +

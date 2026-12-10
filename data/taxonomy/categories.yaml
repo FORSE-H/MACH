@@ -1,11 +1,12 @@
-# MACH taxonomy — a multi-axis, EDAM-inspired model.
-#   Type     = mach:category        (EDAM Data)      — what it is; from the folder
-#   Function = mach:subcategory      (EDAM Operation) — what it does; the controlled
-#              vocabulary below, assigned by deterministic rules (classified_by: rule)
-#              or by a curator (classified_by: curator). Every category's allowed
+# MACH taxonomy — a four-axis model. Each axis is independent, so an entry is
+# described on all four rather than forced into one bucket.
+#   Type     = mach:category        — what it is; from the folder
+#   Function = mach:subcategory     — what it does; the controlled vocabulary
+#              below, assigned by deterministic rules (classified_by: rule) or
+#              by a curator (classified_by: curator). Every category's allowed
 #              Functions are listed under `functions:` and enforced by CI.
-#   Domain   = mach:clinicalDomain   (EDAM Topic)     — clinical/scientific area
-#   Standard = mach:supportsSpec      (EDAM Format)    — standards implemented
+#   Domain   = mach:clinicalDomain  — clinical/scientific area
+#   Standard = mach:supportsSpec    — standards implemented
 categories:
   - id: software
     name: Software

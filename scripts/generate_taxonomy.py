@@ -152,16 +152,16 @@ def build(tax, entries) -> str:
 <div class="wrap">
   <header>
     <h1>MACH <span>Taxonomy</span></h1>
-    <div class="sub">A multi-axis, EDAM-inspired classification · {total} entries · {today}</div>
+    <div class="sub">A four-axis classification · {total} entries · {today}</div>
   </header>
 
   <p class="lede">Every entry is classified on four orthogonal axes. <b>Type</b> is the top-level category (from the entry's folder). <b>Function</b> is a controlled sub-type, assigned by published deterministic rules or an explicit curator decision. <b>Domain</b> is the clinical area, and <b>Standards</b> are the specifications a tool implements.</p>
 
   <div class="axes">
-    <div class="axis"><div class="e">EDAM · Data</div><h3>Type</h3><code>mach:category</code></div>
-    <div class="axis"><div class="e">EDAM · Operation</div><h3>Function</h3><code>mach:subcategory</code></div>
-    <div class="axis"><div class="e">EDAM · Topic</div><h3>Domain</h3><code>mach:clinicalDomain</code></div>
-    <div class="axis"><div class="e">EDAM · Format</div><h3>Standards</h3><code>mach:supportsSpec</code></div>
+    <div class="axis"><div class="e">Axis 1</div><h3>Type</h3><code>mach:category</code></div>
+    <div class="axis"><div class="e">Axis 2</div><h3>Function</h3><code>mach:subcategory</code></div>
+    <div class="axis"><div class="e">Axis 3</div><h3>Domain</h3><code>mach:clinicalDomain</code></div>
+    <div class="axis"><div class="e">Axis 4</div><h3>Standards</h3><code>mach:supportsSpec</code></div>
   </div>
 
   <div class="prov">
@@ -180,8 +180,7 @@ def build(tax, entries) -> str:
 
   <footer>
     MACH — Machine-Actionable Catalog for Healthcare · taxonomy derived from {total} entries, regenerated in CI ·
-    model inspired by <a href="https://edamontology.org/" target="_blank" rel="noopener">EDAM</a> ·
-    <a href="index.html">machcatalog.org</a>
+    <a href="index.html">machcatalog.org</a> · <a href="sources.html">Sources</a>
   </footer>
 </div>
 <script data-goatcounter="https://machcatalog.goatcounter.com/count"
