@@ -584,6 +584,18 @@ def render_page(entry: dict, sig: dict) -> str:
         links.append(f'<a href="{esc(url)}" target="_blank" rel="noopener">&#8599; {"Repository" if _is_github(url) else "Website"}</a>')
     if repo and repo != url:
         links.append(f'<a href="{esc(repo)}" target="_blank" rel="noopener">&#8599; Repository</a>')
+    # Hugging Face: the curated mach:huggingFaceUrl (what an editor pointed at),
+    # else the harvester's discovered HF page — so people can look further at the
+    # model's weights and full model card on HF.
+    hf = entry.get("mach:huggingFaceUrl") or (sig or {}).get("discovered_hf") or ""
+    if hf and hf not in (url, repo):
+        links.append(f'<a href="{esc(hf)}" target="_blank" rel="noopener">&#8599; Hugging Face</a>')
+    # Software Heritage: the same archive affordance the catalogue card shows, so
+    # the detail page is consistent with the card (was card-only before).
+    swhid = entry.get("mach:swhid", "")
+    if swhid:
+        swh_url = f"https://archive.softwareheritage.org/browse/origin/?origin_url={esc(repo or url)}"
+        links.append(f'<a href="{swh_url}" target="_blank" rel="noopener" title="Archived on Software Heritage">&#8599; Software Heritage</a>')
     if jsonld_url:
         links.append(f'<a href="{esc(jsonld_url)}" target="_blank" rel="noopener">&#123;&#125; View JSON-LD</a>')
 
