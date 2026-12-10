@@ -1,4 +1,4 @@
-name: Weekly URL check
+name: Weekly link and DOI check
 
 on:
   schedule:
@@ -7,7 +7,7 @@ on:
 
 jobs:
   check-urls:
-    name: Check all entry URLs for dead links
+    name: Check entry URLs and DOIs resolve
     runs-on: ubuntu-latest
     permissions:
       contents: write   # commits the regenerated docs/review-log.md
@@ -38,6 +38,17 @@ jobs:
         continue-on-error: true
         run: python scripts/check_urls.py --primary-only --output url-report.md
 
+      - name: Check that every DOI resolves
+        id: dois
+        # A DOI cannot be checked by eye: 10.5281/zenodo.248073292 looks exactly
+        # as credible as 10.5281/zenodo.4815670 and only one is real. Two
+        # fabricated DOIs sat in the catalogue until they were resolved against
+        # the registries, invisible to schema validation and the link checker
+        # alike. Same shape as the URL check: report, fold into the log, and
+        # decide the exit status at the end.
+        continue-on-error: true
+        run: python scripts/check_dois.py --output doi-report.md
+
       - name: Rebuild the review log
         # One durable record of everything the pipeline could not resolve:
         # untrusted lookups (rate limits, auth failures), entries with no signal,
@@ -48,7 +59,8 @@ jobs:
         run: |
           python scripts/build_review_log.py \
             --json docs/review-log.json \
-            --links-report url-report.md
+            --links-report url-report.md \
+            --dois-report doi-report.md
 
       - name: Commit the review log if it changed
         run: |
@@ -62,9 +74,15 @@ jobs:
           git commit -m "chore: refresh the review log [skip ci]"
           git push
 
-      - name: Fail if dead links were found
+      - name: Fail if dead links or unresolvable DOIs were found
         # Runs last, so the log is written and committed even on a failure.
-        if: steps.urls.outcome == 'failure'
+        # Both are reported before exiting, so one does not mask the other.
+        if: steps.urls.outcome == 'failure' || steps.dois.outcome == 'failure'
         run: |
-          echo "::error::check_urls.py reported dead links — see docs/review-log.md"
+          if [ "${{ steps.urls.outcome }}" = "failure" ]; then
+            echo "::error::check_urls.py reported dead links — see docs/review-log.md"
+          fi
+          if [ "${{ steps.dois.outcome }}" = "failure" ]; then
+            echo "::error::check_dois.py found DOIs that resolve on neither Crossref nor DataCite — see docs/review-log.md"
+          fi
           exit 1
