@@ -32,14 +32,35 @@ jobs:
       - name: Install pa11y
         run: npm install -g pa11y
 
-      - name: Serve static site
-        run: python3 -m http.server 8080 &
-
+      # The server is started INSIDE this step, not a previous one: each step
+      # runs in its own shell that is terminated when the step ends, so a
+      # backgrounded server from an earlier step may already be dead by the
+      # time pa11y runs. Waiting on a real readiness check rather than a fixed
+      # `sleep` also removes the race on a slow runner — both failure modes
+      # made this gate fail intermittently with no accessibility issue at all.
       - name: Run pa11y WCAG 2.1 AA
         run: |
           echo '{"chromeLaunchConfig":{"args":["--no-sandbox","--disable-setuid-sandbox"]}}' > /tmp/pa11yrc.json
-          sleep 2
-          pa11y http://localhost:8080/index.html \
+
+          python3 -m http.server 8080 --bind 127.0.0.1 >/tmp/http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+
+          # Wait up to 30s for the server to actually answer.
+          for i in $(seq 1 60); do
+            if curl -fsS -o /dev/null http://127.0.0.1:8080/index.html; then
+              echo "static server ready after ${i} attempt(s)"
+              break
+            fi
+            if [ "$i" -eq 60 ]; then
+              echo "::error::static server never became ready on 127.0.0.1:8080"
+              cat /tmp/http.log || true
+              exit 1
+            fi
+            sleep 0.5
+          done
+
+          pa11y http://127.0.0.1:8080/index.html \
             --standard WCAG2AA \
             --reporter cli \
             --config /tmp/pa11yrc.json
