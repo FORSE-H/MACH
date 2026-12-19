@@ -121,8 +121,13 @@ def check(url: str):
         resp = urllib.request.urlopen(req, timeout=15, context=CTX)
         return url, resp.status, None
     except urllib.error.HTTPError as e:
-        if e.code == 405:
-            # HEAD not allowed — retry with GET
+        # Some sites answer HEAD with a status they would never give a real
+        # reader: 405 (method not allowed) is the documented case, but several
+        # also return 404 or 403 to HEAD while serving the page perfectly over
+        # GET — atlases.ebrains.eu is 404-on-HEAD, 200-on-GET. A HEAD-only
+        # result is therefore not enough to call a link dead; confirm with GET
+        # before reporting, or the weekly job fails on links that are fine.
+        if e.code in (403, 404, 405):
             try:
                 req2 = urllib.request.Request(url, headers=HEADERS)
                 resp2 = urllib.request.urlopen(req2, timeout=15, context=CTX)
